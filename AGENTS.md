@@ -1,0 +1,91 @@
+# AGENTS.md
+
+Instructions for any AI agent (Codex, Claude Code, others) working on this project. Read this whole file before doing anything.
+
+## The project
+
+A university Project Management course project (term 5). The team is building the plan for a Construction Project Management Dashboard, a web MVP that shows materials, workers, budget, progress and AI-assisted delay risk in one place. The deliverables are three written milestones.
+
+## The most important rule
+
+`MilestoneInstructions/project milestones.md` is the most important document. Every milestone must match it exactly. Do not add anything that is not in its "Required Deliverables" column. If something seems useful but is not listed, leave it out and mention it to the user instead.
+
+| Milestone | Topic | Required deliverables | Weight |
+|---|---|---|---|
+| 1: Project Initiation & Planning | Scope Management | Project Charter, Scope Statement, Project Objectives, Work Breakdown Structure (WBS), Project Deliverables | 30% |
+| 2: Project Scheduling & Budgeting | Time & Cost Management | Activity List, Activity Dependencies, Duration Estimates, Gantt Chart, Critical Path, Resource Estimation, Cost Breakdown, Project Budget | 35% |
+| 3: Quality Management & Final Submission | Quality Management & Integration | Quality Objectives, Quality Metrics, Quality Assurance Plan, Quality Control Plan, Final Integrated Report, Presentation | 35% |
+
+## Stay inside the course
+
+The course content is what we follow. Do not go beyond it.
+
+- Course material lives in `Course Content/`. Read the .md files there (converted from the PDFs): `week1_intro_pm_short.md`, `week2_slides.md`, `tutorial_scope.md`, `tutorial_pg_integration.md`, `week8_time_tutorial.md`. Read them thoroughly before writing. Use their terms, formulas and methods (for example PERT = (O + 4M + P) / 6, forward and backward pass, float, FS/SS/FF/SF dependencies, leads and lags, the 100% rule for the WBS).
+- The course has nothing on cost, resource estimation, budget or quality management, and nothing on the final report or presentation content. For cost, resources, budget and quality the user decided to use standard PMBOK basics. State in the text that this part follows PMBOK basics. Keep it to the instruction list only, with no extra techniques or sections.
+- Do not invent course material, formulas, templates or requirements that are not in the files or in basic PMBOK.
+
+## Folders
+
+| Folder | Use |
+|---|---|
+| `MilestoneInstructions/` | The instructions. Read `project milestones.md`. Never edit. |
+| `Course Content/` | Course PDFs and their .md versions. Read only. |
+| `Current Milestones/` | The team's earlier drafts (M1 WBS, M2 time schedule, M3 quality and report) and their .md versions. Read only. They are source material, not the final answer. |
+| `Generated Milestones/` | The only place to write generated milestones, as .md files. |
+| `graphify-out/` | The consistency graph (`graph.json`). |
+
+Do not change files in any other folder. The only things you may create outside `Generated Milestones/` are .md conversions of source files and the graph.
+
+Always read the .md versions, not the xlsx, pdf or docx, to save tokens.
+
+## Known gaps in the current drafts
+
+Check these against the instruction table before generating.
+
+- M1 has no section named Project Charter, Scope Statement or Project Objectives. It has a big picture, goals, MVP scope, deliverables D1 to D10 and a WBS.
+- M2 covers time only. It has no resource estimation, cost breakdown or project budget.
+- M3 has a placeholder note where cost and resources should go, and no Presentation exists.
+- The drafts also contain extras that are not on the instruction list (project-level PERT probabilities in M2, cost of quality, a defect Pareto chart and an integrated risk table in M3). Leave extras out unless the user says to keep them.
+
+## Writing style: humanized text (very important)
+
+All prose must read as written by a person. Use the rules from https://github.com/blader/humanizer (`SKILL.md`). The main ones:
+
+- No "not X but Y" or "not just X, it's Y" contrasts.
+- No one-line closers that repeat the point ("That is the real win").
+- No staged openers ("Let's dive in", "Here's the thing").
+- No forced groups of three that add nothing.
+- No em dashes or en dashes. Use periods, commas, colons or parentheses.
+- No bold labels on every list item, no decorative headings, no emojis. Use sentence case headings.
+- Avoid stock AI words: additionally, crucial, pivotal, delve, landscape, showcase, underscore, testament, robust (when figurative), vibrant, key (as an adjective).
+- Prefer plain "is" and "has" over "serves as" or "boasts".
+- No inflated significance and no sales language. State the fact.
+- No chatbot leftovers ("I hope this helps", "Let me know").
+- Tables, formulas and numbers stay exactly as calculated.
+
+After writing, reread each file for these patterns and fix them before presenting it.
+
+## Keep it minimal
+
+Use the ponytail idea (https://github.com/dietrichgebert/ponytail): write only what the task needs. Every section must map to a required deliverable in the instruction table. No filler sections, no bonus analysis, no repeated content between milestones beyond what the Final Integrated Report needs.
+
+## Consistency
+
+Consistency across the three milestones matters. The same project name, team, deliverable IDs (D1 to D10), WBS numbers, activity IDs, dates and figures must match everywhere. Facts in M2 must follow from M1, and M3 must follow from both.
+
+- The graph in `graphify-out/graph.json` links each required deliverable to its supporting course material and to the draft that currently covers it. Install graphify (`pip install graphifyy`, project: https://github.com/Graphify-Labs/graphify) and query it from the project root, for example `graphify query "cost breakdown"`, `graphify explain "WBS"` or `graphify path "A" "B"`.
+- Check it before generating each milestone. If you change content that other milestones depend on, update the dependent files and the graph.
+
+## Workflow
+
+1. Read `MilestoneInstructions/project milestones.md` for the milestone.
+2. Read the relevant .md files in `Course Content/` and `Current Milestones/`.
+3. Check the graph for related items and gaps.
+4. Write the milestone as a .md file in `Generated Milestones/` with only the required deliverables.
+5. Humanize the text, check consistency with the other milestones, then report what was written and anything that could not be covered.
+
+Do not generate a milestone until the user asks for it. The user decides the order. Do not commit or push unless asked.
+
+## Team
+
+Mohamud Abdi Hassan (241007967), Mohamed Mustafa Fathi (241014370), MohamedElghali Elrasheed (241012821), Nour El Deen Mahmoud said (241005501).
