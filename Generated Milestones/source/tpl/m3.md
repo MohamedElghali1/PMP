@@ -25,7 +25,7 @@ A quality objective states the standard the deliverables must meet. Each objecti
 
 ## 2. Quality metrics
 
-A metric says how an objective is measured. Schedule performance uses the course formula `SPI = EV / PV`, where EV is the planned cost of the work actually completed and PV is the planned cost of the work scheduled up to that day, taken from the activity costs and dates in Milestone 2. An SPI below 1 means the project is behind schedule.
+A metric says how an objective is measured. Schedule performance uses the course formula `SPI = EV / PV`, where EV is the planned cost of the work actually completed and PV is the planned cost of the work scheduled up to that day. An SPI below 1 means the project is behind schedule. The PV values at each milestone are in Milestone 2, section 8.
 
 | ID | Objective | Metric | Target | How it is measured | When | Owner |
 |---|---|---|---|---|---|---|

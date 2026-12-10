@@ -35,7 +35,7 @@ The drafts in `Current Milestones/` describe the earlier dashboard idea (AI dela
 
 `MilestoneInstructions/project milestones.md` is the most important document. Every milestone must match it exactly. Do not add anything that is not in its "Required Deliverables" column. If something seems useful but is not listed, leave it out and mention it to the user instead.
 
-User decision: Milestone 2 has no budget section (the user asked to remove it, although Project Budget is on the instruction sheet). It stops at the cost breakdown. The project budget is only quoted in Milestones 1 and 3.
+Milestone 2 includes the project budget in section 8. Its totals match the Milestone 1 charter and the Milestone 3 final report.
 
 | Milestone | Topic | Required deliverables | Weight |
 |---|---|---|---|

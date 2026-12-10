@@ -6,7 +6,7 @@ Project Management, term 5. Topic: time and cost management.
 
 Team: Mohamud Abdi Hassan (241007967), Mohamed Mustafa Fathi (241014370), MohamedElghali Elrasheed (241012821), Nour El Deen Mahmoud said (241005501)
 
-The schedule follows the course time management tutorial (activities, dependencies, PERT, CPM, Gantt). The course files do not cover resource estimation or cost breakdown, so those two sections follow PMBOK basics and say so. Everything in this document comes from the WBS in Milestone 1.
+The schedule follows the course time management tutorial (activities, dependencies, PERT, CPM, Gantt). Resource estimation, cost breakdown and the project budget follow PMBOK basics. Everything in this document comes from the WBS in Milestone 1.
 
 Time is counted in working days. The calendar is Monday to Friday, eight hours a day, with no holidays, and Day 0 is 4 January 2027. Durations are the expected PERT values rounded to the nearest whole working day, and the schedule, the critical path and the costs all use these same numbers. The schedule is also saved as a Microsoft Project file, `Milestone_2_Schedule_MSProject.xml`, with 30 activities, 7 milestones, 4 resources, 38 assignments and 57 links.
 
@@ -412,3 +412,44 @@ By sub-deliverable (WBS level 2). An activity is estimated for all of its work p
 | 8.1 | Tested system | A23, A24, A25 | $3,858 |
 | 8.2 | Deployed system | A26, A29 | $1,136 |
 | 8.3 | User manual and training | A27, A28 | $2,088 |
+
+## 8. Project budget
+
+This section follows PMBOK basics. The budget starts from the base cost and adds two reserves.
+
+- The contingency reserve is 10% of the base cost. It covers the risks listed in the charter that the team can already name.
+- The management reserve is 5% of the cost baseline. It covers unknown problems, and the sponsor controls it.
+
+The cost baseline is the base cost plus the contingency reserve. The project budget is the cost baseline plus the management reserve.
+
+| Line | Amount |
+|---|---:|
+| Labor | $33,832 |
+| Non-labor | $315 |
+| Base cost (activity estimates) | $34,147 |
+| Contingency reserve (10% of base cost) | $3,415 |
+| Cost baseline | $37,562 |
+| Management reserve (5% of cost baseline) | $1,878 |
+| Project budget | $39,440 |
+
+The planned cost of the activities is spread over the working days of each activity, as in the table below. Reserves are not spread, because they are spent only when a risk happens.
+
+| Period | Planned cost | Cumulative | Cumulative share |
+|---|---:|---:|---:|
+| Weeks 1 to 4 | $8,945 | $8,945 | 26% |
+| Weeks 5 to 8 | $9,240 | $18,185 | 53% |
+| Weeks 9 to 12 | $5,408 | $23,593 | 69% |
+| Weeks 13 to 16 | $8,794 | $32,387 | 95% |
+| Weeks 17 to 17 | $1,760 | $34,147 | 100% |
+
+The planned value (PV) at each milestone is the planned cost of the work scheduled up to that day. Milestone 3 uses these values to measure schedule performance.
+
+| ID | Milestone | Working day | Planned value (PV) | Share of base cost |
+|---|---|---:|---:|---:|
+| SM1 | Charter approved | 3 | $720 | 2% |
+| SM2 | Requirements and scope approved | 15 | $5,328 | 16% |
+| SM3 | Design complete | 23 | $9,745 | 29% |
+| SM4 | Platform ready | 34 | $14,793 | 43% |
+| SM5 | Build complete | 66 | $25,769 | 75% |
+| SM6 | System deployed | 80 | $32,387 | 95% |
+| SM7 | Project closed | 85 | $34,147 | 100% |
