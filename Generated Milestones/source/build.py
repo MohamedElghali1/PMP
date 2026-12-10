@@ -12,8 +12,8 @@ A, topo, T, succ = compute()
 assert not conflicts(A, topo)
 START = dt.date(2027, 1, 4)
 
-def d2(x): return f"{x/100:.2f}"
-def money(x): return f"${x:,.2f}"
+def d2(x): return f"{x/100:.0f}"
+def money(x): return f"${x:,.0f}"
 def money0(x): return f"${x:,.0f}"
 
 def workday(n):
@@ -54,7 +54,7 @@ acts_sorted = sorted(acts, key=lambda x: int(x[1:]))
 V = {}
 V["START_DATE"] = START.strftime("%d %B %Y").lstrip("0")
 V["TOTAL_DAYS"] = d2(T)
-V["WEEKS"] = f"{T/100/5:.1f}"
+V["WEEKS"] = f"{T/100/5:.0f}"
 V["FINISH_WEEK"] = str(int((T-1)//500) + 1)
 V["END_DATE"] = dstr(T, True)
 _d = clock(T, True)[0]; V["END_DATE_LONG"] = f"{_d:%A} {_d.day} {_d:%B} {_d.year}"
@@ -66,14 +66,14 @@ V["N_CRIT"] = str(len(crit_acts))
 labor = round(sum(A[i]["labor"] for i in acts), 2)
 nonlab = round(sum(A[i]["nonlabor"] for i in acts), 2)
 base = round(labor + nonlab, 2)
-cont = round(base * 0.10, 2)
+cont = round(base * 0.10)
 baseline = round(base + cont, 2)
-mres = round(baseline * 0.05, 2)
+mres = round(baseline * 0.05)
 budget = round(baseline + mres, 2)
 hours_total = sum(sum(A[i]["hours"].values()) for i in acts)
 V.update(LABOR=money(labor), NONLABOR=money(nonlab), BASE_COST=money(base), CONTINGENCY=money(cont),
          COST_BASELINE=money(baseline), MGMT_RESERVE=money(mres), BUDGET=money(budget), BUDGET0=money0(budget),
-         HOURS_TOTAL=f"{hours_total:,.1f}")
+         HOURS_TOTAL=f"{hours_total:,.0f}")
 
 # ---------- milestones table ----------
 def ms_rows():
@@ -153,10 +153,10 @@ rows = []
 for i in acts_sorted:
     o, m, p = A[i]["est"]
     sd = (p - o) / 6
-    rows.append((i, o, m, p, d2(A[i]["d"]), f"{sd:.2f}"))
+    rows.append((i, o, m, p, d2(A[i]["d"]), f"{sd:.0f}"))
 V["T_DURATIONS"] = table(["ID", "Optimistic (O)", "Most likely (M)", "Pessimistic (P)", "Expected (PERT)", "SD"], rows, "lrrrrr")
 ex = A["A13"]; o, m, p = ex["est"]
-V["EX_A13"] = f"(8 + 4 x 10 + 16) / 6 = {(o+4*m+p)/6:.2f}"
+V["EX_A13"] = f"(8 + 4 x 10 + 16) / 6 = {o+4*m+p} / 6, which rounds to {int((o+4*m+p)/6+0.5)}"
 V["SUM_DUR"] = d2(sum(A[i]["d"] for i in acts))
 
 # ---------- CPM ----------
@@ -192,15 +192,15 @@ for i in acts:
         rh[r] += h; rc[r] += round(h * RES[r][1], 2)
 for r in RES:
     util = rh[r] / (T / 100 * HPD) * 100
-    rows.append((r, RES[r][0], f"${RES[r][1]:.0f}", f"{rh[r]:,.1f}", money(rc[r]), f"{util:.0f}%"))
-rows.append(("", "Total", "", f"{sum(rh.values()):,.1f}", money(sum(rc.values())), ""))
+    rows.append((r, RES[r][0], f"${RES[r][1]:.0f}", f"{rh[r]:,.0f}", money(rc[r]), f"{util:.0f}%"))
+rows.append(("", "Total", "", f"{sum(rh.values()):,.0f}", money(sum(rc.values())), ""))
 V["T_RESOURCES"] = table(["Role", "Title", "Rate per hour", "Hours", "Labor cost", "Average load over the project"], rows, "llrrrr")
 rows = []
 for i in acts_sorted:
     a = A[i]
     rs = ", ".join(f"{r} {int(u*100)}%" for r, u in a["res"].items())
-    hs = ", ".join(f"{r} {a['hours'][r]:.1f}" for r in a["res"])
-    rows.append((i, a["name"], rs, hs, f"{sum(a['hours'].values()):.1f}"))
+    hs = ", ".join(f"{r} {a['hours'][r]:.0f}" for r in a["res"])
+    rows.append((i, a["name"], rs, hs, f"{sum(a['hours'].values()):.0f}"))
 V["T_ASSIGN"] = table(["ID", "Activity", "Assigned (units)", "Hours by role", "Total hours"], rows, "llllr")
 V["PEAK"] = "100%"
 
@@ -212,12 +212,15 @@ rows.append(("", "Total non-labor", money(nonlab)))
 V["T_NONLABOR"] = table(["Activity", "Item", "Cost"], rows, "llr")
 rows = []
 tl = tn = 0
+_raw = {n: sum(A[i]["cost"] for i in l1_acts(n)) / base * 100 for n in sorted(L1)}
+_sh = {n: int(v) for n, v in _raw.items()}   # largest remainder, so the shares add to 100
+for n in sorted(_raw, key=lambda k: _raw[k] - int(_raw[k]), reverse=True)[:100 - sum(_sh.values())]: _sh[n] += 1
 for n in sorted(L1):
     ia = l1_acts(n)
     l = round(sum(A[i]["labor"] for i in ia), 2); nn = round(sum(A[i]["nonlabor"] for i in ia), 2)
     tl += l; tn += nn
-    rows.append((f"{n}.0", L1[n], money(l), money(nn), money(l + nn), f"{(l+nn)/base*100:.1f}%"))
-rows.append(("", "Total", money(tl), money(tn), money(tl + tn), "100.0%"))
+    rows.append((f"{n}.0", L1[n], money(l), money(nn), money(l + nn), f"{_sh[n]}%"))
+rows.append(("", "Total", money(tl), money(tn), money(tl + tn), "100%"))
 V["T_COST_DELIV"] = table(["WBS", "Deliverable", "Labor", "Non-labor", "Total", "Share"], rows, "llrrrr")
 rows = []
 for w in sorted(WP, key=lambda s: tuple(int(x) for x in s.split("."))):
@@ -247,8 +250,8 @@ periods = [(k, min(k + 4, nweeks)) for k in range(0, nweeks, 4)]
 rows = []; cum = 0
 tot_phased = sum(wk.values())
 for (s, e) in periods:
-    c = sum(wk[w] for w in range(s, e)); cum += c
-    rows.append((f"Weeks {s+1} to {e}", money(c), money(cum), f"{cum/tot_phased*100:.0f}%"))
+    prev = round(cum); cum += sum(wk[w] for w in range(s, e))
+    rows.append((f"Weeks {s+1} to {e}", money(round(cum) - prev), money(round(cum)), f"{cum/tot_phased*100:.0f}%"))
 V["T_PHASED"] = table(["Period", "Planned cost", "Cumulative", "Cumulative share"], rows, "lrrr")
 V["PV_CHECK"] = money(tot_phased)
 assert abs(tot_phased - base) < 1.0, (tot_phased, base)
@@ -362,7 +365,7 @@ def gantt_svg():
         s.append(f'<text x="{xs[0]+13}" y="{y+11}" text-anchor="middle">{r["row"]}</text>')
         s.append(f'<text x="{xs[1]+indent}" y="{y+11}"{bold}>{escape(nm)}</text>')
         dur = (r["ef"] - r["es"]) / 100
-        dtxt = "0 days" if r["kind"] == "ms" else f"{dur:.2f} days".replace(".00 days", " days")
+        dtxt = "0 days" if r["kind"] == "ms" else f"{dur:.0f} days"
         s.append(f'<text x="{xs[3]-6}" y="{y+11}" text-anchor="end"{bold}>{dtxt}</text>')
         st = clock(r["es"], False)[0] if r["kind"] != "ms" else clock(r["ef"], True)[0]
         fi = clock(r["ef"], True)[0]
@@ -448,14 +451,14 @@ def network_svgs():
                 pos[i] = (gx + 40 + (c - lo) * (bw + gx), 50 + r * (bh + gy))
         s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Arial, sans-serif" font-size="9">',
              '<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker>'
-             '<marker id="arc" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>',
+             '<marker id="arc" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#000"/></marker></defs>',
              f'<rect width="{W}" height="{H}" fill="white"/>',
              f'<text x="10" y="22" font-size="13" font-weight="bold">Network diagram, part {fi+1} of 2 (activity on node, durations in working days)</text>']
         for i in nodes:
             for (p, t, lag, cat) in A[i]["preds"]:
                 x2, y2 = pos[i]
                 crit = A[i]["crit"] and A[p]["crit"] and abs(A[p]["EF"] - A[i]["ES"]) < 1 and t == "FS" and lag == 0 or (A[i]["crit"] and A[p]["crit"] and t != "FS")
-                col = "#c0392b" if crit else "#555"
+                col = "#000" if crit else "#777"
                 mk = "arc" if crit else "ar"
                 if p in pos:
                     x1, y1 = pos[p]
@@ -475,9 +478,9 @@ def network_svgs():
                     s.append(f'<text x="{x1+bw+2}" y="{y1+bh/2-3}" fill="#888" font-size="8">to {j}</text>')
         for i in nodes:
             a = A[i]; x, y = pos[i]
-            col = "#c0392b" if a["crit"] else "#2e6da4"
-            fill = "#fdecea" if a["crit"] else "#eaf2fb"
-            s.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="3" fill="{fill}" stroke="{col}" stroke-width="{2 if a["crit"] else 1}"/>')
+            col = "#000"
+            fill = "#dcdcdc" if a["crit"] else "#fff"
+            s.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="3" fill="{fill}" stroke="{col}" stroke-width="{3 if a["crit"] else 1}"/>')
             nm = a["name"] if len(a["name"]) <= 30 else a["name"][:28] + "..."
             s.append(f'<text x="{x+5}" y="{y+13}" font-weight="bold" font-size="10">{i}  {"milestone" if a["ms"] else d2(a["d"]) + " d"}</text>')
             s.append(f'<text x="{x+5}" y="{y+27}">{escape(nm)}</text>')

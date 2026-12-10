@@ -14,8 +14,8 @@ Team: Mohamud Abdi Hassan (241007967), Mohamed Mustafa Fathi (241014370), Mohame
 | Sponsor | Course instructor, acting as the sponsor of this academic project |
 | Project manager | The team member who holds role R1 (the team names this person) |
 | Planned start | 4 January 2027 |
-| Planned finish | 4 May 2027 (working day 86.67, week 18) |
-| Budget | $40,071.99 (cost baseline $38,163.80 plus management reserve $1,908.19) |
+| Planned finish | 30 Apr 2027 (working day 85, week 17) |
+| Budget | $39,440 (cost baseline $37,562 plus management reserve $1,878) |
 
 ### Purpose and business justification
 
@@ -23,14 +23,14 @@ Construction companies hold many meetings: site coordination, weekly progress, p
 
 The CMTS turns the text of a meeting into tasks. A user pastes the transcript of a meeting (a separate speech-to-text tool produces it). The system proposes tasks with an owner or department, a deadline and a priority. People review and edit every proposal before it is saved. Saved tasks go to departments. Each department has its own workspace where it can hold meetings and split tasks into sub-tasks. The system follows each task against its deadline, keeps track of materials, workers and budget, and drafts reports. The reviewer approves a report, and the system sends it to the manager one level up.
 
-Two drivers lead to this project. Managers need to see the real state of work without calling each foreman, and speech-to-text tools and language models now make it practical to read a meeting and list its action items. The expected value is saved reporting time, fewer missed deadlines and clearer accountability. The cost is the project budget of $40,071.99.
+Two drivers lead to this project. Managers need to see the real state of work without calling each foreman, and speech-to-text tools and language models now make it practical to read a meeting and list its action items. The expected value is saved reporting time, fewer missed deadlines and clearer accountability. The cost is the project budget of $39,440.
 
 ### Measurable objectives and success criteria
 
 The charter keeps these at headline level. Section 3 has the full SMART objectives.
 
-- Deliver and deploy the system with all ten acceptance criteria met by 4 May 2027.
-- Keep spending within the budget of $40,071.99.
+- Deliver and deploy the system with all ten acceptance criteria met by 30 Apr 2027.
+- Keep spending within the budget of $39,440.
 - Have the AI propose at least 70% of the tasks on the team's test set of ten transcripts.
 - Reach 90% unaided task completion and an average satisfaction rating of at least 4 out of 5 in usability testing.
 
@@ -42,15 +42,15 @@ The system has eight features: accounts, roles and the company, project and depa
 
 | ID | Milestone | Working day | Date |
 |---|---|---:|---|
-| SM1 | Charter approved | 3.00 | 6 Jan 2027 |
-| SM2 | Requirements and scope approved | 14.67 | 22 Jan 2027 |
-| SM3 | Design complete | 23.00 | 3 Feb 2027 |
-| SM4 | Platform ready | 34.50 | 19 Feb 2027 |
-| SM5 | Build complete | 67.84 | 7 Apr 2027 |
-| SM6 | System deployed | 81.67 | 27 Apr 2027 |
-| SM7 | Project closed | 86.67 | 4 May 2027 |
+| SM1 | Charter approved | 3 | 6 Jan 2027 |
+| SM2 | Requirements and scope approved | 15 | 22 Jan 2027 |
+| SM3 | Design complete | 23 | 3 Feb 2027 |
+| SM4 | Platform ready | 34 | 18 Feb 2027 |
+| SM5 | Build complete | 66 | 5 Apr 2027 |
+| SM6 | System deployed | 80 | 23 Apr 2027 |
+| SM7 | Project closed | 85 | 30 Apr 2027 |
 
-The project budget is $40,071.99. Milestone 2 shows how it is built up.
+The project budget is $39,440. Milestone 2 shows how it is built up.
 
 ### Key stakeholders
 
@@ -83,8 +83,8 @@ Assumptions:
 Constraints:
 
 - Scope: the eight features in this document.
-- Schedule: 4 January 2027 to 4 May 2027.
-- Cost: $40,071.99.
+- Schedule: 4 January 2027 to 30 Apr 2027.
+- Cost: $39,440.
 - Quality: the ten acceptance criteria in section 2 and the targets in Milestone 3.
 - Resources: four people and one AI service.
 - Stakeholder expectations: the sponsor accepts the system at the end, and users must be able to use it after short training.
@@ -166,10 +166,10 @@ The scope baseline is the approved scope statement, the WBS and the WBS dictiona
 
 | ID | Objective | Specific and measurable | Time-bound |
 |---|---|---|---|
-| O1 | Deliver the system | All ten acceptance criteria in section 2 pass | 4 May 2027 (working day 86.67) |
-| O2 | Control cost | Total spending stays within $40,071.99 | 4 May 2027 |
-| O3 | Make the AI useful | The AI proposes at least 70% of the tasks on the ten-transcript test set, and every proposal shows its source sentence | 7 Apr 2027 (SM5, build complete) |
-| O4 | Make it usable | In usability testing with five site and office users, at least 18 of 20 task attempts are completed unaided and the average satisfaction rating is at least 4 out of 5 | 14 Apr 2027 (end of activity A24, usability and security tests) |
+| O1 | Deliver the system | All ten acceptance criteria in section 2 pass | 30 Apr 2027 (working day 85) |
+| O2 | Control cost | Total spending stays within $39,440 | 30 Apr 2027 |
+| O3 | Make the AI useful | The AI proposes at least 70% of the tasks on the ten-transcript test set, and every proposal shows its source sentence | 5 Apr 2027 (SM5, build complete) |
+| O4 | Make it usable | In usability testing with five site and office users, at least 18 of 20 task attempts are completed unaided and the average satisfaction rating is at least 4 out of 5 | 9 Apr 2027 (end of activity A24, usability and security tests) |
 
 Each objective supports the company's goal of finishing construction projects on time and within budget: O1 and O2 deliver the product within its limits, O3 makes the tasks reliable, and O4 makes sure people will use them.
 
@@ -186,7 +186,7 @@ Each objective supports the company's goal of finishing construction projects on
 Delivery measures, checked at acceptance:
 
 - All ten acceptance criteria pass and the sponsor signs.
-- The project finishes by 4 May 2027 within $40,071.99.
+- The project finishes by 30 Apr 2027 within $39,440.
 - No critical or high defect is open.
 
 Outcome and benefit measures. The company measures these after the project closes, during a pilot, and the pilot sets the starting values:
@@ -418,11 +418,11 @@ Each level 1 element of the WBS is one deliverable. A deliverable is accepted wh
 
 | ID | WBS element | What is delivered | Accepted when | Finish (working day, date) |
 |---|---|---|---|---|
-| D1 | 1.0 Project management documents | Charter, scope baseline, schedule and budget baseline, quality plan, final report and presentation. | The sponsor approves the charter (SM1), the scope baseline (SM2) and the final report. | 86.67 (4 May 2027) |
-| D2 | 2.0 Requirements and design | Requirements document, user interface design, architecture and database design. | The sponsor approves the requirements (SM2) and the designs pass review (SM3). | 23.00 (3 Feb 2027) |
-| D3 | 3.0 Platform foundation | Development environment, login and roles, company, project and department structure. | Role permission tests pass for every role (AC1) and users can create the company, project and department structure (AC2). | 34.50 (19 Feb 2027) |
-| D4 | 4.0 Meeting input and AI task extraction | Page to paste a meeting transcript, AI service that proposes tasks, screen to review and edit them. | AC3, AC4 and AC5 pass. | 43.84 (4 Mar 2027) |
-| D5 | 5.0 Task assignment and tracking | Assignment of tasks to departments with sub-tasks, and deadline and progress tracking with the status rule. | AC6 and AC7 pass. | 58.34 (25 Mar 2027) |
-| D6 | 6.0 Materials, workers and budget tracking | Registers for materials and workers, and budget tracking linked to tasks. | AC8 passes. | 42.84 (3 Mar 2027) |
-| D7 | 7.0 Reports and dashboard | Auto-drafted reports, the review and approval chain, and the dashboard. | AC9 passes. | 67.84 (7 Apr 2027) |
-| D8 | 8.0 Testing, deployment and training | Tested and deployed system, user manual and user training. | No open critical or high defect, system is deployed, users are trained and the sponsor signs the acceptance (AC10). | 86.67 (4 May 2027) |
+| D1 | 1.0 Project management documents | Charter, scope baseline, schedule and budget baseline, quality plan, final report and presentation. | The sponsor approves the charter (SM1), the scope baseline (SM2) and the final report. | 83 (28 Apr 2027) |
+| D2 | 2.0 Requirements and design | Requirements document, user interface design, architecture and database design. | The sponsor approves the requirements (SM2) and the designs pass review (SM3). | 23 (3 Feb 2027) |
+| D3 | 3.0 Platform foundation | Development environment, login and roles, company, project and department structure. | Role permission tests pass for every role (AC1) and users can create the company, project and department structure (AC2). | 34 (18 Feb 2027) |
+| D4 | 4.0 Meeting input and AI task extraction | Page to paste a meeting transcript, AI service that proposes tasks, screen to review and edit them. | AC3, AC4 and AC5 pass. | 43 (3 Mar 2027) |
+| D5 | 5.0 Task assignment and tracking | Assignment of tasks to departments with sub-tasks, and deadline and progress tracking with the status rule. | AC6 and AC7 pass. | 57 (23 Mar 2027) |
+| D6 | 6.0 Materials, workers and budget tracking | Registers for materials and workers, and budget tracking linked to tasks. | AC8 passes. | 42 (2 Mar 2027) |
+| D7 | 7.0 Reports and dashboard | Auto-drafted reports, the review and approval chain, and the dashboard. | AC9 passes. | 66 (5 Apr 2027) |
+| D8 | 8.0 Testing, deployment and training | Tested and deployed system, user manual and user training. | No open critical or high defect, system is deployed, users are trained and the sponsor signs the acceptance (AC10). | 85 (30 Apr 2027) |

@@ -1069,7 +1069,7 @@
   },
   {
    "id": "gen_actdeps",
-   "label": "Generated M2 section 2: Activity dependencies (58 links, lag, lead, SS, FF)",
+   "label": "Generated M2 section 2: Activity dependencies (57 links, lag, lead, SS, FF)",
    "file_type": "document",
    "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
    "source_location": null,
@@ -1102,7 +1102,7 @@
   },
   {
    "id": "gen_cp",
-   "label": "Generated M2 section 5: Critical path (86.67 days, one path plus A30 by FF)",
+   "label": "Generated M2 section 5: Critical path (85 days, one path)",
    "file_type": "document",
    "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
    "source_location": null,
@@ -1212,7 +1212,7 @@
   },
   {
    "id": "gen_xml",
-   "label": "Generated MS Project XML (46 task records, 4 resources, 38 assignments, 58 links)",
+   "label": "Generated MS Project XML (46 task records, 4 resources, 38 assignments, 57 links)",
    "file_type": "document",
    "source_file": "Generated Milestones/Milestone_2_Schedule_MSProject.xml",
    "source_location": null,

@@ -82,13 +82,13 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <div class="box here"><span class="tag">Follow one piece of work through all three milestones</span>
 <div class="chain" style="margin-top:4pt">
 <div>M1 WBS: work packages 4.2.1 to 4.2.3, under 4.2 AI task extraction service</div>
-<div>M2: activity A13, expected 10.67 days</div>
+<div>M2: activity A13, expected 11 days</div>
 <div>M2: 85.4 hours of role R4</div>
-<div>M2: cost $2,510.08</div>
+<div>M2: cost $2,584</div>
 <div>M3: metric QM4, at least 70%</div>
 <div>M1: criterion AC4</div>
 </div>
-<p>Work packages 4.2.1 to 4.2.3 are nouns, things we deliver (extraction instructions, task proposals with source sentences, and the ten-transcript test set). A13 is the verb phrase "Build the AI task extraction service", the work that produces it. The three duration estimates become 10.67 days. Those days become hours for the person who does the work, and hours times the hourly rate become money. M3 then says how we check the result (the AI must propose at least 70% of the tasks on the test set), and that check is the acceptance criterion AC4 written in M1.</p>
+<p>Work packages 4.2.1 to 4.2.3 are nouns, things we deliver (extraction instructions, task proposals with source sentences, and the ten-transcript test set). A13 is the verb phrase "Build the AI task extraction service", the work that produces it. The three duration estimates become 11 days (the PERT value 10.67 rounded to the nearest whole day). Those days become hours for the person who does the work, and hours times the hourly rate become money. M3 then says how we check the result (the AI must propose at least 70% of the tasks on the test set), and that check is the acceptance criterion AC4 written in M1.</p>
 </div>
 </section>
 
@@ -104,7 +104,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 
 <div class="box here"><span class="tag">In our project</span>
 <ul>
-<li>Temporary: the plan runs from 4 January 2027 to 4 May 2027, which is 86.67 working days (M1 charter).</li>
+<li>Temporary: the plan runs from 4 January 2027 to 30 April 2027, which is 85 working days (M1 charter).</li>
 <li>Unique: a system that reads a meeting transcript and turns it into tracked tasks. The team has not built one before.</li>
 <li>Operations: once the system is handed over, a company using it every day is operations. Our project ends at handover and acceptance by the sponsor.</li>
 <li>Progressive elaboration: M1 stays broad (77 work packages in three levels). M2 adds detail by grouping them into activities with durations. The scope does not change when this happens.</li>
@@ -125,7 +125,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 </table>
 <p>The job is to find the best balance for this project, not to maximise every constraint. The course rule for a request such as "finish one month earlier with no extra money": the project manager analyses the impact and presents options, and the sponsor decides.</p>
 <div class="box here"><span class="tag">In our project</span>
-<p>The M1 charter gives each constraint a number: scope is the eight features, schedule is 4 January to 4 May 2027, cost is $40,071.99, quality is the ten acceptance criteria, resources are four people and one AI service. The charter also works one trade-off. Moving the review and approval chain (work package 7.2) to a later release would bring the end date forward by about three working days, and the sponsor would choose. The same example is slide 4 of the presentation.</p>
+<p>The M1 charter gives each constraint a number: scope is the eight features, schedule is 4 January to 30 April 2027, cost is $39,440, quality is the ten acceptance criteria, resources are four people and one AI service. The charter also works one trade-off. Moving the review and approval chain (work package 7.2) to a later release would bring the end date forward by about three working days, and the sponsor would choose. The same example is slide 4 of the presentation.</p>
 </div>
 </section>
 
@@ -163,7 +163,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <tr><td>Relevant</td><td>Reliable tasks support the company goal of finishing projects on time and within budget.</td></tr>
 <tr><td>Time-bound</td><td>7 April 2027 (milestone SM5, build complete).</td></tr>
 </table>
-<p>The four objectives are O1 deliver all ten acceptance criteria by 4 May 2027, O2 stay within $40,071.99, O3 make the AI useful, O4 make it usable (18 of 20 usability attempts completed unaided, satisfaction at least 4 out of 5).</p>
+<p>The four objectives are O1 deliver all ten acceptance criteria by 30 April 2027, O2 stay within $39,440, O3 make the AI useful, O4 make it usable (18 of 20 usability attempts completed unaided, satisfaction at least 4 out of 5).</p>
 </div>
 
 <h3>Success is more than finishing</h3>
@@ -321,11 +321,11 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 </div>
 <p>A concrete way to remember a lag: concrete must cure for 7 days before the floor is laid. That is a lag of 7 days on an FS link. A lead is the opposite, such as starting testing 3 days before coding ends.</p>
 <div class="box here"><span class="tag">In our project (M2 section 2)</span>
-<p>There are 58 links: 55 FS, 1 SS and 2 FF. By kind, 51 are mandatory, 4 discretionary and 3 external. Three examples:</p>
+<p>There are 57 links: 55 FS, 1 SS and 1 FF. By kind, 50 are mandatory, 4 discretionary and 3 external. Three examples:</p>
 <ul>
 <li>A03 to SM2 and A04 to SM2 have a lag of 2 working days. The sponsor needs two days to review the scope statement and requirements, and the sponsor is outside the team, so these links are external.</li>
 <li>A21 starts 2 working days before A20 finishes (FS with a lead of 2). The approval screens can be started while the last report functions are finished.</li>
-<li>A27 (user manual) starts when A20 starts (SS) and cannot finish before A25 finishes (FF). A30 (final report) cannot finish before A29 finishes (FF).</li>
+<li>A27 (user manual) starts when A20 starts (SS) and cannot finish before A25 finishes (FF).</li>
 </ul>
 </div>
 
@@ -336,7 +336,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 </div>
 <p>Why three numbers? Because one number hides the uncertainty. The weighted average gives the expected duration, and the standard deviation shows how wide the doubt is. In the course example, venue booking has O = 4, M = 7, P = 16, so PERT = (4 + 28 + 16) / 6 = 8 days and SD = (16 - 4) / 6 = 2 days. There is about a 68% chance of finishing in 8 plus or minus 2 days.</p>
 <div class="box here"><span class="tag">In our project (M2 section 3)</span>
-<p>A13 has O = 8, M = 10, P = 16. PERT = (8 + 4 x 10 + 16) / 6 = 10.67 days, SD = (16 - 8) / 6 = 1.33 days. It has the widest range of all activities, because nobody knows how well the AI performs until it meets real transcripts. The effort and duration difference is visible in A02: it lasts 5.50 days, but R1 works full time and R2 half time, so the effort is 66 hours. The 30 expected durations add up to 152.04 days, but the project is 86.67 days, because activities run in parallel.</p>
+<p>A13 has O = 8, M = 10, P = 16. PERT = (8 + 4 x 10 + 16) / 6 = 64 / 6, which rounds to 11 days, and SD = (16 - 8) / 6 = 8 / 6, which rounds to 1 day. It has the widest range of all activities, because nobody knows how well the AI performs until it meets real transcripts. The effort and duration difference is visible in A02: it lasts 6 days, but R1 works full time and R2 half time, so the effort is 72 hours. The 30 expected durations add up to 149 days, but the project is 85 days, because activities run in parallel.</p>
 </div>
 </section>
 
@@ -358,9 +358,9 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <p class="small">D starts at day 11, the larger of B's EF (9) and C's EF (11). B's LF is 11, the smaller of D's LS (11) and E's LS (12). Three rows of the course table are shown.</p>
 
 <div class="box here"><span class="tag">In our project (M2 sections 2, 4 and 5)</span>
-<p>The same method on 30 activities and 7 milestones gives a project of 86.67 working days, finishing on Tuesday 4 May 2027. Eighteen of the 30 activities are critical. A07 (design the user interface) is critical: ES 14.67, EF 23.00, LS 14.67, LF 23.00, float 0. A13 has 5.00 days of float, so a delay of up to five days there does not move the end date.</p>
-<p>The smallest float on a non-critical activity is A04 at 1.00 day. The reason is visible in the numbers. A03 and A04 both feed milestone SM2. A03 finishes at 12.67 and A04 at 11.67, so A04 can slip by one day before it becomes the later of the two. The schedule has little slack, and M2 says so.</p>
-<p>The Gantt chart (an SVG in the milestone folder) shows each activity as a bar on a working-day scale: red bars are critical, blue are not, and the grey tail is the total float. The same schedule is saved as a Microsoft Project XML file (30 activities, 7 milestones, 4 resources, 38 assignments, 58 links). The team should open it once in Microsoft Project and check that the finish date is 4 May 2027.</p>
+<p>The same method on 30 activities and 7 milestones gives a project of 85 working days, finishing on Friday 30 April 2027. Seventeen of the 30 activities are critical. A07 (design the user interface) is critical: ES 15, EF 23, LS 15, LF 23, float 0. A13 has 4 days of float, so a delay of up to four days there does not move the end date.</p>
+<p>The smallest float on a non-critical activity is A04 at 1 day. The reason is visible in the numbers. A03 and A04 both feed milestone SM2. A03 finishes at 13 and A04 at 12, so A04 can slip by one day before it becomes the later of the two. The schedule has little slack, and M2 says so.</p>
+<p>The Gantt chart (an SVG in the milestone folder) shows each activity as a bar on a working-day scale: black bars are critical and white bars are not, as in Microsoft Project. The same schedule is saved as a Microsoft Project XML file (30 activities, 7 milestones, 4 resources, 38 assignments, 57 links). The team should open it once in Microsoft Project and check that the finish date is 30 April 2027.</p>
 </div>
 
 <h3>Compression and control</h3>
@@ -369,7 +369,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 </div>
 <p>Compress only the critical activities, because shortening a non-critical one does not change the end date. Crash the cheapest per day first, and check afterwards whether another path became critical. SPI compares the value of work done (EV) with the value of work planned by that date (PV).</p>
 <div class="box here"><span class="tag">In our project</span>
-<p>The schedule is not compressed. The SPI formula is used in M3 as quality metric QM12: at each of the seven milestones the project manager divides EV by PV, using the PV values in M2 section 8 (for example $5,233.44 at SM2). A value under 0.9 triggers a check of the delayed activities.</p>
+<p>The schedule is not compressed. The SPI formula is used in M3 as quality metric QM12: at each of the seven milestones the project manager divides EV by PV, using the PV values in M2 section 8 (for example $5,328 at SM2). A value under 90% triggers a check of the delayed activities.</p>
 </div>
 </section>
 
@@ -381,17 +381,17 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <p>Resource estimation asks who and what the work needs. Cost breakdown asks what each piece costs. The budget asks how much money to ask for, including a cushion. The reasoning is a staircase, and each step is one line of arithmetic.</p>
 <table>
 <tr><th>Step</th><th>Rule</th><th class="n">CMTS amount</th></tr>
-<tr><td>Labor</td><td>Hours of each role x hourly rate (R1 $30, R2 $24, R3 $28, R4 $28), added over 30 activities</td><td class="n">$34,379.36</td></tr>
-<tr><td>Non-labor</td><td>Hosting and domain ($145), AI service use ($120), refreshments for the usability test ($50)</td><td class="n">$315.00</td></tr>
-<tr><td>Base cost</td><td>Labor plus non-labor</td><td class="n">$34,694.36</td></tr>
-<tr><td>Contingency reserve</td><td>10% of base cost, for risks the team can already name</td><td class="n">$3,469.44</td></tr>
-<tr><td>Cost baseline</td><td>Base cost plus contingency</td><td class="n">$38,163.80</td></tr>
-<tr><td>Management reserve</td><td>5% of the cost baseline, for unknown problems, controlled by the sponsor</td><td class="n">$1,908.19</td></tr>
-<tr><td>Project budget</td><td>Cost baseline plus management reserve</td><td class="n">$40,071.99</td></tr>
+<tr><td>Labor</td><td>Hours of each role x hourly rate (R1 $30, R2 $24, R3 $28, R4 $28), added over 30 activities</td><td class="n">$33,832</td></tr>
+<tr><td>Non-labor</td><td>Hosting and domain ($145), AI service use ($120), refreshments for the usability test ($50)</td><td class="n">$315</td></tr>
+<tr><td>Base cost</td><td>Labor plus non-labor</td><td class="n">$34,147</td></tr>
+<tr><td>Contingency reserve</td><td>10% of base cost, for risks the team can already name</td><td class="n">$3,415</td></tr>
+<tr><td>Cost baseline</td><td>Base cost plus contingency</td><td class="n">$37,562</td></tr>
+<tr><td>Management reserve</td><td>5% of the cost baseline, for unknown problems, controlled by the sponsor</td><td class="n">$1,878</td></tr>
+<tr><td>Project budget</td><td>Cost baseline plus management reserve</td><td class="n">$39,440</td></tr>
 </table>
 <div class="box here"><span class="tag">In our project: the cost of A13 worked by hand (M2 sections 6 and 7)</span>
-<p>The expected duration is 10.67 days. At 8 hours a day that is 85.36 hours (shown as 85.4) for R4. At $28 an hour the labor is $2,390.08. Add the $120 of AI service use and the activity costs $2,510.08, which is the figure shown for sub-deliverable 4.2. Cost is shown down to level 2, because an activity is estimated for all of its work packages together.</p>
-<p>The whole cost is then grouped by the WBS, because the WBS is how the scope is organised. Deliverable 8.0 (testing, deployment and training) is the largest share at 20.3%, and 6.0 (materials, workers and budget tracking) is the smallest at 8.1%. Hours come from the durations, so a change in an estimate in M2 section 3 changes the hours, the costs and the budget together. R3 is the busiest role at an average load of 59%, and no role is assigned more than 100% of its time at any point.</p>
+<p>The expected duration is 11 days. At 8 hours a day that is 88 hours for R4. At $28 an hour the labor is $2,464. Add the $120 of AI service use and the activity costs $2,584, which is the figure shown for sub-deliverable 4.2. Cost is shown down to level 2, because an activity is estimated for all of its work packages together.</p>
+<p>The whole cost is then grouped by the WBS, because the WBS is how the scope is organised. Deliverable 8.0 (testing, deployment and training) is the largest share at 21%, and 6.0 (materials, workers and budget tracking) is the smallest at 8%. Hours come from the durations, so a change in an estimate in M2 section 3 changes the hours, the costs and the budget together. R3 is the busiest role at an average load of 58%, and no role is assigned more than 100% of its time at any point.</p>
 <p>Reserves are not spread across the schedule, because they are spent only if a risk happens. The planned value at each milestone is the cumulative planned cost of the work scheduled up to that day.</p>
 </div>
 <p class="small">The hourly rates, the 10% and 5% reserves and the assignment of R1 to R4 to named team members are planning assumptions. The sponsor confirms them when approving the baseline.</p>
@@ -432,7 +432,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 </div>
 <p>The course has no template for a final report. It does say that Close Project or Phase is the integration process in the closing group, and that its output is the final transition and the final report. The idea of integration is that scope, time, cost and quality must tell one consistent story.</p>
 <div class="box here"><span class="tag">In our project (M3 sections 5 and 6)</span>
-<p>The final integrated report has a project summary table (8 deliverables, 25 sub-deliverables, 77 work packages, 30 activities, 86.67 days, $40,071.99), then a scope, schedule, cost and quality summary, the plan across the five process groups and the change control path. Its central table joins each deliverable D1 to D8 to its activities, finish day, cost, acceptance criteria and quality objectives. The costs in that table add up to the base cost of $34,694.36, which is the check that nothing was lost.</p>
+<p>The final integrated report has a project summary table (8 deliverables, 25 sub-deliverables, 77 work packages, 30 activities, 85 days, $39,440), then a scope, schedule, cost and quality summary, the plan across the five process groups and the change control path. Its central table joins each deliverable D1 to D8 to its activities, finish day, cost, acceptance criteria and quality objectives. The costs in that table add up to the base cost of $34,147, which is the check that nothing was lost.</p>
 <p>The presentation has 10 slides in the course order, and adds slides on schedule, budget, quality and integration, because the last milestone covers them. Slides 1 to 3 go to Mohamud, 4 and 5 to Mohamed Mustafa, 6 to 8 to MohamedElghali and 9 and 10 to Nour El Deen, which satisfies "every member presents". The split is a suggestion the team can change.</p>
 </div>
 <h3>What the course rubric rewards</h3>
@@ -488,7 +488,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <h3>Our project in numbers</h3>
 <table>
 <tr><th>Scope (M1)</th><th>Time (M2)</th><th>Cost (M2)</th><th>Quality (M3)</th></tr>
-<tr><td>8 deliverables<br>25 sub-deliverables<br>77 work packages<br>10 acceptance criteria<br>4 objectives</td><td>30 activities<br>7 milestones<br>58 links<br>86.67 working days<br>4 Jan to 4 May 2027<br>18 critical activities</td><td>1,256.3 hours<br>Base cost $34,694.36<br>Baseline $38,163.80<br>Budget $40,071.99</td><td>8 objectives<br>13 metrics<br>8 assurance activities<br>8 tests</td></tr>
+<tr><td>8 deliverables<br>25 sub-deliverables<br>77 work packages<br>10 acceptance criteria<br>4 objectives</td><td>30 activities<br>7 milestones<br>57 links<br>85 working days<br>4 Jan to 30 Apr 2027<br>17 critical activities</td><td>1,236 hours<br>Base cost $34,147<br>Baseline $37,562<br>Budget $39,440</td><td>8 objectives<br>13 metrics<br>8 assurance activities<br>8 tests</td></tr>
 </table>
 
 <h3>Mistakes the course warns about</h3>

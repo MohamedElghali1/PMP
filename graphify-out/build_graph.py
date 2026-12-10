@@ -263,10 +263,10 @@ gen = {
  "gen_wbs": ("Generated M1 section 4: WBS (8 deliverables, 25 sub-deliverables, 77 work packages, dictionary)", G1, "ins_wbs", ["cc_wbs", "cc_wbs_dict"]),
  "gen_deliverables": ("Generated M1 section 5: Project deliverables D1-D8", G1, "ins_deliverables", ["cc_scope_stmt"]),
  "gen_actlist": ("Generated M2 section 1: Activity list (30 activities, 7 milestones)", G2, "ins_actlist", ["cc_activities"]),
- "gen_actdeps": ("Generated M2 section 2: Activity dependencies (58 links, lag, lead, SS, FF)", G2, "ins_actdeps", ["cc_dependencies", "cc_network"]),
+ "gen_actdeps": ("Generated M2 section 2: Activity dependencies (57 links, lag, lead, SS, FF)", G2, "ins_actdeps", ["cc_dependencies", "cc_network"]),
  "gen_durations": ("Generated M2 section 3: Duration estimates (PERT)", G2, "ins_durations", ["cc_pert"]),
  "gen_gantt": ("Generated M2 section 4: Gantt chart (SVG and MS Project XML)", G2, "ins_gantt", ["cc_gantt"]),
- "gen_cp": ("Generated M2 section 5: Critical path (86.67 days, one path plus A30 by FF)", G2, "ins_cp", ["cc_cpm"]),
+ "gen_cp": ("Generated M2 section 5: Critical path (85 days, one path)", G2, "ins_cp", ["cc_cpm"]),
  "gen_resest": ("Generated M2 section 6: Resource estimation (PMBOK basics)", G2, "ins_resest", ["cc_gap_cost"]),
  "gen_costbd": ("Generated M2 section 7: Cost breakdown (PMBOK basics)", G2, "ins_costbd", ["cc_gap_cost"]),
  "gen_budget": ("Generated M2 section 8: Project budget (PMBOK basics)", G2, "ins_budget", ["cc_gap_cost"]),
@@ -288,7 +288,7 @@ for a, b in [("gen_wbs", "gen_actlist"), ("gen_deliverables", "gen_wbs"), ("gen_
              ("gen_charter", "gen_objectives"), ("gen_scopestmt", "gen_qobj"), ("gen_qobj", "gen_qmetrics"), ("gen_qobj", "gen_qa"), ("gen_qa", "gen_qc"),
              ("gen_budget", "gen_final"), ("gen_cp", "gen_final"), ("gen_qc", "gen_final"), ("gen_final", "gen_pres"), ("gen_budget", "gen_charter")]:
     E(a, b, "feeds", G1)
-N("gen_xml", "Generated MS Project XML (46 task records, 4 resources, 38 assignments, 58 links)", GX, "document")
+N("gen_xml", "Generated MS Project XML (46 task records, 4 resources, 38 assignments, 57 links)", GX, "document")
 E("gen_xml", "gen_gantt", "implements", GX)
 E("gen_xml", "gen_cp", "implements", GX)
 for a, b in [("gen_wbs", "m1_wbs"), ("gen_actlist", "m2_acts"), ("gen_qobj", "m3_qobj")]:

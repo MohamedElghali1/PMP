@@ -48,7 +48,7 @@ ACTS = [
  ("A27","Write the user manual","8.3",(4,6,8),[("A20","SS",0,"D"),("A25","FF",0,"M")],{"R1":1.0},0),
  ("A28","Train site and office users","8.3",(2,3,4),[("SM6","FS",0,"M"),("A27","FS",0,"M")],{"R1":0.5,"R2":0.5},0),
  ("A29","Hand over the system and obtain sponsor acceptance","8.2",(1,2,3),[("A28","FS",0,"M")],{"R1":0.5,"R3":0.5},0),
- ("A30","Prepare the final report and presentation","1.5",(5,6,8),[("A25","FS",0,"M"),("A29","FF",0,"M")],{"R1":0.5,"R2":0.5},0),
+ ("A30","Prepare the final report and presentation","1.5",(5,6,8),[("A25","FS",0,"M")],{"R1":0.5,"R2":0.5},0),
  ("SM1","Charter approved","",None,[("A01","FS",0,"E")],{},0),
  ("SM7","Project closed","",None,[("A29","FS",0,"M"),("A30","FS",0,"M")],{},0),
 ]
@@ -157,7 +157,7 @@ def compute():
         o = m = p = None
         if est:
             o, m, p = est
-            d = round((o + 4*m + p) / 6 * 100)  # hundredths of a day
+            d = int((o + 4*m + p) / 6 + 0.5) * 100  # whole working days (PERT rounded to the nearest day), stored as hundredths
         A[i] = dict(id=i, name=name, wp=wp, est=est, preds=preds, res=res, nonlabor=nl, d=d,
                     ms=(est is None))
         order.append(i)

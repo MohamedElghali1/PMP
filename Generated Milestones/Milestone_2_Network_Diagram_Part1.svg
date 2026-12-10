@@ -1,156 +1,156 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2538" height="342" viewBox="0 0 2538 342" font-family="Arial, sans-serif" font-size="9">
-<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker><marker id="arc" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker><marker id="arc" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#000"/></marker></defs>
 <rect width="2538" height="342" fill="white"/>
 <text x="10" y="22" font-size="13" font-weight="bold">Network diagram, part 1 of 2 (activity on node, durations in working days)</text>
-<polyline points="242,83.0 259.0,83.0 259.0,83.0 276,83.0" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#arc)"/>
-<polyline points="444,83.0 461.0,83.0 461.0,83.0 478,83.0" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#arc)"/>
-<polyline points="646,83.0 663.0,83.0 663.0,83.0 680,83.0" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#arc)"/>
-<polyline points="646,83.0 663.0,83.0 663.0,167.0 680,167.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="848,83.0 865.0,83.0 865.0,83.0 882,83.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
-<text x="867.0" y="81.0" fill="#555" font-size="8">FS +2d</text>
-<polyline points="848,167.0 865.0,167.0 865.0,83.0 882,83.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
-<text x="867.0" y="123.0" fill="#555" font-size="8">FS +2d</text>
-<polyline points="848,83.0 865.0,83.0 865.0,251.0 882,251.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="848,167.0 865.0,167.0 865.0,167.0 882,167.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="1050,83.0 1067.0,83.0 1067.0,83.0 1084,83.0" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#arc)"/>
-<polyline points="1050,83.0 1067.0,83.0 1067.0,167.0 1084,167.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="1252,83.0 1269.0,83.0 1269.0,83.0 1286,83.0" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#arc)"/>
-<polyline points="1252,167.0 1269.0,167.0 1269.0,83.0 1286,83.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="1050,83.0 1067.0,83.0 1067.0,251.0 1084,251.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="1454,83.0 1471.0,83.0 1471.0,83.0 1488,83.0" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#arc)"/>
-<polyline points="1252,251.0 1370.0,251.0 1370.0,83.0 1488,83.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="1050,251.0 1269.0,251.0 1269.0,83.0 1488,83.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="1050,167.0 1269.0,167.0 1269.0,83.0 1488,83.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="1656,83.0 1673.0,83.0 1673.0,83.0 1690,83.0" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#arc)"/>
-<polyline points="1858,83.0 1875.0,83.0 1875.0,83.0 1892,83.0" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#arc)"/>
+<polyline points="242,83.0 259.0,83.0 259.0,83.0 276,83.0" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arc)"/>
+<polyline points="444,83.0 461.0,83.0 461.0,83.0 478,83.0" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arc)"/>
+<polyline points="646,83.0 663.0,83.0 663.0,83.0 680,83.0" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arc)"/>
+<polyline points="646,83.0 663.0,83.0 663.0,167.0 680,167.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="848,83.0 865.0,83.0 865.0,83.0 882,83.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
+<text x="867.0" y="81.0" fill="#777" font-size="8">FS +2d</text>
+<polyline points="848,167.0 865.0,167.0 865.0,83.0 882,83.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
+<text x="867.0" y="123.0" fill="#777" font-size="8">FS +2d</text>
+<polyline points="848,83.0 865.0,83.0 865.0,251.0 882,251.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="848,167.0 865.0,167.0 865.0,167.0 882,167.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="1050,83.0 1067.0,83.0 1067.0,83.0 1084,83.0" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arc)"/>
+<polyline points="1050,83.0 1067.0,83.0 1067.0,167.0 1084,167.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="1252,83.0 1269.0,83.0 1269.0,83.0 1286,83.0" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arc)"/>
+<polyline points="1252,167.0 1269.0,167.0 1269.0,83.0 1286,83.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="1050,83.0 1067.0,83.0 1067.0,251.0 1084,251.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="1454,83.0 1471.0,83.0 1471.0,83.0 1488,83.0" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arc)"/>
+<polyline points="1252,251.0 1370.0,251.0 1370.0,83.0 1488,83.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="1050,251.0 1269.0,251.0 1269.0,83.0 1488,83.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="1050,167.0 1269.0,167.0 1269.0,83.0 1488,83.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="1656,83.0 1673.0,83.0 1673.0,83.0 1690,83.0" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arc)"/>
+<polyline points="1858,83.0 1875.0,83.0 1875.0,83.0 1892,83.0" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arc)"/>
 <line x1="2060" y1="83.0" x2="2088" y2="83.0" stroke="#888"/>
 <text x="2062" y="80.0" fill="#888" font-size="8">to A15</text>
-<polyline points="2060,83.0 2077.0,83.0 2077.0,83.0 2094,83.0" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#arc)"/>
-<polyline points="1454,83.0 1471.0,83.0 1471.0,167.0 1488,167.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="1252,251.0 1370.0,251.0 1370.0,167.0 1488,167.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="2262,83.0 2279.0,83.0 2279.0,83.0 2296,83.0" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#arc)"/>
-<polyline points="1656,167.0 1976.0,167.0 1976.0,83.0 2296,83.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="2060,83.0 2077.0,83.0 2077.0,83.0 2094,83.0" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arc)"/>
+<polyline points="1454,83.0 1471.0,83.0 1471.0,167.0 1488,167.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="1252,251.0 1370.0,251.0 1370.0,167.0 1488,167.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="2262,83.0 2279.0,83.0 2279.0,83.0 2296,83.0" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arc)"/>
+<polyline points="1656,167.0 1976.0,167.0 1976.0,83.0 2296,83.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
 <line x1="2464" y1="83.0" x2="2492" y2="83.0" stroke="#888"/>
 <text x="2466" y="80.0" fill="#888" font-size="8">to A15</text>
-<polyline points="2060,83.0 2077.0,83.0 2077.0,167.0 2094,167.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="2060,83.0 2077.0,83.0 2077.0,167.0 2094,167.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
 <line x1="2262" y1="167.0" x2="2290" y2="167.0" stroke="#888"/>
 <text x="2264" y="164.0" fill="#888" font-size="8">to A20</text>
 <line x1="2262" y1="167.0" x2="2290" y2="167.0" stroke="#888"/>
 <text x="2264" y="164.0" fill="#888" font-size="8">to A22</text>
-<polyline points="2060,83.0 2077.0,83.0 2077.0,251.0 2094,251.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="2060,83.0 2077.0,83.0 2077.0,251.0 2094,251.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
 <line x1="2262" y1="251.0" x2="2290" y2="251.0" stroke="#888"/>
 <text x="2264" y="248.0" fill="#888" font-size="8">to A20</text>
 <line x1="2262" y1="251.0" x2="2290" y2="251.0" stroke="#888"/>
 <text x="2264" y="248.0" fill="#888" font-size="8">to A22</text>
-<polyline points="2060,83.0 2178.0,83.0 2178.0,167.0 2296,167.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="2262,167.0 2279.0,167.0 2279.0,167.0 2296,167.0" fill="none" stroke="#555" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="2060,83.0 2178.0,83.0 2178.0,167.0 2296,167.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
+<polyline points="2262,167.0 2279.0,167.0 2279.0,167.0 2296,167.0" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ar)"/>
 <line x1="2464" y1="167.0" x2="2492" y2="167.0" stroke="#888"/>
 <text x="2466" y="164.0" fill="#888" font-size="8">to A20</text>
 <line x1="2464" y1="167.0" x2="2492" y2="167.0" stroke="#888"/>
 <text x="2466" y="164.0" fill="#888" font-size="8">to A22</text>
-<rect x="74" y="50" width="168" height="66" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
-<text x="79" y="63" font-weight="bold" font-size="10">A01  3.00 d</text>
+<rect x="74" y="50" width="168" height="66" rx="3" fill="#dcdcdc" stroke="#000" stroke-width="3"/>
+<text x="79" y="63" font-weight="bold" font-size="10">A01  3 d</text>
 <text x="79" y="77">Develop the project charter</text>
-<text x="79" y="93">ES 0.00   EF 3.00</text>
-<text x="79" y="107">LS 0.00   LF 3.00   Float 0.00</text>
-<rect x="276" y="50" width="168" height="66" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+<text x="79" y="93">ES 0   EF 3</text>
+<text x="79" y="107">LS 0   LF 3   Float 0</text>
+<rect x="276" y="50" width="168" height="66" rx="3" fill="#dcdcdc" stroke="#000" stroke-width="3"/>
 <text x="281" y="63" font-weight="bold" font-size="10">SM1  milestone</text>
 <text x="281" y="77">Charter approved</text>
-<text x="281" y="93">ES 3.00   EF 3.00</text>
-<text x="281" y="107">LS 3.00   LF 3.00   Float 0.00</text>
-<rect x="478" y="50" width="168" height="66" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
-<text x="483" y="63" font-weight="bold" font-size="10">A02  5.50 d</text>
+<text x="281" y="93">ES 3   EF 3</text>
+<text x="281" y="107">LS 3   LF 3   Float 0</text>
+<rect x="478" y="50" width="168" height="66" rx="3" fill="#dcdcdc" stroke="#000" stroke-width="3"/>
+<text x="483" y="63" font-weight="bold" font-size="10">A02  6 d</text>
 <text x="483" y="77">Collect requirements from st...</text>
-<text x="483" y="93">ES 3.00   EF 8.50</text>
-<text x="483" y="107">LS 3.00   LF 8.50   Float 0.00</text>
-<rect x="680" y="50" width="168" height="66" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
-<text x="685" y="63" font-weight="bold" font-size="10">A03  4.17 d</text>
+<text x="483" y="93">ES 3   EF 9</text>
+<text x="483" y="107">LS 3   LF 9   Float 0</text>
+<rect x="680" y="50" width="168" height="66" rx="3" fill="#dcdcdc" stroke="#000" stroke-width="3"/>
+<text x="685" y="63" font-weight="bold" font-size="10">A03  4 d</text>
 <text x="685" y="77">Write the scope statement, W...</text>
-<text x="685" y="93">ES 8.50   EF 12.67</text>
-<text x="685" y="107">LS 8.50   LF 12.67   Float 0.00</text>
-<rect x="680" y="134" width="168" height="66" rx="3" fill="#eaf2fb" stroke="#2e6da4" stroke-width="1"/>
-<text x="685" y="147" font-weight="bold" font-size="10">A04  3.17 d</text>
+<text x="685" y="93">ES 9   EF 13</text>
+<text x="685" y="107">LS 9   LF 13   Float 0</text>
+<rect x="680" y="134" width="168" height="66" rx="3" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="685" y="147" font-weight="bold" font-size="10">A04  3 d</text>
 <text x="685" y="161">Write the requirements docum...</text>
-<text x="685" y="177">ES 8.50   EF 11.67</text>
-<text x="685" y="191">LS 9.50   LF 12.67   Float 1.00</text>
-<rect x="882" y="50" width="168" height="66" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+<text x="685" y="177">ES 9   EF 12</text>
+<text x="685" y="191">LS 10   LF 13   Float 1</text>
+<rect x="882" y="50" width="168" height="66" rx="3" fill="#dcdcdc" stroke="#000" stroke-width="3"/>
 <text x="887" y="63" font-weight="bold" font-size="10">SM2  milestone</text>
 <text x="887" y="77">Requirements and scope appro...</text>
-<text x="887" y="93">ES 14.67   EF 14.67</text>
-<text x="887" y="107">LS 14.67   LF 14.67   Float 0.00</text>
-<rect x="882" y="218" width="168" height="66" rx="3" fill="#eaf2fb" stroke="#2e6da4" stroke-width="1"/>
-<text x="887" y="231" font-weight="bold" font-size="10">A05  5.17 d</text>
+<text x="887" y="93">ES 15   EF 15</text>
+<text x="887" y="107">LS 15   LF 15   Float 0</text>
+<rect x="882" y="218" width="168" height="66" rx="3" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="887" y="231" font-weight="bold" font-size="10">A05  5 d</text>
 <text x="887" y="245">Build the schedule and budge...</text>
-<text x="887" y="261">ES 12.67   EF 17.84</text>
-<text x="887" y="275">LS 17.83   LF 23.00   Float 5.16</text>
-<rect x="882" y="134" width="168" height="66" rx="3" fill="#eaf2fb" stroke="#2e6da4" stroke-width="1"/>
-<text x="887" y="147" font-weight="bold" font-size="10">A06  3.00 d</text>
+<text x="887" y="261">ES 13   EF 18</text>
+<text x="887" y="275">LS 18   LF 23   Float 5</text>
+<rect x="882" y="134" width="168" height="66" rx="3" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="887" y="147" font-weight="bold" font-size="10">A06  3 d</text>
 <text x="887" y="161">Write the quality plan</text>
-<text x="887" y="177">ES 11.67   EF 14.67</text>
-<text x="887" y="191">LS 20.00   LF 23.00   Float 8.33</text>
-<rect x="1084" y="50" width="168" height="66" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
-<text x="1089" y="63" font-weight="bold" font-size="10">A07  8.33 d</text>
+<text x="887" y="177">ES 12   EF 15</text>
+<text x="887" y="191">LS 20   LF 23   Float 8</text>
+<rect x="1084" y="50" width="168" height="66" rx="3" fill="#dcdcdc" stroke="#000" stroke-width="3"/>
+<text x="1089" y="63" font-weight="bold" font-size="10">A07  8 d</text>
 <text x="1089" y="77">Design the user interface</text>
-<text x="1089" y="93">ES 14.67   EF 23.00</text>
-<text x="1089" y="107">LS 14.67   LF 23.00   Float 0.00</text>
-<rect x="1084" y="134" width="168" height="66" rx="3" fill="#eaf2fb" stroke="#2e6da4" stroke-width="1"/>
-<text x="1089" y="147" font-weight="bold" font-size="10">A08  6.17 d</text>
+<text x="1089" y="93">ES 15   EF 23</text>
+<text x="1089" y="107">LS 15   LF 23   Float 0</text>
+<rect x="1084" y="134" width="168" height="66" rx="3" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="1089" y="147" font-weight="bold" font-size="10">A08  6 d</text>
 <text x="1089" y="161">Design the architecture, dat...</text>
-<text x="1089" y="177">ES 14.67   EF 20.84</text>
-<text x="1089" y="191">LS 16.83   LF 23.00   Float 2.16</text>
-<rect x="1286" y="50" width="168" height="66" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+<text x="1089" y="177">ES 15   EF 21</text>
+<text x="1089" y="191">LS 17   LF 23   Float 2</text>
+<rect x="1286" y="50" width="168" height="66" rx="3" fill="#dcdcdc" stroke="#000" stroke-width="3"/>
 <text x="1291" y="63" font-weight="bold" font-size="10">SM3  milestone</text>
 <text x="1291" y="77">Design complete</text>
-<text x="1291" y="93">ES 23.00   EF 23.00</text>
-<text x="1291" y="107">LS 23.00   LF 23.00   Float 0.00</text>
-<rect x="1084" y="218" width="168" height="66" rx="3" fill="#eaf2fb" stroke="#2e6da4" stroke-width="1"/>
-<text x="1089" y="231" font-weight="bold" font-size="10">A09  3.17 d</text>
+<text x="1291" y="93">ES 23   EF 23</text>
+<text x="1291" y="107">LS 23   LF 23   Float 0</text>
+<rect x="1084" y="218" width="168" height="66" rx="3" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="1089" y="231" font-weight="bold" font-size="10">A09  3 d</text>
 <text x="1089" y="245">Set up the development envir...</text>
-<text x="1089" y="261">ES 14.67   EF 17.84</text>
-<text x="1089" y="275">LS 19.83   LF 23.00   Float 5.16</text>
-<rect x="1488" y="50" width="168" height="66" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
-<text x="1493" y="63" font-weight="bold" font-size="10">A10  6.33 d</text>
+<text x="1089" y="261">ES 15   EF 18</text>
+<text x="1089" y="275">LS 20   LF 23   Float 5</text>
+<rect x="1488" y="50" width="168" height="66" rx="3" fill="#dcdcdc" stroke="#000" stroke-width="3"/>
+<text x="1493" y="63" font-weight="bold" font-size="10">A10  6 d</text>
 <text x="1493" y="77">Build login and role access</text>
-<text x="1493" y="93">ES 23.00   EF 29.33</text>
-<text x="1493" y="107">LS 23.00   LF 29.33   Float 0.00</text>
-<rect x="1690" y="50" width="168" height="66" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
-<text x="1695" y="63" font-weight="bold" font-size="10">A11  5.17 d</text>
+<text x="1493" y="93">ES 23   EF 29</text>
+<text x="1493" y="107">LS 23   LF 29   Float 0</text>
+<rect x="1690" y="50" width="168" height="66" rx="3" fill="#dcdcdc" stroke="#000" stroke-width="3"/>
+<text x="1695" y="63" font-weight="bold" font-size="10">A11  5 d</text>
 <text x="1695" y="77">Build the company, project a...</text>
-<text x="1695" y="93">ES 29.33   EF 34.50</text>
-<text x="1695" y="107">LS 29.33   LF 34.50   Float 0.00</text>
-<rect x="1892" y="50" width="168" height="66" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+<text x="1695" y="93">ES 29   EF 34</text>
+<text x="1695" y="107">LS 29   LF 34   Float 0</text>
+<rect x="1892" y="50" width="168" height="66" rx="3" fill="#dcdcdc" stroke="#000" stroke-width="3"/>
 <text x="1897" y="63" font-weight="bold" font-size="10">SM4  milestone</text>
 <text x="1897" y="77">Platform ready</text>
-<text x="1897" y="93">ES 34.50   EF 34.50</text>
-<text x="1897" y="107">LS 34.50   LF 34.50   Float 0.00</text>
-<rect x="2094" y="50" width="168" height="66" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
-<text x="2099" y="63" font-weight="bold" font-size="10">A12  4.17 d</text>
+<text x="1897" y="93">ES 34   EF 34</text>
+<text x="1897" y="107">LS 34   LF 34   Float 0</text>
+<rect x="2094" y="50" width="168" height="66" rx="3" fill="#dcdcdc" stroke="#000" stroke-width="3"/>
+<text x="2099" y="63" font-weight="bold" font-size="10">A12  4 d</text>
 <text x="2099" y="77">Build the transcript input p...</text>
-<text x="2099" y="93">ES 34.50   EF 38.67</text>
-<text x="2099" y="107">LS 34.50   LF 38.67   Float 0.00</text>
-<rect x="1488" y="134" width="168" height="66" rx="3" fill="#eaf2fb" stroke="#2e6da4" stroke-width="1"/>
-<text x="1493" y="147" font-weight="bold" font-size="10">A13  10.67 d</text>
+<text x="2099" y="93">ES 34   EF 38</text>
+<text x="2099" y="107">LS 34   LF 38   Float 0</text>
+<rect x="1488" y="134" width="168" height="66" rx="3" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="1493" y="147" font-weight="bold" font-size="10">A13  11 d</text>
 <text x="1493" y="161">Build the AI task extraction...</text>
-<text x="1493" y="177">ES 23.00   EF 33.67</text>
-<text x="1493" y="191">LS 28.00   LF 38.67   Float 5.00</text>
-<rect x="2296" y="50" width="168" height="66" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
-<text x="2301" y="63" font-weight="bold" font-size="10">A14  5.17 d</text>
+<text x="1493" y="177">ES 23   EF 34</text>
+<text x="1493" y="191">LS 27   LF 38   Float 4</text>
+<rect x="2296" y="50" width="168" height="66" rx="3" fill="#dcdcdc" stroke="#000" stroke-width="3"/>
+<text x="2301" y="63" font-weight="bold" font-size="10">A14  5 d</text>
 <text x="2301" y="77">Build the task review and ed...</text>
-<text x="2301" y="93">ES 38.67   EF 43.84</text>
-<text x="2301" y="107">LS 38.67   LF 43.84   Float 0.00</text>
-<rect x="2094" y="134" width="168" height="66" rx="3" fill="#eaf2fb" stroke="#2e6da4" stroke-width="1"/>
-<text x="2099" y="147" font-weight="bold" font-size="10">A17  4.17 d</text>
+<text x="2301" y="93">ES 38   EF 43</text>
+<text x="2301" y="107">LS 38   LF 43   Float 0</text>
+<rect x="2094" y="134" width="168" height="66" rx="3" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="2099" y="147" font-weight="bold" font-size="10">A17  4 d</text>
 <text x="2099" y="161">Build the material register</text>
-<text x="2099" y="177">ES 34.50   EF 38.67</text>
-<text x="2099" y="191">LS 50.00   LF 54.17   Float 15.50</text>
-<rect x="2094" y="218" width="168" height="66" rx="3" fill="#eaf2fb" stroke="#2e6da4" stroke-width="1"/>
-<text x="2099" y="231" font-weight="bold" font-size="10">A18  4.17 d</text>
+<text x="2099" y="177">ES 34   EF 38</text>
+<text x="2099" y="191">LS 49   LF 53   Float 15</text>
+<rect x="2094" y="218" width="168" height="66" rx="3" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="2099" y="231" font-weight="bold" font-size="10">A18  4 d</text>
 <text x="2099" y="245">Build the worker register an...</text>
-<text x="2099" y="261">ES 34.50   EF 38.67</text>
-<text x="2099" y="275">LS 54.17   LF 58.34   Float 19.67</text>
-<rect x="2296" y="134" width="168" height="66" rx="3" fill="#eaf2fb" stroke="#2e6da4" stroke-width="1"/>
-<text x="2301" y="147" font-weight="bold" font-size="10">A19  4.17 d</text>
+<text x="2099" y="261">ES 34   EF 38</text>
+<text x="2099" y="275">LS 53   LF 57   Float 19</text>
+<rect x="2296" y="134" width="168" height="66" rx="3" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="2301" y="147" font-weight="bold" font-size="10">A19  4 d</text>
 <text x="2301" y="161">Build budget tracking</text>
-<text x="2301" y="177">ES 38.67   EF 42.84</text>
-<text x="2301" y="191">LS 54.17   LF 58.34   Float 15.50</text>
+<text x="2301" y="177">ES 38   EF 42</text>
+<text x="2301" y="191">LS 53   LF 57   Float 15</text>
 </svg>
