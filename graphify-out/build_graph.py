@@ -269,7 +269,7 @@ gen = {
  "gen_cp": ("Generated M2 section 5: Critical path (85 days, one path)", G2, "ins_cp", ["cc_cpm"]),
  "gen_resest": ("Generated M2 section 6: Resource estimation (PMBOK basics)", G2, "ins_resest", ["cc_gap_cost"]),
  "gen_costbd": ("Generated M2 section 7: Cost breakdown (PMBOK basics)", G2, "ins_costbd", ["cc_gap_cost"]),
- "gen_budget": ("Generated M2 section 8: Project budget (PMBOK basics)", G2, "ins_budget", ["cc_gap_cost"]),
+ "gen_budget": ("Project budget (PMBOK basics): quoted in M1 charter and M3 report; M2 no longer has a budget section (user decision)", G2, "ins_budget", ["cc_gap_cost"]),
  "gen_qobj": ("Generated M3 section 1: Quality objectives QO1-QO8 (PMBOK basics)", G3, "ins_qobj", ["cc_gap_quality"]),
  "gen_qmetrics": ("Generated M3 section 2: Quality metrics QM1-QM13, SPI", G3, "ins_qmetrics", ["cc_gap_quality", "cc_spi"]),
  "gen_qa": ("Generated M3 section 3: Quality assurance plan QA1-QA8", G3, "ins_qa", ["cc_gap_quality"]),

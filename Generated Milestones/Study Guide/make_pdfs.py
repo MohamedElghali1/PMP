@@ -10,11 +10,10 @@ h1{font-size:21pt;color:#000;margin:0 0 6pt}
 h2{font-size:14pt;color:#000;border-bottom:2px solid #000;padding-bottom:2pt;margin:18pt 0 6pt;break-after:avoid}
 h3{font-size:11pt;color:#000;margin:12pt 0 3pt;break-after:avoid}
 table{border-collapse:collapse;width:100%;font-size:8.4pt;margin:4pt 0 8pt}
-th{background:#e6e6e6;color:#000;border-bottom:1.5px solid #000;text-align:left;padding:3pt 5pt}
-td{border-bottom:1px solid #bbb;padding:2.5pt 5pt;vertical-align:top}
+th{background:#fff;color:#000;border-bottom:1.5px solid #000;border-top:1.5px solid #000;text-align:left;padding:3pt 5pt}
+td{border-bottom:0.5px solid #000;padding:2.5pt 5pt;vertical-align:top}
 tr{break-inside:avoid}
-tr:nth-child(even) td{background:#f5f5f5}
-code{font-family:Consolas,monospace;background:#f0f0f0;padding:0 2px}
+code{font-family:Consolas,monospace;padding:0 2px}
 p{margin:0 0 6pt}ul{margin:0 0 6pt;padding-left:17pt}
 p.fig{page:wide;break-before:page;break-after:page;text-align:center;margin:0}
 p.fig img{max-width:100%;max-height:185mm}

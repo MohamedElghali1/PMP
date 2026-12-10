@@ -153,8 +153,8 @@ rows = []
 for i in acts_sorted:
     o, m, p = A[i]["est"]
     sd = (p - o) / 6
-    rows.append((i, o, m, p, d2(A[i]["d"]), f"{sd:.0f}"))
-V["T_DURATIONS"] = table(["ID", "Optimistic (O)", "Most likely (M)", "Pessimistic (P)", "Expected (PERT)", "SD"], rows, "lrrrrr")
+    rows.append((i, o, m, p, d2(A[i]["d"]), f"{sd:.0f}", f"{sd*sd:.0f}"))
+V["T_DURATIONS"] = table(["ID", "Optimistic (O)", "Most likely (M)", "Pessimistic (P)", "Expected (PERT)", "SD", "Variance"], rows, "lrrrrrr")
 ex = A["A13"]; o, m, p = ex["est"]
 V["EX_A13"] = f"(8 + 4 x 10 + 16) / 6 = {o+4*m+p} / 6, which rounds to {int((o+4*m+p)/6+0.5)}"
 V["SUM_DUR"] = d2(sum(A[i]["d"] for i in acts))
@@ -330,14 +330,14 @@ def gantt_svg():
     nweeks_ = int((T - 1) // 500) + 1
     W = int(left + nweeks_ * pxw + 60); H = hdr + rowh * len(rows) + 30
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Arial, sans-serif" font-size="9">',
-         f'<defs><marker id="ga" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#333"/></marker></defs>',
+         f'<defs><marker id="ga" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#000"/></marker></defs>',
          f'<rect width="{W}" height="{H}" fill="white"/>']
     # header
-    s.append(f'<rect x="0" y="0" width="{W}" height="{hdr}" fill="#f0f0f0"/>')
-    s.append(f'<line x1="0" y1="{hdr}" x2="{W}" y2="{hdr}" stroke="#777"/>')
+    s.append(f'<rect x="0" y="0" width="{W}" height="{hdr}" fill="#fff"/>')
+    s.append(f'<line x1="0" y1="{hdr}" x2="{W}" y2="{hdr}" stroke="#000"/>')
     for k, (nm, w) in enumerate(cols):
         s.append(f'<text x="{xs[k] + (w/2 if k != 1 else 8)}" y="{hdr/2+4}" font-weight="bold" text-anchor="{"middle" if k != 1 else "start"}">{nm}</text>')
-        s.append(f'<line x1="{xs[k+1]}" y1="0" x2="{xs[k+1]}" y2="{hdr + rowh*len(rows)}" stroke="#bbb"/>')
+        s.append(f'<line x1="{xs[k+1]}" y1="0" x2="{xs[k+1]}" y2="{hdr + rowh*len(rows)}" stroke="#000" stroke-width="0.5"/>')
     # month header: month starts at the first working day on or after the 1st
     months = []
     for n in range(0, int(T // 100) + 2):
@@ -346,19 +346,19 @@ def gantt_svg():
     for k, (ym, n0) in enumerate(months):
         n1 = months[k+1][1] if k + 1 < len(months) else nweeks_ * 5
         x0 = left + n0 * pxw / 5; x1 = left + min(n1, nweeks_ * 5) * pxw / 5
-        s.append(f'<line x1="{x0:.1f}" y1="0" x2="{x0:.1f}" y2="{hdr/2}" stroke="#999"/>')
+        s.append(f'<line x1="{x0:.1f}" y1="0" x2="{x0:.1f}" y2="{hdr/2}" stroke="#000" stroke-width="0.5"/>')
         s.append(f'<text x="{(x0+x1)/2:.1f}" y="{hdr/4+4}" text-anchor="middle">{dt.date(ym[0], ym[1], 1).strftime("%B %Y")}</text>')
-    s.append(f'<line x1="{left}" y1="{hdr/2}" x2="{W}" y2="{hdr/2}" stroke="#bbb"/>')
+    s.append(f'<line x1="{left}" y1="{hdr/2}" x2="{W}" y2="{hdr/2}" stroke="#000" stroke-width="0.5"/>')
     for w in range(nweeks_ + 1):
         x = left + w * pxw
-        s.append(f'<line x1="{x}" y1="{hdr/2}" x2="{x}" y2="{hdr + rowh*len(rows)}" stroke="#d6d6d6"/>')
+        s.append(f'<line x1="{x}" y1="{hdr/2}" x2="{x}" y2="{hdr + rowh*len(rows)}" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>')
         if w < nweeks_:
             s.append(f'<text x="{x+pxw/2}" y="{hdr-7}" text-anchor="middle">W{w+1}</text>')
     # rows
     ymid = lambda r: hdr + (r["row"] - 1) * rowh + rowh / 2
     for r in rows:
         y = hdr + (r["row"] - 1) * rowh
-        s.append(f'<line x1="0" y1="{y+rowh}" x2="{W}" y2="{y+rowh}" stroke="#e4e4e4"/>')
+        s.append(f'<line x1="0" y1="{y+rowh}" x2="{W}" y2="{y+rowh}" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>')
         bold = ' font-weight="bold"' if r["kind"] == "sum" else ""
         indent = 6 if r["kind"] == "sum" else 18
         nm = r["name"] if len(r["name"]) <= 58 else r["name"][:56] + "..."
@@ -418,7 +418,7 @@ def gantt_svg():
             else:  # FF
                 xr = max(pe_, se_) + 6
                 pts = [(pe_, yp), (xr, yp), (xr, ys), (se_, ys)]
-            s.append('<polyline points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in pts) + '" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>')
+            s.append('<polyline points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in pts) + '" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>')
     ly = hdr + rowh * len(rows) + 18
     s.append(f'<rect x="8" y="{ly-9}" width="22" height="9" fill="#000" stroke="#000"/><text x="36" y="{ly-1}">Critical activity</text>')
     s.append(f'<rect x="120" y="{ly-9}" width="22" height="9" fill="#fff" stroke="#000"/><text x="148" y="{ly-1}">Non-critical activity</text>')
@@ -429,69 +429,136 @@ def gantt_svg():
     return "\n".join(s)
 (OUT / "Milestone_2_Gantt_Chart.svg").write_text(gantt_svg(), encoding="utf-8")
 
-# ---------- SVG: network ----------
+# ---------- SVG: network (activity on node, course style) ----------
+def wrap(text, n=26):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        if len(cur) + len(w) + (1 if cur else 0) <= n: cur = (cur + " " + w).strip()
+        else: lines.append(cur); cur = w
+    lines.append(cur)
+    return lines
+
+def drives(p, i, t, lag):
+    q, a = A[p], A[i]; lg = round(lag * 100)
+    return {"FS": q["EF"] + lg == a["ES"], "SS": q["ES"] + lg == a["ES"], "FF": q["EF"] + lg == a["EF"], "SF": q["ES"] + lg == a["EF"]}[t]
+
+LAYERS_PER_ROW = 6
 def network_svgs():
     layer = {}
     for i in topo:
         layer[i] = 0 if not A[i]["preds"] else 1 + max(layer[p[0]] for p in A[i]["preds"])
     L = max(layer.values()) + 1
-    cut = L // 2
-    bw, bh, gx, gy = 168, 66, 34, 18
-    figs = []
-    for fi, (lo, hi) in enumerate([(0, cut), (cut, L)]):
-        nodes = [i for i in topo if lo <= layer[i] < hi]
+    chunks = [(lo, min(lo + LAYERS_PER_ROW, L)) for lo in range(0, L, LAYERS_PER_ROW)]
+    bw, bh, gx, gy, dh = 176, 60, 54, 24, 10
+    colw = bw + gx
+    n_parts = len(chunks)
+    def row(lo, hi, y0, part):
         cols = defaultdict(list)
-        for i in nodes: cols[layer[i]].append(i)
-        for c in cols: cols[c].sort(key=lambda x: (not A[x]["crit"], A[x]["ES"], x))
-        maxr = max(len(v) for v in cols.values())
-        W = (hi - lo) * (bw + gx) + gx + 80; H = maxr * (bh + gy) + 90
-        pos = {}
-        for c, lst in cols.items():
-            for r, i in enumerate(lst):
-                pos[i] = (gx + 40 + (c - lo) * (bw + gx), 50 + r * (bh + gy))
-        s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Arial, sans-serif" font-size="9">',
-             '<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker>'
-             '<marker id="arc" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#000"/></marker></defs>',
-             f'<rect width="{W}" height="{H}" fill="white"/>',
-             f'<text x="10" y="22" font-size="13" font-weight="bold">Network diagram, part {fi+1} of 2 (activity on node, durations in working days)</text>']
-        for i in nodes:
+        for i in topo:
+            if lo <= layer[i] < hi: cols[layer[i]].append(("n", i))
+        # dummy nodes for edges that stay inside this row and skip layers
+        edges = []
+        for i in topo:
+            if not (lo <= layer[i] < hi): continue
             for (p, t, lag, cat) in A[i]["preds"]:
-                x2, y2 = pos[i]
-                crit = A[i]["crit"] and A[p]["crit"] and abs(A[p]["EF"] - A[i]["ES"]) < 1 and t == "FS" and lag == 0 or (A[i]["crit"] and A[p]["crit"] and t != "FS")
-                col = "#000" if crit else "#777"
-                mk = "arc" if crit else "ar"
-                if p in pos:
-                    x1, y1 = pos[p]
-                    x1 += bw; y1 += bh / 2; y2m = y2 + bh / 2
-                    mid = x1 + (x2 - x1) / 2
-                    s.append(f'<polyline points="{x1},{y1} {mid},{y1} {mid},{y2m} {x2},{y2m}" fill="none" stroke="{col}" stroke-width="{2 if crit else 1}" marker-end="url(#{mk})"/>')
-                    if t != "FS" or lag != 0:
-                        lab = t + (f" {lag:+d}d" if lag else "")
-                        s.append(f'<text x="{mid+2}" y="{(y1+y2m)/2-2}" fill="{col}" font-size="8">{lab}</text>')
-                else:
-                    s.append(f'<text x="{x2-gx+2}" y="{y2+bh/2-3}" fill="#888" font-size="8">from {p}</text>')
-                    s.append(f'<line x1="{x2-gx}" y1="{y2+bh/2}" x2="{x2}" y2="{y2+bh/2}" stroke="#888" marker-end="url(#ar)"/>')
-            for (j, t, lag) in succ[i]:
-                if j not in pos:
-                    x1, y1 = pos[i]
-                    s.append(f'<line x1="{x1+bw}" y1="{y1+bh/2}" x2="{x1+bw+gx-6}" y2="{y1+bh/2}" stroke="#888"/>')
-                    s.append(f'<text x="{x1+bw+2}" y="{y1+bh/2-3}" fill="#888" font-size="8">to {j}</text>')
-        for i in nodes:
-            a = A[i]; x, y = pos[i]
-            col = "#000"
-            fill = "#dcdcdc" if a["crit"] else "#fff"
-            s.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="3" fill="{fill}" stroke="{col}" stroke-width="{3 if a["crit"] else 1}"/>')
-            nm = a["name"] if len(a["name"]) <= 30 else a["name"][:28] + "..."
-            s.append(f'<text x="{x+5}" y="{y+13}" font-weight="bold" font-size="10">{i}  {"milestone" if a["ms"] else d2(a["d"]) + " d"}</text>')
-            s.append(f'<text x="{x+5}" y="{y+27}">{escape(nm)}</text>')
-            s.append(f'<text x="{x+5}" y="{y+43}">ES {d2(a["ES"])}   EF {d2(a["EF"])}</text>')
-            s.append(f'<text x="{x+5}" y="{y+57}">LS {d2(a["LS"])}   LF {d2(a["LF"])}   Float {d2(a["float"])}</text>')
-        s.append("</svg>")
-        figs.append("\n".join(s))
-    return figs
-f1, f2 = network_svgs()
+                if lo <= layer[p] < hi:
+                    chain = [("n", p)] + [("d", (p, i, k)) for k in range(layer[p] + 1, layer[i])] + [("n", i)]
+                    for k, node in enumerate(chain[1:-1]): cols[layer[p] + 1 + k].append(node)
+                    edges.append((p, i, t, lag, chain))
+        for c in cols: cols[c].sort(key=lambda n: (A[n[1]]["ES"], n[1]) if n[0] == "n" else (A[n[1][0]]["ES"], n[1][0]))
+        nbr = defaultdict(list)
+        for (p, i, t, lag, chain) in edges:
+            for u, v in zip(chain, chain[1:]): nbr[u].append(v); nbr[v].append(u)
+        for sweep in range(6):
+            order = range(lo, hi) if sweep % 2 == 0 else range(hi - 1, lo - 1, -1)
+            for c in order:
+                pos = {n: k for cc in cols for k, n in enumerate(cols[cc])}
+                def bary(n):
+                    ns = [pos[m] for m in nbr[n] if m in pos and any(m in cols[x] for x in (c - 1, c + 1))]
+                    return sum(ns) / len(ns) if ns else pos[n]
+                cols[c].sort(key=bary)
+        H = lambda n: bh if n[0] == "n" else dh
+        colh = {c: sum(H(n) for n in cols[c]) + gy * (len(cols[c]) - 1) for c in cols}
+        maxh = max(colh.values())
+        cen = {}
+        for c in range(lo, hi):
+            y = (maxh - colh[c]) / 2
+            for n in cols[c]:
+                cen[n] = y + H(n) / 2; y += H(n) + gy
+        colof = {n: c for c in cols for n in cols[c]}
+        # long edges: put each dummy on the straight line between its end boxes, then step round any box in the way
+        for (p, i, t_, lag_, chain) in edges:
+            m = len(chain) - 2
+            for k, n in enumerate(chain[1:-1], 1):
+                want = cen[chain[0]] + (cen[chain[-1]] - cen[chain[0]]) * k / (m + 1)
+                boxes = sorted((cen[r] - bh / 2 - 8, cen[r] + bh / 2 + 8) for r in cols[colof[n]] if r[0] == "n")
+                moved = True
+                while moved:
+                    moved = False
+                    for (u, v) in boxes:
+                        if u < want < v:
+                            want = u if want - u < v - want else v; moved = True
+                cen[n] = want
+        top = min(cen[n] - H(n) / 2 for n in cen)
+        pos = {}
+        for n in cen:
+            pos[n] = (30 + (colof[n] - lo) * colw, y0 + 40 + cen[n] - H(n) / 2 - top, H(n))
+        maxh = max(pos[n][1] + pos[n][2] for n in pos) - y0 - 40
+        s = [f'<text x="10" y="{y0+16}" font-size="14" font-weight="bold">Network diagram, part {part} of {n_parts} (activity on node, durations in working days)</text>']
+        out_stub = defaultdict(list); in_stub = defaultdict(list)
+        for i in topo:
+            for (p, t, lag, cat) in A[i]["preds"]:
+                if lo <= layer[i] < hi and not (lo <= layer[p] < hi): in_stub[i].append(p)
+                if lo <= layer[p] < hi and not (lo <= layer[i] < hi): out_stub[p].append(i)
+        for (p, i, t, lag, chain) in edges:
+            crit = A[p]["crit"] and A[i]["crit"] and drives(p, i, t, lag)
+            pts = []
+            for k, n in enumerate(chain):
+                x, y, h = pos[n]
+                if k == 0: pts.append((x + bw, y + h / 2))
+                elif k == len(chain) - 1: pts.append((x, y + h / 2))
+                else: pts.append((x + bw / 2, y + h / 2))
+            sw = 2.6 if crit else 1
+            s.append('<polyline points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in pts) + f'" fill="none" stroke="#000" stroke-width="{sw}" marker-end="url(#ar)"/>')
+            if t != "FS" or lag:
+                lab = t + (f" {lag:+d} d" if lag else "")
+                (xa, ya), (xb, yb) = pts[-2], pts[-1]
+                xm, ym = (xa + xb) / 2, (ya + yb) / 2
+                lw = len(lab) * 5.4
+                s.append(f'<rect x="{xm-lw/2-2:.1f}" y="{ym-9:.1f}" width="{lw+4:.1f}" height="12" fill="#fff"/><text x="{xm:.1f}" y="{ym:.1f}" font-size="10" text-anchor="middle">{lab}</text>')
+        for n, (x, y, h) in pos.items():
+            if n[0] != "n": continue
+            i = n[1]; a = A[i]
+            sw = 3.2 if a["crit"] else 1
+            s.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="5" fill="#fff" stroke="#000" stroke-width="{sw}"/>')
+            head = f'{i}  {"0 d" if a["ms"] else str(int(a["d"]/100)) + " d"}'
+            s.append(f'<text x="{x+bw/2}" y="{y+16}" text-anchor="middle" font-weight="bold" font-size="12">{head}</text>')
+            for k, ln in enumerate(wrap(a["name"])[:3]):
+                s.append(f'<text x="{x+bw/2}" y="{y+31+k*13}" text-anchor="middle" font-size="11">{escape(ln)}</text>')
+            if in_stub[i]:
+                ym = y + h / 2
+                s.append(f'<line x1="{x-24}" y1="{ym}" x2="{x}" y2="{ym}" stroke="#000" marker-end="url(#ar)"/>')
+                s.append(f'<text x="{x-26}" y="{y-5}" font-size="9">from {escape(", ".join(sorted(set(in_stub[i]))))}</text>')
+            if out_stub[i]:
+                ym = y + h / 2
+                s.append(f'<line x1="{x+bw}" y1="{ym}" x2="{x+bw+24}" y2="{ym}" stroke="#000" marker-end="url(#ar)"/>')
+                s.append(f'<text x="{x+bw+24}" y="{y+h+11}" font-size="9" text-anchor="end">to {escape(", ".join(sorted(set(out_stub[i]))))}</text>')
+        return "\n".join(s), 40 + maxh + 40
+    figs = []
+    for k in range(0, n_parts, 2):
+        body, y0 = [], 0
+        for part in range(k, min(k + 2, n_parts)):
+            svg, h = row(*chunks[part], y0, part + 1); body.append(svg); y0 += h
+        W = int(30 + LAYERS_PER_ROW * colw + 30); H = int(y0 + 10)
+        figs.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Arial, sans-serif" font-size="11">'
+                    '<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#000"/></marker></defs>'
+                    f'<rect width="{W}" height="{H}" fill="white"/>' + "\n".join(body) + "</svg>")
+    return figs, n_parts
+(figs_net, N_NET) = network_svgs()
+f1, f2 = figs_net
 (OUT / "Milestone_2_Network_Diagram_Part1.svg").write_text(f1, encoding="utf-8")
 (OUT / "Milestone_2_Network_Diagram_Part2.svg").write_text(f2, encoding="utf-8")
+V["N_NET"] = str(N_NET)
 
 # ---------- MS Project XML ----------
 def build_xml():

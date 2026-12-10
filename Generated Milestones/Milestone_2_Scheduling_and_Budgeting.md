@@ -6,7 +6,7 @@ Project Management, term 5. Topic: time and cost management.
 
 Team: Mohamud Abdi Hassan (241007967), Mohamed Mustafa Fathi (241014370), MohamedElghali Elrasheed (241012821), Nour El Deen Mahmoud said (241005501)
 
-The schedule follows the course time management tutorial (activities, dependencies, PERT, CPM, Gantt). The course files do not cover resource estimation, cost breakdown or the project budget, so those three sections follow PMBOK basics and say so. Everything in this document comes from the WBS in Milestone 1.
+The schedule follows the course time management tutorial (activities, dependencies, PERT, CPM, Gantt). The course files do not cover resource estimation or cost breakdown, so those two sections follow PMBOK basics and say so. Everything in this document comes from the WBS in Milestone 1.
 
 Time is counted in working days. The calendar is Monday to Friday, eight hours a day, with no holidays, and Day 0 is 4 January 2027. Durations are the expected PERT values rounded to the nearest whole working day, and the schedule, the critical path and the costs all use these same numbers. The schedule is also saved as a Microsoft Project file, `Milestone_2_Schedule_MSProject.xml`, with 30 activities, 7 milestones, 4 resources, 38 assignments and 57 links.
 
@@ -130,7 +130,7 @@ Two links are not FS. A27 (user manual) can start when A20 starts (SS) and canno
 | SM7 | A29 | FS | none | Mandatory |
 | SM7 | A30 | FS | none | Mandatory |
 
-The network diagram is in two parts because the chain is long. Each box shows the activity, its duration and the values from the forward and backward pass. Grey boxes with thick borders and thick black lines are critical.
+The network diagram has 4 parts, two on each page, because the chain is long. Each box shows the ID, the duration in working days and the name of the activity or milestone. A line is a finish-to-start link unless it carries a label (SS, FF, or a lag or lead). A label such as "from A14, SM4" marks links that come from another part, and "to A15" marks links that go to another part. Boxes with a thick border and thick lines are on the critical path. The start and finish values for each box are in the critical path table in section 5.
 
 ![Network diagram, part 1](Milestone_2_Network_Diagram_Part1.svg)
 
@@ -138,48 +138,50 @@ The network diagram is in two parts because the chain is long. Each box shows th
 
 ## 3. Duration estimates
 
-Each activity has three estimates in working days: optimistic (O), most likely (M) and pessimistic (P). The expected duration and the standard deviation come from the course formulas:
+Each activity has three estimates in working days: optimistic (O), most likely (M) and pessimistic (P). The expected duration, the standard deviation (SD) and the variance come from the course formulas:
 
 `PERT = (O + 4M + P) / 6`
 
 `SD = (P - O) / 6`
 
-For A13 (the AI task extraction service), O = 8, M = 10 and P = 16, so the expected duration is (8 + 4 x 10 + 16) / 6 = 64 / 6, which rounds to 11 days and the SD is (16 - 8) / 6 = 8 / 6, which rounds to 1 day. SD values are rounded to whole days, so 0 means less than half a day. The AI service is the activity with the widest range, since its quality cannot be known before the team tests it on the sample transcripts.
+`Variance = SD x SD`
+
+For A13 (the AI task extraction service), O = 8, M = 10 and P = 16, so the expected duration is (8 + 4 x 10 + 16) / 6 = 64 / 6, which rounds to 11 days and the SD is (16 - 8) / 6 = 8 / 6, which rounds to 1 day, and the variance is (8 / 6) x (8 / 6) = 64 / 36, which rounds to 2. SD and variance are rounded to whole numbers, so 0 means less than half a day or less than half a day squared. The AI service is the activity with the widest range, since its quality cannot be known before the team tests it on the sample transcripts.
 
 Duration is calendar time and effort is person-hours. A02 lasts 6 days, but R1 works on it full time and R2 half time, so its effort is 72 hours.
 
-| ID | Optimistic (O) | Most likely (M) | Pessimistic (P) | Expected (PERT) | SD |
-|---|---:|---:|---:|---:|---:|
-| A01 | 2 | 3 | 4 | 3 | 0 |
-| A02 | 4 | 5 | 9 | 6 | 1 |
-| A03 | 3 | 4 | 6 | 4 | 0 |
-| A04 | 2 | 3 | 5 | 3 | 0 |
-| A05 | 4 | 5 | 7 | 5 | 0 |
-| A06 | 2 | 3 | 4 | 3 | 0 |
-| A07 | 6 | 8 | 12 | 8 | 1 |
-| A08 | 5 | 6 | 8 | 6 | 0 |
-| A09 | 2 | 3 | 5 | 3 | 0 |
-| A10 | 5 | 6 | 9 | 6 | 1 |
-| A11 | 4 | 5 | 7 | 5 | 0 |
-| A12 | 3 | 4 | 6 | 4 | 0 |
-| A13 | 8 | 10 | 16 | 11 | 1 |
-| A14 | 4 | 5 | 7 | 5 | 0 |
-| A15 | 5 | 6 | 8 | 6 | 0 |
-| A16 | 6 | 8 | 12 | 8 | 1 |
-| A17 | 3 | 4 | 6 | 4 | 0 |
-| A18 | 3 | 4 | 6 | 4 | 0 |
-| A19 | 3 | 4 | 6 | 4 | 0 |
-| A20 | 5 | 6 | 9 | 6 | 1 |
-| A21 | 4 | 5 | 7 | 5 | 0 |
-| A22 | 4 | 5 | 7 | 5 | 0 |
-| A23 | 5 | 6 | 9 | 6 | 1 |
-| A24 | 3 | 4 | 6 | 4 | 0 |
-| A25 | 3 | 4 | 8 | 5 | 1 |
-| A26 | 2 | 3 | 4 | 3 | 0 |
-| A27 | 4 | 6 | 8 | 6 | 1 |
-| A28 | 2 | 3 | 4 | 3 | 0 |
-| A29 | 1 | 2 | 3 | 2 | 0 |
-| A30 | 5 | 6 | 8 | 6 | 0 |
+| ID | Optimistic (O) | Most likely (M) | Pessimistic (P) | Expected (PERT) | SD | Variance |
+|---|---:|---:|---:|---:|---:|---:|
+| A01 | 2 | 3 | 4 | 3 | 0 | 0 |
+| A02 | 4 | 5 | 9 | 6 | 1 | 1 |
+| A03 | 3 | 4 | 6 | 4 | 0 | 0 |
+| A04 | 2 | 3 | 5 | 3 | 0 | 0 |
+| A05 | 4 | 5 | 7 | 5 | 0 | 0 |
+| A06 | 2 | 3 | 4 | 3 | 0 | 0 |
+| A07 | 6 | 8 | 12 | 8 | 1 | 1 |
+| A08 | 5 | 6 | 8 | 6 | 0 | 0 |
+| A09 | 2 | 3 | 5 | 3 | 0 | 0 |
+| A10 | 5 | 6 | 9 | 6 | 1 | 0 |
+| A11 | 4 | 5 | 7 | 5 | 0 | 0 |
+| A12 | 3 | 4 | 6 | 4 | 0 | 0 |
+| A13 | 8 | 10 | 16 | 11 | 1 | 2 |
+| A14 | 4 | 5 | 7 | 5 | 0 | 0 |
+| A15 | 5 | 6 | 8 | 6 | 0 | 0 |
+| A16 | 6 | 8 | 12 | 8 | 1 | 1 |
+| A17 | 3 | 4 | 6 | 4 | 0 | 0 |
+| A18 | 3 | 4 | 6 | 4 | 0 | 0 |
+| A19 | 3 | 4 | 6 | 4 | 0 | 0 |
+| A20 | 5 | 6 | 9 | 6 | 1 | 0 |
+| A21 | 4 | 5 | 7 | 5 | 0 | 0 |
+| A22 | 4 | 5 | 7 | 5 | 0 | 0 |
+| A23 | 5 | 6 | 9 | 6 | 1 | 0 |
+| A24 | 3 | 4 | 6 | 4 | 0 | 0 |
+| A25 | 3 | 4 | 8 | 5 | 1 | 1 |
+| A26 | 2 | 3 | 4 | 3 | 0 | 0 |
+| A27 | 4 | 6 | 8 | 6 | 1 | 0 |
+| A28 | 2 | 3 | 4 | 3 | 0 | 0 |
+| A29 | 1 | 2 | 3 | 2 | 0 | 0 |
+| A30 | 5 | 6 | 8 | 6 | 0 | 0 |
 
 The expected durations of the 30 activities add up to 149 days. The project is shorter than that (85 days) because activities run in parallel.
 
@@ -410,44 +412,3 @@ By sub-deliverable (WBS level 2). An activity is estimated for all of its work p
 | 8.1 | Tested system | A23, A24, A25 | $3,858 |
 | 8.2 | Deployed system | A26, A29 | $1,136 |
 | 8.3 | User manual and training | A27, A28 | $2,088 |
-
-## 8. Project budget
-
-This section follows PMBOK basics. The budget starts from the base cost and adds two reserves.
-
-- The contingency reserve is 10% of the base cost. It covers the risks listed in the charter that the team can already name.
-- The management reserve is 5% of the cost baseline. It covers unknown problems, and the sponsor controls it.
-
-The cost baseline is the base cost plus the contingency reserve. The project budget is the cost baseline plus the management reserve.
-
-| Line | Amount |
-|---|---:|
-| Labor | $33,832 |
-| Non-labor | $315 |
-| Base cost (activity estimates) | $34,147 |
-| Contingency reserve (10% of base cost) | $3,415 |
-| Cost baseline | $37,562 |
-| Management reserve (5% of cost baseline) | $1,878 |
-| Project budget | $39,440 |
-
-The planned cost of the activities is spread over the working days of each activity, as in the table below. Reserves are not spread, because they are spent only when a risk happens.
-
-| Period | Planned cost | Cumulative | Cumulative share |
-|---|---:|---:|---:|
-| Weeks 1 to 4 | $8,945 | $8,945 | 26% |
-| Weeks 5 to 8 | $9,240 | $18,185 | 53% |
-| Weeks 9 to 12 | $5,408 | $23,593 | 69% |
-| Weeks 13 to 16 | $8,794 | $32,387 | 95% |
-| Weeks 17 to 17 | $1,760 | $34,147 | 100% |
-
-The planned value (PV) at each milestone is the planned cost of the work scheduled up to that day. Milestone 3 uses these values to measure schedule performance.
-
-| ID | Milestone | Working day | Planned value (PV) | Share of base cost |
-|---|---|---:|---:|---:|
-| SM1 | Charter approved | 3 | $720 | 2% |
-| SM2 | Requirements and scope approved | 15 | $5,328 | 16% |
-| SM3 | Design complete | 23 | $9,745 | 29% |
-| SM4 | Platform ready | 34 | $14,793 | 43% |
-| SM5 | Build complete | 66 | $25,769 | 75% |
-| SM6 | System deployed | 80 | $32,387 | 95% |
-| SM7 | Project closed | 85 | $34,147 | 100% |

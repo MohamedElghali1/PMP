@@ -1,373 +1,373 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1264" height="810" viewBox="0 0 1264 810" font-family="Arial, sans-serif" font-size="9">
-<defs><marker id="ga" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#333"/></marker></defs>
+<defs><marker id="ga" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#000"/></marker></defs>
 <rect width="1264" height="810" fill="white"/>
-<rect x="0" y="0" width="1264" height="44" fill="#f0f0f0"/>
-<line x1="0" y1="44" x2="1264" y2="44" stroke="#777"/>
+<rect x="0" y="0" width="1264" height="44" fill="#fff"/>
+<line x1="0" y1="44" x2="1264" y2="44" stroke="#000"/>
 <text x="13.0" y="26.0" font-weight="bold" text-anchor="middle">ID</text>
-<line x1="26" y1="0" x2="26" y2="780" stroke="#bbb"/>
+<line x1="26" y1="0" x2="26" y2="780" stroke="#000" stroke-width="0.5"/>
 <text x="34" y="26.0" font-weight="bold" text-anchor="start">Task Name</text>
-<line x1="318" y1="0" x2="318" y2="780" stroke="#bbb"/>
+<line x1="318" y1="0" x2="318" y2="780" stroke="#000" stroke-width="0.5"/>
 <text x="350.0" y="26.0" font-weight="bold" text-anchor="middle">Duration</text>
-<line x1="382" y1="0" x2="382" y2="780" stroke="#bbb"/>
+<line x1="382" y1="0" x2="382" y2="780" stroke="#000" stroke-width="0.5"/>
 <text x="417.0" y="26.0" font-weight="bold" text-anchor="middle">Start</text>
-<line x1="452" y1="0" x2="452" y2="780" stroke="#bbb"/>
+<line x1="452" y1="0" x2="452" y2="780" stroke="#000" stroke-width="0.5"/>
 <text x="487.0" y="26.0" font-weight="bold" text-anchor="middle">Finish</text>
-<line x1="522" y1="0" x2="522" y2="780" stroke="#bbb"/>
+<line x1="522" y1="0" x2="522" y2="780" stroke="#000" stroke-width="0.5"/>
 <text x="574.0" y="26.0" font-weight="bold" text-anchor="middle">Predecessors</text>
-<line x1="626" y1="0" x2="626" y2="780" stroke="#bbb"/>
-<line x1="626.0" y1="0" x2="626.0" y2="22.0" stroke="#999"/>
+<line x1="626" y1="0" x2="626" y2="780" stroke="#000" stroke-width="0.5"/>
+<line x1="626.0" y1="0" x2="626.0" y2="22.0" stroke="#000" stroke-width="0.5"/>
 <text x="694.0" y="15.0" text-anchor="middle">January 2027</text>
-<line x1="762.0" y1="0" x2="762.0" y2="22.0" stroke="#999"/>
+<line x1="762.0" y1="0" x2="762.0" y2="22.0" stroke="#000" stroke-width="0.5"/>
 <text x="830.0" y="15.0" text-anchor="middle">February 2027</text>
-<line x1="898.0" y1="0" x2="898.0" y2="22.0" stroke="#999"/>
+<line x1="898.0" y1="0" x2="898.0" y2="22.0" stroke="#000" stroke-width="0.5"/>
 <text x="976.2" y="15.0" text-anchor="middle">March 2027</text>
-<line x1="1054.4" y1="0" x2="1054.4" y2="22.0" stroke="#999"/>
+<line x1="1054.4" y1="0" x2="1054.4" y2="22.0" stroke="#000" stroke-width="0.5"/>
 <text x="1129.2" y="15.0" text-anchor="middle">April 2027</text>
-<line x1="1204.0" y1="0" x2="1204.0" y2="22.0" stroke="#999"/>
+<line x1="1204.0" y1="0" x2="1204.0" y2="22.0" stroke="#000" stroke-width="0.5"/>
 <text x="1204.0" y="15.0" text-anchor="middle">May 2027</text>
-<line x1="626" y1="22.0" x2="1264" y2="22.0" stroke="#bbb"/>
-<line x1="626.0" y1="22.0" x2="626.0" y2="780" stroke="#d6d6d6"/>
+<line x1="626" y1="22.0" x2="1264" y2="22.0" stroke="#000" stroke-width="0.5"/>
+<line x1="626.0" y1="22.0" x2="626.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="643.0" y="37" text-anchor="middle">W1</text>
-<line x1="660.0" y1="22.0" x2="660.0" y2="780" stroke="#d6d6d6"/>
+<line x1="660.0" y1="22.0" x2="660.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="677.0" y="37" text-anchor="middle">W2</text>
-<line x1="694.0" y1="22.0" x2="694.0" y2="780" stroke="#d6d6d6"/>
+<line x1="694.0" y1="22.0" x2="694.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="711.0" y="37" text-anchor="middle">W3</text>
-<line x1="728.0" y1="22.0" x2="728.0" y2="780" stroke="#d6d6d6"/>
+<line x1="728.0" y1="22.0" x2="728.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="745.0" y="37" text-anchor="middle">W4</text>
-<line x1="762.0" y1="22.0" x2="762.0" y2="780" stroke="#d6d6d6"/>
+<line x1="762.0" y1="22.0" x2="762.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="779.0" y="37" text-anchor="middle">W5</text>
-<line x1="796.0" y1="22.0" x2="796.0" y2="780" stroke="#d6d6d6"/>
+<line x1="796.0" y1="22.0" x2="796.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="813.0" y="37" text-anchor="middle">W6</text>
-<line x1="830.0" y1="22.0" x2="830.0" y2="780" stroke="#d6d6d6"/>
+<line x1="830.0" y1="22.0" x2="830.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="847.0" y="37" text-anchor="middle">W7</text>
-<line x1="864.0" y1="22.0" x2="864.0" y2="780" stroke="#d6d6d6"/>
+<line x1="864.0" y1="22.0" x2="864.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="881.0" y="37" text-anchor="middle">W8</text>
-<line x1="898.0" y1="22.0" x2="898.0" y2="780" stroke="#d6d6d6"/>
+<line x1="898.0" y1="22.0" x2="898.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="915.0" y="37" text-anchor="middle">W9</text>
-<line x1="932.0" y1="22.0" x2="932.0" y2="780" stroke="#d6d6d6"/>
+<line x1="932.0" y1="22.0" x2="932.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="949.0" y="37" text-anchor="middle">W10</text>
-<line x1="966.0" y1="22.0" x2="966.0" y2="780" stroke="#d6d6d6"/>
+<line x1="966.0" y1="22.0" x2="966.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="983.0" y="37" text-anchor="middle">W11</text>
-<line x1="1000.0" y1="22.0" x2="1000.0" y2="780" stroke="#d6d6d6"/>
+<line x1="1000.0" y1="22.0" x2="1000.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="1017.0" y="37" text-anchor="middle">W12</text>
-<line x1="1034.0" y1="22.0" x2="1034.0" y2="780" stroke="#d6d6d6"/>
+<line x1="1034.0" y1="22.0" x2="1034.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="1051.0" y="37" text-anchor="middle">W13</text>
-<line x1="1068.0" y1="22.0" x2="1068.0" y2="780" stroke="#d6d6d6"/>
+<line x1="1068.0" y1="22.0" x2="1068.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="1085.0" y="37" text-anchor="middle">W14</text>
-<line x1="1102.0" y1="22.0" x2="1102.0" y2="780" stroke="#d6d6d6"/>
+<line x1="1102.0" y1="22.0" x2="1102.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="1119.0" y="37" text-anchor="middle">W15</text>
-<line x1="1136.0" y1="22.0" x2="1136.0" y2="780" stroke="#d6d6d6"/>
+<line x1="1136.0" y1="22.0" x2="1136.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="1153.0" y="37" text-anchor="middle">W16</text>
-<line x1="1170.0" y1="22.0" x2="1170.0" y2="780" stroke="#d6d6d6"/>
+<line x1="1170.0" y1="22.0" x2="1170.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="1187.0" y="37" text-anchor="middle">W17</text>
-<line x1="1204.0" y1="22.0" x2="1204.0" y2="780" stroke="#d6d6d6"/>
-<line x1="0" y1="60" x2="1264" y2="60" stroke="#e4e4e4"/>
+<line x1="1204.0" y1="22.0" x2="1204.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
+<line x1="0" y1="60" x2="1264" y2="60" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="55" text-anchor="middle">1</text>
 <text x="32" y="55" font-weight="bold">1.0 Project management documents</text>
 <text x="376" y="55" text-anchor="end" font-weight="bold">83 days</text>
 <text x="387" y="55" font-weight="bold">Mon 1/4/27</text>
 <text x="457" y="55" font-weight="bold">Wed 4/28/27</text>
-<line x1="0" y1="76" x2="1264" y2="76" stroke="#e4e4e4"/>
+<line x1="0" y1="76" x2="1264" y2="76" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="71" text-anchor="middle">2</text>
 <text x="44" y="71">A01 Develop the project charter</text>
 <text x="376" y="71" text-anchor="end">3 days</text>
 <text x="387" y="71">Mon 1/4/27</text>
 <text x="457" y="71">Wed 1/6/27</text>
 <text x="527" y="71"></text>
-<line x1="0" y1="92" x2="1264" y2="92" stroke="#e4e4e4"/>
+<line x1="0" y1="92" x2="1264" y2="92" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="87" text-anchor="middle">3</text>
 <text x="44" y="87">A03 Write the scope statement, WBS and WBS dictionary</text>
 <text x="376" y="87" text-anchor="end">4 days</text>
 <text x="387" y="87">Fri 1/15/27</text>
 <text x="457" y="87">Wed 1/20/27</text>
 <text x="527" y="87">8</text>
-<line x1="0" y1="108" x2="1264" y2="108" stroke="#e4e4e4"/>
+<line x1="0" y1="108" x2="1264" y2="108" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="103" text-anchor="middle">4</text>
 <text x="44" y="103">A06 Write the quality plan</text>
 <text x="376" y="103" text-anchor="end">3 days</text>
 <text x="387" y="103">Wed 1/20/27</text>
 <text x="457" y="103">Fri 1/22/27</text>
 <text x="527" y="103">9</text>
-<line x1="0" y1="124" x2="1264" y2="124" stroke="#e4e4e4"/>
+<line x1="0" y1="124" x2="1264" y2="124" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="119" text-anchor="middle">5</text>
 <text x="44" y="119">A05 Build the schedule and budget baseline</text>
 <text x="376" y="119" text-anchor="end">5 days</text>
 <text x="387" y="119">Thu 1/21/27</text>
 <text x="457" y="119">Wed 1/27/27</text>
 <text x="527" y="119">3</text>
-<line x1="0" y1="140" x2="1264" y2="140" stroke="#e4e4e4"/>
+<line x1="0" y1="140" x2="1264" y2="140" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="135" text-anchor="middle">6</text>
 <text x="44" y="135">A30 Prepare the final report and presentation</text>
 <text x="376" y="135" text-anchor="end">6 days</text>
 <text x="387" y="135">Wed 4/21/27</text>
 <text x="457" y="135">Wed 4/28/27</text>
 <text x="527" y="135">35</text>
-<line x1="0" y1="156" x2="1264" y2="156" stroke="#e4e4e4"/>
+<line x1="0" y1="156" x2="1264" y2="156" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="151" text-anchor="middle">7</text>
 <text x="32" y="151" font-weight="bold">2.0 Requirements and design</text>
 <text x="376" y="151" text-anchor="end" font-weight="bold">20 days</text>
 <text x="387" y="151" font-weight="bold">Thu 1/7/27</text>
 <text x="457" y="151" font-weight="bold">Wed 2/3/27</text>
-<line x1="0" y1="172" x2="1264" y2="172" stroke="#e4e4e4"/>
+<line x1="0" y1="172" x2="1264" y2="172" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="167" text-anchor="middle">8</text>
 <text x="44" y="167">A02 Collect requirements from stakeholders</text>
 <text x="376" y="167" text-anchor="end">6 days</text>
 <text x="387" y="167">Thu 1/7/27</text>
 <text x="457" y="167">Thu 1/14/27</text>
 <text x="527" y="167">40</text>
-<line x1="0" y1="188" x2="1264" y2="188" stroke="#e4e4e4"/>
+<line x1="0" y1="188" x2="1264" y2="188" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="183" text-anchor="middle">9</text>
 <text x="44" y="183">A04 Write the requirements document</text>
 <text x="376" y="183" text-anchor="end">3 days</text>
 <text x="387" y="183">Fri 1/15/27</text>
 <text x="457" y="183">Tue 1/19/27</text>
 <text x="527" y="183">8</text>
-<line x1="0" y1="204" x2="1264" y2="204" stroke="#e4e4e4"/>
+<line x1="0" y1="204" x2="1264" y2="204" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="199" text-anchor="middle">10</text>
 <text x="44" y="199">A07 Design the user interface</text>
 <text x="376" y="199" text-anchor="end">8 days</text>
 <text x="387" y="199">Mon 1/25/27</text>
 <text x="457" y="199">Wed 2/3/27</text>
 <text x="527" y="199">41</text>
-<line x1="0" y1="220" x2="1264" y2="220" stroke="#e4e4e4"/>
+<line x1="0" y1="220" x2="1264" y2="220" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="215" text-anchor="middle">11</text>
 <text x="44" y="215">A08 Design the architecture, database and access rules</text>
 <text x="376" y="215" text-anchor="end">6 days</text>
 <text x="387" y="215">Mon 1/25/27</text>
 <text x="457" y="215">Mon 2/1/27</text>
 <text x="527" y="215">41</text>
-<line x1="0" y1="236" x2="1264" y2="236" stroke="#e4e4e4"/>
+<line x1="0" y1="236" x2="1264" y2="236" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="231" text-anchor="middle">12</text>
 <text x="32" y="231" font-weight="bold">3.0 Platform foundation</text>
 <text x="376" y="231" text-anchor="end" font-weight="bold">19 days</text>
 <text x="387" y="231" font-weight="bold">Mon 1/25/27</text>
 <text x="457" y="231" font-weight="bold">Thu 2/18/27</text>
-<line x1="0" y1="252" x2="1264" y2="252" stroke="#e4e4e4"/>
+<line x1="0" y1="252" x2="1264" y2="252" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="247" text-anchor="middle">13</text>
 <text x="44" y="247">A09 Set up the development environment</text>
 <text x="376" y="247" text-anchor="end">3 days</text>
 <text x="387" y="247">Mon 1/25/27</text>
 <text x="457" y="247">Wed 1/27/27</text>
 <text x="527" y="247">41</text>
-<line x1="0" y1="268" x2="1264" y2="268" stroke="#e4e4e4"/>
+<line x1="0" y1="268" x2="1264" y2="268" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="263" text-anchor="middle">14</text>
 <text x="44" y="263">A10 Build login and role access</text>
 <text x="376" y="263" text-anchor="end">6 days</text>
 <text x="387" y="263">Thu 2/4/27</text>
 <text x="457" y="263">Thu 2/11/27</text>
 <text x="527" y="263">42,13,5,4</text>
-<line x1="0" y1="284" x2="1264" y2="284" stroke="#e4e4e4"/>
+<line x1="0" y1="284" x2="1264" y2="284" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="279" text-anchor="middle">15</text>
 <text x="44" y="279">A11 Build the company, project and department structure</text>
 <text x="376" y="279" text-anchor="end">5 days</text>
 <text x="387" y="279">Fri 2/12/27</text>
 <text x="457" y="279">Thu 2/18/27</text>
 <text x="527" y="279">14</text>
-<line x1="0" y1="300" x2="1264" y2="300" stroke="#e4e4e4"/>
+<line x1="0" y1="300" x2="1264" y2="300" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="295" text-anchor="middle">16</text>
 <text x="32" y="295" font-weight="bold">4.0 Meeting input and AI task extraction</text>
 <text x="376" y="295" text-anchor="end" font-weight="bold">20 days</text>
 <text x="387" y="295" font-weight="bold">Thu 2/4/27</text>
 <text x="457" y="295" font-weight="bold">Wed 3/3/27</text>
-<line x1="0" y1="316" x2="1264" y2="316" stroke="#e4e4e4"/>
+<line x1="0" y1="316" x2="1264" y2="316" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="311" text-anchor="middle">17</text>
 <text x="44" y="311">A13 Build the AI task extraction service</text>
 <text x="376" y="311" text-anchor="end">11 days</text>
 <text x="387" y="311">Thu 2/4/27</text>
 <text x="457" y="311">Thu 2/18/27</text>
 <text x="527" y="311">42,13</text>
-<line x1="0" y1="332" x2="1264" y2="332" stroke="#e4e4e4"/>
+<line x1="0" y1="332" x2="1264" y2="332" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="327" text-anchor="middle">18</text>
 <text x="44" y="327">A12 Build the transcript input page</text>
 <text x="376" y="327" text-anchor="end">4 days</text>
 <text x="387" y="327">Fri 2/19/27</text>
 <text x="457" y="327">Wed 2/24/27</text>
 <text x="527" y="327">43</text>
-<line x1="0" y1="348" x2="1264" y2="348" stroke="#e4e4e4"/>
+<line x1="0" y1="348" x2="1264" y2="348" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="343" text-anchor="middle">19</text>
 <text x="44" y="343">A14 Build the task review and edit screen</text>
 <text x="376" y="343" text-anchor="end">5 days</text>
 <text x="387" y="343">Thu 2/25/27</text>
 <text x="457" y="343">Wed 3/3/27</text>
 <text x="527" y="343">18,17</text>
-<line x1="0" y1="364" x2="1264" y2="364" stroke="#e4e4e4"/>
+<line x1="0" y1="364" x2="1264" y2="364" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="359" text-anchor="middle">20</text>
 <text x="32" y="359" font-weight="bold">5.0 Task assignment and tracking</text>
 <text x="376" y="359" text-anchor="end" font-weight="bold">14 days</text>
 <text x="387" y="359" font-weight="bold">Thu 3/4/27</text>
 <text x="457" y="359" font-weight="bold">Tue 3/23/27</text>
-<line x1="0" y1="380" x2="1264" y2="380" stroke="#e4e4e4"/>
+<line x1="0" y1="380" x2="1264" y2="380" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="375" text-anchor="middle">21</text>
 <text x="44" y="375">A15 Build task assignment and sub-tasks</text>
 <text x="376" y="375" text-anchor="end">6 days</text>
 <text x="387" y="375">Thu 3/4/27</text>
 <text x="457" y="375">Thu 3/11/27</text>
 <text x="527" y="375">43,19</text>
-<line x1="0" y1="396" x2="1264" y2="396" stroke="#e4e4e4"/>
+<line x1="0" y1="396" x2="1264" y2="396" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="391" text-anchor="middle">22</text>
 <text x="44" y="391">A16 Build deadline and progress tracking</text>
 <text x="376" y="391" text-anchor="end">8 days</text>
 <text x="387" y="391">Fri 3/12/27</text>
 <text x="457" y="391">Tue 3/23/27</text>
 <text x="527" y="391">21</text>
-<line x1="0" y1="412" x2="1264" y2="412" stroke="#e4e4e4"/>
+<line x1="0" y1="412" x2="1264" y2="412" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="407" text-anchor="middle">23</text>
 <text x="32" y="407" font-weight="bold">6.0 Materials, workers and budget tracking</text>
 <text x="376" y="407" text-anchor="end" font-weight="bold">8 days</text>
 <text x="387" y="407" font-weight="bold">Fri 2/19/27</text>
 <text x="457" y="407" font-weight="bold">Tue 3/2/27</text>
-<line x1="0" y1="428" x2="1264" y2="428" stroke="#e4e4e4"/>
+<line x1="0" y1="428" x2="1264" y2="428" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="423" text-anchor="middle">24</text>
 <text x="44" y="423">A17 Build the material register</text>
 <text x="376" y="423" text-anchor="end">4 days</text>
 <text x="387" y="423">Fri 2/19/27</text>
 <text x="457" y="423">Wed 2/24/27</text>
 <text x="527" y="423">43</text>
-<line x1="0" y1="444" x2="1264" y2="444" stroke="#e4e4e4"/>
+<line x1="0" y1="444" x2="1264" y2="444" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="439" text-anchor="middle">25</text>
 <text x="44" y="439">A18 Build the worker register and assignment</text>
 <text x="376" y="439" text-anchor="end">4 days</text>
 <text x="387" y="439">Fri 2/19/27</text>
 <text x="457" y="439">Wed 2/24/27</text>
 <text x="527" y="439">43</text>
-<line x1="0" y1="460" x2="1264" y2="460" stroke="#e4e4e4"/>
+<line x1="0" y1="460" x2="1264" y2="460" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="455" text-anchor="middle">26</text>
 <text x="44" y="455">A19 Build budget tracking</text>
 <text x="376" y="455" text-anchor="end">4 days</text>
 <text x="387" y="455">Thu 2/25/27</text>
 <text x="457" y="455">Tue 3/2/27</text>
 <text x="527" y="455">43,24</text>
-<line x1="0" y1="476" x2="1264" y2="476" stroke="#e4e4e4"/>
+<line x1="0" y1="476" x2="1264" y2="476" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="471" text-anchor="middle">27</text>
 <text x="32" y="471" font-weight="bold">7.0 Reports and dashboard</text>
 <text x="376" y="471" text-anchor="end" font-weight="bold">9 days</text>
 <text x="387" y="471" font-weight="bold">Wed 3/24/27</text>
 <text x="457" y="471" font-weight="bold">Mon 4/5/27</text>
-<line x1="0" y1="492" x2="1264" y2="492" stroke="#e4e4e4"/>
+<line x1="0" y1="492" x2="1264" y2="492" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="487" text-anchor="middle">28</text>
 <text x="44" y="487">A20 Build report draft generation</text>
 <text x="376" y="487" text-anchor="end">6 days</text>
 <text x="387" y="487">Wed 3/24/27</text>
 <text x="457" y="487">Wed 3/31/27</text>
 <text x="527" y="487">22,24,25,26</text>
-<line x1="0" y1="508" x2="1264" y2="508" stroke="#e4e4e4"/>
+<line x1="0" y1="508" x2="1264" y2="508" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="503" text-anchor="middle">29</text>
 <text x="44" y="503">A22 Build the dashboard</text>
 <text x="376" y="503" text-anchor="end">5 days</text>
 <text x="387" y="503">Wed 3/24/27</text>
 <text x="457" y="503">Tue 3/30/27</text>
 <text x="527" y="503">22,24,25,26</text>
-<line x1="0" y1="524" x2="1264" y2="524" stroke="#e4e4e4"/>
+<line x1="0" y1="524" x2="1264" y2="524" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="519" text-anchor="middle">30</text>
 <text x="44" y="519">A21 Build the review and approval chain</text>
 <text x="376" y="519" text-anchor="end">5 days</text>
 <text x="387" y="519">Tue 3/30/27</text>
 <text x="457" y="519">Mon 4/5/27</text>
 <text x="527" y="519">28FS-2 d</text>
-<line x1="0" y1="540" x2="1264" y2="540" stroke="#e4e4e4"/>
+<line x1="0" y1="540" x2="1264" y2="540" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="535" text-anchor="middle">31</text>
 <text x="32" y="535" font-weight="bold">8.0 Testing, deployment and training</text>
 <text x="376" y="535" text-anchor="end" font-weight="bold">19 days</text>
 <text x="387" y="535" font-weight="bold">Tue 4/6/27</text>
 <text x="457" y="535" font-weight="bold">Fri 4/30/27</text>
-<line x1="0" y1="556" x2="1264" y2="556" stroke="#e4e4e4"/>
+<line x1="0" y1="556" x2="1264" y2="556" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="551" text-anchor="middle">32</text>
 <text x="44" y="551">A23 Run functional and integration tests</text>
 <text x="376" y="551" text-anchor="end">6 days</text>
 <text x="387" y="551">Tue 4/6/27</text>
 <text x="457" y="551">Tue 4/13/27</text>
 <text x="527" y="551">44</text>
-<line x1="0" y1="572" x2="1264" y2="572" stroke="#e4e4e4"/>
+<line x1="0" y1="572" x2="1264" y2="572" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="567" text-anchor="middle">33</text>
 <text x="44" y="567">A24 Run usability and security tests</text>
 <text x="376" y="567" text-anchor="end">4 days</text>
 <text x="387" y="567">Tue 4/6/27</text>
 <text x="457" y="567">Fri 4/9/27</text>
 <text x="527" y="567">44</text>
-<line x1="0" y1="588" x2="1264" y2="588" stroke="#e4e4e4"/>
+<line x1="0" y1="588" x2="1264" y2="588" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="583" text-anchor="middle">34</text>
 <text x="44" y="583">A27 Write the user manual</text>
 <text x="376" y="583" text-anchor="end">6 days</text>
 <text x="387" y="583">Tue 4/13/27</text>
 <text x="457" y="583">Tue 4/20/27</text>
 <text x="527" y="583">28SS,35FF</text>
-<line x1="0" y1="604" x2="1264" y2="604" stroke="#e4e4e4"/>
+<line x1="0" y1="604" x2="1264" y2="604" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="599" text-anchor="middle">35</text>
 <text x="44" y="599">A25 Fix defects and retest</text>
 <text x="376" y="599" text-anchor="end">5 days</text>
 <text x="387" y="599">Wed 4/14/27</text>
 <text x="457" y="599">Tue 4/20/27</text>
 <text x="527" y="599">32,33</text>
-<line x1="0" y1="620" x2="1264" y2="620" stroke="#e4e4e4"/>
+<line x1="0" y1="620" x2="1264" y2="620" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="615" text-anchor="middle">36</text>
 <text x="44" y="615">A26 Deploy the system to hosting</text>
 <text x="376" y="615" text-anchor="end">3 days</text>
 <text x="387" y="615">Wed 4/21/27</text>
 <text x="457" y="615">Fri 4/23/27</text>
 <text x="527" y="615">35</text>
-<line x1="0" y1="636" x2="1264" y2="636" stroke="#e4e4e4"/>
+<line x1="0" y1="636" x2="1264" y2="636" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="631" text-anchor="middle">37</text>
 <text x="44" y="631">A28 Train site and office users</text>
 <text x="376" y="631" text-anchor="end">3 days</text>
 <text x="387" y="631">Mon 4/26/27</text>
 <text x="457" y="631">Wed 4/28/27</text>
 <text x="527" y="631">45,34</text>
-<line x1="0" y1="652" x2="1264" y2="652" stroke="#e4e4e4"/>
+<line x1="0" y1="652" x2="1264" y2="652" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="647" text-anchor="middle">38</text>
 <text x="44" y="647">A29 Hand over the system and obtain sponsor acceptance</text>
 <text x="376" y="647" text-anchor="end">2 days</text>
 <text x="387" y="647">Thu 4/29/27</text>
 <text x="457" y="647">Fri 4/30/27</text>
 <text x="527" y="647">37</text>
-<line x1="0" y1="668" x2="1264" y2="668" stroke="#e4e4e4"/>
+<line x1="0" y1="668" x2="1264" y2="668" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="663" text-anchor="middle">39</text>
 <text x="32" y="663" font-weight="bold">9.0 Schedule milestones</text>
 <text x="376" y="663" text-anchor="end" font-weight="bold">82 days</text>
 <text x="387" y="663" font-weight="bold">Thu 1/7/27</text>
 <text x="457" y="663" font-weight="bold">Fri 4/30/27</text>
-<line x1="0" y1="684" x2="1264" y2="684" stroke="#e4e4e4"/>
+<line x1="0" y1="684" x2="1264" y2="684" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="679" text-anchor="middle">40</text>
 <text x="44" y="679">SM1 Charter approved</text>
 <text x="376" y="679" text-anchor="end">0 days</text>
 <text x="387" y="679">Wed 1/6/27</text>
 <text x="457" y="679">Wed 1/6/27</text>
 <text x="527" y="679">2</text>
-<line x1="0" y1="700" x2="1264" y2="700" stroke="#e4e4e4"/>
+<line x1="0" y1="700" x2="1264" y2="700" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="695" text-anchor="middle">41</text>
 <text x="44" y="695">SM2 Requirements and scope approved</text>
 <text x="376" y="695" text-anchor="end">0 days</text>
 <text x="387" y="695">Fri 1/22/27</text>
 <text x="457" y="695">Fri 1/22/27</text>
 <text x="527" y="695">3FS+2 d,9FS+2 d</text>
-<line x1="0" y1="716" x2="1264" y2="716" stroke="#e4e4e4"/>
+<line x1="0" y1="716" x2="1264" y2="716" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="711" text-anchor="middle">42</text>
 <text x="44" y="711">SM3 Design complete</text>
 <text x="376" y="711" text-anchor="end">0 days</text>
 <text x="387" y="711">Wed 2/3/27</text>
 <text x="457" y="711">Wed 2/3/27</text>
 <text x="527" y="711">10,11</text>
-<line x1="0" y1="732" x2="1264" y2="732" stroke="#e4e4e4"/>
+<line x1="0" y1="732" x2="1264" y2="732" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="727" text-anchor="middle">43</text>
 <text x="44" y="727">SM4 Platform ready</text>
 <text x="376" y="727" text-anchor="end">0 days</text>
 <text x="387" y="727">Thu 2/18/27</text>
 <text x="457" y="727">Thu 2/18/27</text>
 <text x="527" y="727">15</text>
-<line x1="0" y1="748" x2="1264" y2="748" stroke="#e4e4e4"/>
+<line x1="0" y1="748" x2="1264" y2="748" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="743" text-anchor="middle">44</text>
 <text x="44" y="743">SM5 Build complete</text>
 <text x="376" y="743" text-anchor="end">0 days</text>
 <text x="387" y="743">Mon 4/5/27</text>
 <text x="457" y="743">Mon 4/5/27</text>
 <text x="527" y="743">28,30,29</text>
-<line x1="0" y1="764" x2="1264" y2="764" stroke="#e4e4e4"/>
+<line x1="0" y1="764" x2="1264" y2="764" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="759" text-anchor="middle">45</text>
 <text x="44" y="759">SM6 System deployed</text>
 <text x="376" y="759" text-anchor="end">0 days</text>
 <text x="387" y="759">Fri 4/23/27</text>
 <text x="457" y="759">Fri 4/23/27</text>
 <text x="527" y="759">36</text>
-<line x1="0" y1="780" x2="1264" y2="780" stroke="#e4e4e4"/>
+<line x1="0" y1="780" x2="1264" y2="780" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="775" text-anchor="middle">46</text>
 <text x="44" y="775">SM7 Project closed</text>
 <text x="376" y="775" text-anchor="end">0 days</text>
@@ -445,63 +445,63 @@
 <text x="1179.0" y="759.0">4/23/27</text>
 <polygon points="1204.0,766.0 1210.0,772.0 1204.0,778.0 1198.0,772.0" fill="#000"/>
 <text x="1213.0" y="775.0">4/30/27</text>
-<polyline points="687.2,164.0 692.2,164.0 692.2,156.0 681.2,156.0 681.2,84.0 687.2,84.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="707.6,180.0 712.6,180.0 712.6,172.0 701.6,172.0 701.6,100.0 707.6,100.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="714.4,84.0 719.4,84.0 719.4,92.0 708.4,92.0 708.4,116.0 714.4,116.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1149.6,596.0 1154.6,596.0 1154.6,588.0 1143.6,588.0 1143.6,132.0 1149.6,132.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="652.4,676.0 657.4,676.0 657.4,668.0 640.4,668.0 640.4,164.0 646.4,164.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="687.2,164.0 692.2,164.0 692.2,172.0 681.2,172.0 681.2,180.0 687.2,180.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="734.0,692.0 739.0,692.0 739.0,684.0 722.0,684.0 722.0,196.0 728.0,196.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="734.0,692.0 739.0,692.0 739.0,684.0 722.0,684.0 722.0,212.0 728.0,212.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="734.0,692.0 739.0,692.0 739.0,684.0 722.0,684.0 722.0,244.0 728.0,244.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="788.4,708.0 793.4,708.0 793.4,700.0 776.4,700.0 776.4,260.0 782.4,260.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="748.4,244.0 753.4,244.0 753.4,260.0 782.4,260.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="748.4,116.0 753.4,116.0 753.4,260.0 782.4,260.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="728.0,100.0 733.0,100.0 733.0,260.0 782.4,260.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="823.2,260.0 828.2,260.0 828.2,268.0 817.2,268.0 817.2,276.0 823.2,276.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="788.4,708.0 793.4,708.0 793.4,700.0 776.4,700.0 776.4,308.0 782.4,308.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="748.4,244.0 753.4,244.0 753.4,308.0 782.4,308.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="863.2,724.0 868.2,724.0 868.2,716.0 851.2,716.0 851.2,324.0 857.2,324.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="884.4,324.0 889.4,324.0 889.4,332.0 878.4,332.0 878.4,340.0 884.4,340.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="857.2,308.0 862.2,308.0 862.2,340.0 884.4,340.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="863.2,724.0 868.2,724.0 868.2,372.0 918.4,372.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="918.4,340.0 923.4,340.0 923.4,348.0 912.4,348.0 912.4,372.0 918.4,372.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="959.2,372.0 964.2,372.0 964.2,380.0 953.2,380.0 953.2,388.0 959.2,388.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="863.2,724.0 868.2,724.0 868.2,716.0 851.2,716.0 851.2,420.0 857.2,420.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="863.2,724.0 868.2,724.0 868.2,716.0 851.2,716.0 851.2,436.0 857.2,436.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="863.2,724.0 868.2,724.0 868.2,452.0 884.4,452.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="884.4,420.0 889.4,420.0 889.4,428.0 878.4,428.0 878.4,452.0 884.4,452.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1013.6,388.0 1018.6,388.0 1018.6,396.0 1007.6,396.0 1007.6,484.0 1013.6,484.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="884.4,420.0 889.4,420.0 889.4,484.0 1013.6,484.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="884.4,436.0 889.4,436.0 889.4,484.0 1013.6,484.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="911.6,452.0 916.6,452.0 916.6,484.0 1013.6,484.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1013.6,388.0 1018.6,388.0 1018.6,396.0 1007.6,396.0 1007.6,500.0 1013.6,500.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="884.4,420.0 889.4,420.0 889.4,500.0 1013.6,500.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="884.4,436.0 889.4,436.0 889.4,500.0 1013.6,500.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="911.6,452.0 916.6,452.0 916.6,500.0 1013.6,500.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1054.4,484.0 1059.4,484.0 1059.4,492.0 1034.8,492.0 1034.8,516.0 1040.8,516.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1080.8,740.0 1085.8,740.0 1085.8,732.0 1068.8,732.0 1068.8,548.0 1074.8,548.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1080.8,740.0 1085.8,740.0 1085.8,732.0 1068.8,732.0 1068.8,564.0 1074.8,564.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1013.6,484.0 1007.6,484.0 1007.6,580.0 1108.8,580.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1149.6,596.0 1155.6,596.0 1155.6,580.0 1149.6,580.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1115.6,548.0 1120.6,548.0 1120.6,556.0 1109.6,556.0 1109.6,596.0 1115.6,596.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1102.0,564.0 1107.0,564.0 1107.0,596.0 1115.6,596.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1149.6,596.0 1154.6,596.0 1154.6,604.0 1143.6,604.0 1143.6,612.0 1149.6,612.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1176.0,756.0 1181.0,756.0 1181.0,748.0 1164.0,748.0 1164.0,628.0 1170.0,628.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1149.6,580.0 1154.6,580.0 1154.6,628.0 1170.0,628.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1190.4,628.0 1195.4,628.0 1195.4,636.0 1184.4,636.0 1184.4,644.0 1190.4,644.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="646.4,68.0 651.4,68.0 651.4,76.0 634.4,76.0 634.4,676.0 640.4,676.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="714.4,84.0 719.4,84.0 719.4,92.0 716.0,92.0 716.0,692.0 722.0,692.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="707.6,180.0 712.6,180.0 712.6,692.0 722.0,692.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="782.4,196.0 787.4,196.0 787.4,204.0 770.4,204.0 770.4,708.0 776.4,708.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="768.8,212.0 773.8,212.0 773.8,220.0 770.4,220.0 770.4,708.0 776.4,708.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="857.2,276.0 862.2,276.0 862.2,284.0 845.2,284.0 845.2,724.0 851.2,724.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1054.4,484.0 1059.4,484.0 1059.4,740.0 1068.8,740.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1074.8,516.0 1079.8,516.0 1079.8,524.0 1062.8,524.0 1062.8,740.0 1068.8,740.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1047.6,500.0 1052.6,500.0 1052.6,740.0 1068.8,740.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1170.0,612.0 1175.0,612.0 1175.0,620.0 1158.0,620.0 1158.0,756.0 1164.0,756.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1204.0,644.0 1209.0,644.0 1209.0,652.0 1192.0,652.0 1192.0,772.0 1198.0,772.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
-<polyline points="1190.4,132.0 1195.4,132.0 1195.4,140.0 1192.0,140.0 1192.0,772.0 1198.0,772.0" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="687.2,164.0 692.2,164.0 692.2,156.0 681.2,156.0 681.2,84.0 687.2,84.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="707.6,180.0 712.6,180.0 712.6,172.0 701.6,172.0 701.6,100.0 707.6,100.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="714.4,84.0 719.4,84.0 719.4,92.0 708.4,92.0 708.4,116.0 714.4,116.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1149.6,596.0 1154.6,596.0 1154.6,588.0 1143.6,588.0 1143.6,132.0 1149.6,132.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="652.4,676.0 657.4,676.0 657.4,668.0 640.4,668.0 640.4,164.0 646.4,164.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="687.2,164.0 692.2,164.0 692.2,172.0 681.2,172.0 681.2,180.0 687.2,180.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="734.0,692.0 739.0,692.0 739.0,684.0 722.0,684.0 722.0,196.0 728.0,196.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="734.0,692.0 739.0,692.0 739.0,684.0 722.0,684.0 722.0,212.0 728.0,212.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="734.0,692.0 739.0,692.0 739.0,684.0 722.0,684.0 722.0,244.0 728.0,244.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="788.4,708.0 793.4,708.0 793.4,700.0 776.4,700.0 776.4,260.0 782.4,260.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="748.4,244.0 753.4,244.0 753.4,260.0 782.4,260.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="748.4,116.0 753.4,116.0 753.4,260.0 782.4,260.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="728.0,100.0 733.0,100.0 733.0,260.0 782.4,260.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="823.2,260.0 828.2,260.0 828.2,268.0 817.2,268.0 817.2,276.0 823.2,276.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="788.4,708.0 793.4,708.0 793.4,700.0 776.4,700.0 776.4,308.0 782.4,308.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="748.4,244.0 753.4,244.0 753.4,308.0 782.4,308.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="863.2,724.0 868.2,724.0 868.2,716.0 851.2,716.0 851.2,324.0 857.2,324.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="884.4,324.0 889.4,324.0 889.4,332.0 878.4,332.0 878.4,340.0 884.4,340.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="857.2,308.0 862.2,308.0 862.2,340.0 884.4,340.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="863.2,724.0 868.2,724.0 868.2,372.0 918.4,372.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="918.4,340.0 923.4,340.0 923.4,348.0 912.4,348.0 912.4,372.0 918.4,372.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="959.2,372.0 964.2,372.0 964.2,380.0 953.2,380.0 953.2,388.0 959.2,388.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="863.2,724.0 868.2,724.0 868.2,716.0 851.2,716.0 851.2,420.0 857.2,420.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="863.2,724.0 868.2,724.0 868.2,716.0 851.2,716.0 851.2,436.0 857.2,436.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="863.2,724.0 868.2,724.0 868.2,452.0 884.4,452.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="884.4,420.0 889.4,420.0 889.4,428.0 878.4,428.0 878.4,452.0 884.4,452.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1013.6,388.0 1018.6,388.0 1018.6,396.0 1007.6,396.0 1007.6,484.0 1013.6,484.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="884.4,420.0 889.4,420.0 889.4,484.0 1013.6,484.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="884.4,436.0 889.4,436.0 889.4,484.0 1013.6,484.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="911.6,452.0 916.6,452.0 916.6,484.0 1013.6,484.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1013.6,388.0 1018.6,388.0 1018.6,396.0 1007.6,396.0 1007.6,500.0 1013.6,500.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="884.4,420.0 889.4,420.0 889.4,500.0 1013.6,500.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="884.4,436.0 889.4,436.0 889.4,500.0 1013.6,500.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="911.6,452.0 916.6,452.0 916.6,500.0 1013.6,500.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1054.4,484.0 1059.4,484.0 1059.4,492.0 1034.8,492.0 1034.8,516.0 1040.8,516.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1080.8,740.0 1085.8,740.0 1085.8,732.0 1068.8,732.0 1068.8,548.0 1074.8,548.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1080.8,740.0 1085.8,740.0 1085.8,732.0 1068.8,732.0 1068.8,564.0 1074.8,564.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1013.6,484.0 1007.6,484.0 1007.6,580.0 1108.8,580.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1149.6,596.0 1155.6,596.0 1155.6,580.0 1149.6,580.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1115.6,548.0 1120.6,548.0 1120.6,556.0 1109.6,556.0 1109.6,596.0 1115.6,596.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1102.0,564.0 1107.0,564.0 1107.0,596.0 1115.6,596.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1149.6,596.0 1154.6,596.0 1154.6,604.0 1143.6,604.0 1143.6,612.0 1149.6,612.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1176.0,756.0 1181.0,756.0 1181.0,748.0 1164.0,748.0 1164.0,628.0 1170.0,628.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1149.6,580.0 1154.6,580.0 1154.6,628.0 1170.0,628.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1190.4,628.0 1195.4,628.0 1195.4,636.0 1184.4,636.0 1184.4,644.0 1190.4,644.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="646.4,68.0 651.4,68.0 651.4,76.0 634.4,76.0 634.4,676.0 640.4,676.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="714.4,84.0 719.4,84.0 719.4,92.0 716.0,92.0 716.0,692.0 722.0,692.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="707.6,180.0 712.6,180.0 712.6,692.0 722.0,692.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="782.4,196.0 787.4,196.0 787.4,204.0 770.4,204.0 770.4,708.0 776.4,708.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="768.8,212.0 773.8,212.0 773.8,220.0 770.4,220.0 770.4,708.0 776.4,708.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="857.2,276.0 862.2,276.0 862.2,284.0 845.2,284.0 845.2,724.0 851.2,724.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1054.4,484.0 1059.4,484.0 1059.4,740.0 1068.8,740.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1074.8,516.0 1079.8,516.0 1079.8,524.0 1062.8,524.0 1062.8,740.0 1068.8,740.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1047.6,500.0 1052.6,500.0 1052.6,740.0 1068.8,740.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1170.0,612.0 1175.0,612.0 1175.0,620.0 1158.0,620.0 1158.0,756.0 1164.0,756.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1204.0,644.0 1209.0,644.0 1209.0,652.0 1192.0,652.0 1192.0,772.0 1198.0,772.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
+<polyline points="1190.4,132.0 1195.4,132.0 1195.4,140.0 1192.0,140.0 1192.0,772.0 1198.0,772.0" fill="none" stroke="#000" stroke-width="0.7" marker-end="url(#ga)"/>
 <rect x="8" y="789" width="22" height="9" fill="#000" stroke="#000"/><text x="36" y="797">Critical activity</text>
 <rect x="120" y="789" width="22" height="9" fill="#fff" stroke="#000"/><text x="148" y="797">Non-critical activity</text>
 <rect x="262" y="792" width="22" height="5" fill="#000"/><text x="290" y="797">Deliverable summary</text>
