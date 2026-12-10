@@ -4,7 +4,32 @@ Instructions for any AI agent (Codex, Claude Code, others) working on this proje
 
 ## The project
 
-A university Project Management course project (term 5). The team is building the plan for a Construction Project Management Dashboard, a web MVP that shows materials, workers, budget, progress and AI-assisted delay risk in one place. The deliverables are three written milestones.
+A university Project Management course project (term 5). The team of four is building the plan for a web app that helps construction companies organize their work after meetings. The deliverables are three written milestones. The product is a plan only, so the milestones describe it and do not build it.
+
+### Product concept (confirmed by the user)
+
+A user pastes a meeting transcript (speech-to-text is done by another tool; meetings are in English or Egyptian Arabic). The AI proposes tasks with an owner or department, a deadline and a priority. People review and can edit every proposed task. Tasks go to departments. Each department is a sub-workspace with its own meetings and sub-tasks. Progress on sub-tasks rolls up to the parent task, so whoever assigned it sees the real state against the deadline. Reports are auto-drafted from the task data, reviewed and approved by the department head, then sent up to the manager above. Materials, workers and budget are tracked as part of this.
+
+Hierarchy in the MVP: company, project, department. Core features: AI task extraction and tracking with reports.
+
+Roles: company admin, project manager, department head, member (engineer, foreman, storekeeper) and viewer (upper management).
+
+MVP features:
+
+1. Accounts, roles and the company, project and department structure.
+2. Meeting transcript input.
+3. AI task extraction with a review and edit step.
+4. Task assignment to departments, with sub-tasks.
+5. Tracking of deadlines and progress, with on track, at risk and overdue status.
+6. Tracking of materials, workers and budget.
+7. Auto-drafted reports with an approval chain.
+8. A dashboard for the above.
+
+Out of scope for the MVP: speech-to-text, a mobile app, offline mode and integrations.
+
+Construction-specific points to keep in the text: departments cross projects, tasks depend on the trade sequence, site vocabulary (pours, deliveries, inspections, permits, RFIs), reports shaped like daily and weekly site reports, and subcontractors who may only use a simple link.
+
+The drafts in `Current Milestones/` describe the earlier dashboard idea (AI delay risk, deliverables D1 to D10). They are source material for structure and method only. Where they conflict with this concept, the concept wins.
 
 ## The most important rule
 
@@ -37,6 +62,10 @@ The course content is what we follow. Do not go beyond it.
 Do not change files in any other folder. The only things you may create outside `Generated Milestones/` are .md conversions of source files and the graph.
 
 Always read the .md versions, not the xlsx, pdf or docx, to save tokens.
+
+## Software: Microsoft Project
+
+The team uses Microsoft Project for the schedule and budget work. The Gantt chart, critical path, resource estimation, cost breakdown and project budget in Milestone 2 must be consistent with what Microsoft Project would show: tasks with IDs and durations in working days, predecessors with FS/SS/FF/SF types plus lags and leads, resources with rates, and costs rolled up by task. The existing `Current Milestones/Milestone2_Time_Schedule_MSProject.xml` is the team's Microsoft Project file. Keep activity IDs, durations and dependencies identical to it unless the user says to change them.
 
 ## Known gaps in the current drafts
 
@@ -71,7 +100,7 @@ Use the ponytail idea (https://github.com/dietrichgebert/ponytail): write only w
 
 ## Consistency
 
-Consistency across the three milestones matters. The same project name, team, deliverable IDs (D1 to D10), WBS numbers, activity IDs, dates and figures must match everywhere. Facts in M2 must follow from M1, and M3 must follow from both.
+Consistency across the three milestones matters. The same project name, team, deliverable IDs, WBS numbers, activity IDs, dates and figures must match everywhere. Facts in M2 must follow from M1, and M3 must follow from both.
 
 - The graph in `graphify-out/graph.json` links each required deliverable to its supporting course material and to the draft that currently covers it. Install graphify (`pip install graphifyy`, project: https://github.com/Graphify-Labs/graphify) and query it from the project root, for example `graphify query "cost breakdown"`, `graphify explain "WBS"` or `graphify path "A" "B"`.
 - Check it before generating each milestone. If you change content that other milestones depend on, update the dependent files and the graph.

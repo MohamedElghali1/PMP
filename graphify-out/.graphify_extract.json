@@ -868,6 +868,138 @@
    "captured_at": null,
    "author": null,
    "contributor": null
+  },
+  {
+   "id": "pc_concept",
+   "label": "Product concept: meeting-to-tasks tracker for construction companies",
+   "file_type": "document",
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "pc_f1",
+   "label": "F1 Accounts, roles, company/project/department structure",
+   "file_type": "concept",
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "pc_f2",
+   "label": "F2 Meeting transcript input (English or Egyptian Arabic)",
+   "file_type": "concept",
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "pc_f3",
+   "label": "F3 AI task extraction with human review and edit",
+   "file_type": "concept",
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "pc_f4",
+   "label": "F4 Task assignment to departments with sub-tasks",
+   "file_type": "concept",
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "pc_f5",
+   "label": "F5 Deadline and progress tracking (on track, at risk, overdue)",
+   "file_type": "concept",
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "pc_f6",
+   "label": "F6 Tracking of materials, workers and budget",
+   "file_type": "concept",
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "pc_f7",
+   "label": "F7 Auto-drafted reports with approval chain",
+   "file_type": "concept",
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "pc_f8",
+   "label": "F8 Dashboard",
+   "file_type": "concept",
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "pc_roles",
+   "label": "Roles: company admin, project manager, department head, member, viewer",
+   "file_type": "concept",
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "pc_outscope",
+   "label": "Out of MVP scope: speech-to-text, mobile app, offline mode, integrations",
+   "file_type": "concept",
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "flag_drafts_old_concept",
+   "label": "FLAG: current M1/M2/M3 drafts describe the older dashboard concept (delay-risk AI, 10 deliverables D1-D10)",
+   "file_type": "concept",
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
   }
  ],
  "edges": [
@@ -1918,6 +2050,306 @@
    "confidence": "INFERRED",
    "confidence_score": 0.75,
    "source_file": "Current Milestones/WBS_updated(Milestone 1).md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "pc_f1",
+   "relation": "has_mvp_feature",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_f1",
+   "target": "ins_wbs",
+   "relation": "to_be_decomposed_in",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "pc_f2",
+   "relation": "has_mvp_feature",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_f2",
+   "target": "ins_wbs",
+   "relation": "to_be_decomposed_in",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "pc_f3",
+   "relation": "has_mvp_feature",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_f3",
+   "target": "ins_wbs",
+   "relation": "to_be_decomposed_in",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "pc_f4",
+   "relation": "has_mvp_feature",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_f4",
+   "target": "ins_wbs",
+   "relation": "to_be_decomposed_in",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "pc_f5",
+   "relation": "has_mvp_feature",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_f5",
+   "target": "ins_wbs",
+   "relation": "to_be_decomposed_in",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "pc_f6",
+   "relation": "has_mvp_feature",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_f6",
+   "target": "ins_wbs",
+   "relation": "to_be_decomposed_in",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "pc_f7",
+   "relation": "has_mvp_feature",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_f7",
+   "target": "ins_wbs",
+   "relation": "to_be_decomposed_in",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "pc_f8",
+   "relation": "has_mvp_feature",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_f8",
+   "target": "ins_wbs",
+   "relation": "to_be_decomposed_in",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "ins_deliverables",
+   "relation": "defines_scope_of",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "ins_objectives",
+   "relation": "defines_scope_of",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "ins_scopestmt",
+   "relation": "defines_scope_of",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_f3",
+   "target": "pc_f4",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_f4",
+   "target": "pc_f5",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_f5",
+   "target": "pc_f7",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_f6",
+   "target": "pc_f7",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_f1",
+   "target": "pc_f4",
+   "relation": "supports",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "pc_roles",
+   "relation": "has_roles",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "pc_outscope",
+   "relation": "excludes",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "flag_drafts_old_concept",
+   "target": "m1_deliv",
+   "relation": "outdated_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.85,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "flag_drafts_old_concept",
+   "target": "m1_wbs",
+   "relation": "outdated_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.85,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "flag_drafts_old_concept",
+   "target": "m2_acts",
+   "relation": "outdated_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.85,
+   "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "flag_drafts_old_concept",
+   "relation": "supersedes",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "AGENTS.md",
    "source_location": null,
    "weight": 1.0
   }
