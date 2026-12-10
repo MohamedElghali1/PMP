@@ -89,7 +89,7 @@ Constraints:
 - Resources: four people and one AI service.
 - Stakeholder expectations: the sponsor accepts the system at the end, and users must be able to use it after short training.
 
-These constraints are linked. If the sponsor asked for an earlier end date with no extra money, the project manager would present the options and the sponsor would choose. Adding people raises cost, overlapping work raises the risk of rework, and moving the review and approval chain (work package 7.2) to a later release would bring the end date forward by about three working days.
+These constraints are linked. If the sponsor asked for an earlier end date with no extra money, the project manager would present the options and the sponsor would choose. Adding people raises cost, overlapping work raises the risk of rework, and moving the review and approval chain (WBS element 7.2) to a later release would bring the end date forward by about three working days.
 
 High-level risks:
 
@@ -202,7 +202,7 @@ Stakeholder measures:
 
 ## 4. Work breakdown structure (WBS)
 
-The WBS is deliverable-oriented. Level 1 holds the eight deliverables, level 2 holds 25 work packages, and every element is a noun. A work package is the lowest level: it is small enough to estimate, schedule and give to one owner. The work packages cover all the project work and nothing else, so each level adds up to the level above (the 100% rule). The activities that produce each work package are in Milestone 2.
+The WBS is deliverable-oriented and has three levels. Level 1 holds the eight deliverables. Level 2 splits them into 25 sub-deliverables. Level 3 holds 77 work packages. Every element is a noun. A work package is the lowest level: it is small enough to estimate, schedule and give to one owner. The three levels cover all the project work and nothing else, so each level adds up to the level above (the 100% rule). The activities that produce the work packages are in Milestone 2. An activity produces the work packages of one sub-deliverable, and its duration and cost cover them together.
 
 ### WBS
 
@@ -210,41 +210,118 @@ Construction Meeting-to-Task System (CMTS)
 
 - 1.0 Project management documents
   - 1.1 Project charter
+    - 1.1.1 Charter document
+    - 1.1.2 Stakeholder list
   - 1.2 Scope baseline
+    - 1.2.1 Scope statement
+    - 1.2.2 Work breakdown structure
+    - 1.2.3 WBS dictionary
   - 1.3 Schedule and budget baseline
+    - 1.3.1 Activity list and network
+    - 1.3.2 Schedule
+    - 1.3.3 Cost estimate and budget
   - 1.4 Quality plan
+    - 1.4.1 Quality objectives and metrics
+    - 1.4.2 Quality assurance plan
+    - 1.4.3 Quality control plan
   - 1.5 Final report and presentation
+    - 1.5.1 Final integrated report
+    - 1.5.2 Presentation slides
 - 2.0 Requirements and design
   - 2.1 Requirements document
+    - 2.1.1 Stakeholder interview notes
+    - 2.1.2 Requirements list
+    - 2.1.3 Role and permission rules
+    - 2.1.4 Status and validation rules
   - 2.2 User interface design
+    - 2.2.1 Navigation and user journeys
+    - 2.2.2 Screen layouts
+    - 2.2.3 Forms, tables and right-to-left text display
   - 2.3 Architecture and database design
+    - 2.3.1 System architecture
+    - 2.3.2 Database model
+    - 2.3.3 Access rules by role and department
+    - 2.3.4 AI service interface
 - 3.0 Platform foundation
   - 3.1 Development environment
+    - 3.1.1 Code repository
+    - 3.1.2 Hosting
+    - 3.1.3 AI service account
   - 3.2 Login and roles
+    - 3.2.1 Login and sessions
+    - 3.2.2 Role permissions
+    - 3.2.3 Account administration
   - 3.3 Company, project and department structure
+    - 3.3.1 Company records
+    - 3.3.2 Project records
+    - 3.3.3 Department records and project links
 - 4.0 Meeting input and AI task extraction
   - 4.1 Transcript input page
+    - 4.1.1 Text entry and file upload
+    - 4.1.2 Project and department link
+    - 4.1.3 Right-to-left text display
   - 4.2 AI task extraction service
+    - 4.2.1 Extraction instructions
+    - 4.2.2 Task proposals with source sentences
+    - 4.2.3 Ten-transcript test set
   - 4.3 Task review and edit screen
+    - 4.3.1 Proposal list
+    - 4.3.2 Edit, delete and add controls
+    - 4.3.3 Confirmation record
 - 5.0 Task assignment and tracking
   - 5.1 Task assignment and sub-tasks
+    - 5.1.1 Assignment to departments
+    - 5.1.2 Sub-tasks
+    - 5.1.3 Department meeting records
   - 5.2 Deadline and progress tracking
+    - 5.2.1 Progress entry
+    - 5.2.2 Parent roll-up
+    - 5.2.3 Status rule
 - 6.0 Materials, workers and budget tracking
   - 6.1 Material register
+    - 6.1.1 Material records
+    - 6.1.2 Deliveries and usage
+    - 6.1.3 Task links for materials
   - 6.2 Worker register and assignment
+    - 6.2.1 Worker and crew records
+    - 6.2.2 Task assignment by date
+    - 6.2.3 Clash warning
   - 6.3 Budget tracking
+    - 6.3.1 Budget lines
+    - 6.3.2 Actual cost entries
+    - 6.3.3 Over-budget warning
 - 7.0 Reports and dashboard
   - 7.1 Report draft generation
+    - 7.1.1 Report layout
+    - 7.1.2 Draft generation
+    - 7.1.3 Period and department selection
   - 7.2 Review and approval chain
+    - 7.2.1 Report editing
+    - 7.2.2 Approve and return steps
+    - 7.2.3 Delivery to the next level
   - 7.3 Dashboard
+    - 7.3.1 Task status view
+    - 7.3.2 Overdue list
+    - 7.3.3 Material, worker and budget totals
 - 8.0 Testing, deployment and training
   - 8.1 Tested system
+    - 8.1.1 Functional and integration test results
+    - 8.1.2 Performance test results
+    - 8.1.3 Usability test results
+    - 8.1.4 Security test results
+    - 8.1.5 Defect log and fixes
   - 8.2 Deployed system
+    - 8.2.1 Production deployment
+    - 8.2.2 Acceptance test record
+    - 8.2.3 Handover notes
   - 8.3 User manual and training
+    - 8.3.1 User manual
+    - 8.3.2 Training for site users
+    - 8.3.3 Training for office users
 
 ### WBS dictionary
 
-Owners are team roles. Each role is held by one team member, and the team names them.
+Owners are team roles. Each role is held by one team member, and the team names them. A work package belongs to the role that does most of the work in its activity.
 
 | Role | Title |
 |---|---|
@@ -255,31 +332,83 @@ Owners are team roles. Each role is held by one team member, and the team names 
 
 | Code | Work package | Description | Owner role | Acceptance criteria |
 |---|---|---|---|---|
-| 1.1 | Project charter | Charter that authorises the project, names the sponsor and project manager and sets objectives, summary milestones and budget. | R1 | Signed by the sponsor. |
-| 1.2 | Scope baseline | Scope statement, WBS and WBS dictionary. Together they form the scope baseline. | R1 | Approved by the sponsor at SM2. |
-| 1.3 | Schedule and budget baseline | Activity list, network, schedule and cost estimates combined into the schedule and budget baselines. | R1 | Baselines approved by the sponsor. |
-| 1.4 | Quality plan | Quality objectives, metrics, assurance plan and control plan. | R2 | Approved by the sponsor before the build starts. |
-| 1.5 | Final report and presentation | Final integrated report and the presentation delivered to the sponsor. | R1 | Report and slides accepted by the sponsor. |
-| 2.1 | Requirements document | Collected and written requirements (business, stakeholder, functional, non-functional and transition) with source and priority. | R2 | Every requirement is testable and the sponsor approves the document. |
-| 2.2 | User interface design | Screens and navigation for every role, including right-to-left display of Arabic text. | R2 | Design reviewed at SM3 with at least one site user and one office user. |
-| 2.3 | Architecture and database design | System architecture, database model, access rules by role and department, and the AI service interface. | R3 | Design reviewed at SM3 against the requirements. |
-| 3.1 | Development environment | Code repository, hosting for development and production, and the AI service account. | R4 | A team member can deploy a blank page to the hosting from the repository. |
-| 3.2 | Login and roles | Sign-in and role-based access for the five roles. | R3 | AC1 passes. |
-| 3.3 | Company, project and department structure | Company, project and department records with the parent-child relation between them. | R3 | AC2 passes. |
-| 4.1 | Transcript input page | Page that accepts pasted meeting text in English or Egyptian Arabic and links it to a project and department. | R2 | AC3 passes. |
-| 4.2 | AI task extraction service | Service that sends the transcript to the AI model and returns proposed tasks with owner or department, deadline, priority and source sentence. | R4 | AC4 passes on the 10-transcript test set. |
-| 4.3 | Task review and edit screen | Screen where a person reviews, edits, adds or removes proposed tasks before saving. | R2 | AC5 passes. |
-| 5.1 | Task assignment and sub-tasks | Assigning saved tasks to departments, splitting them into sub-tasks and holding department meetings that create more tasks. | R3 | AC6 passes. |
-| 5.2 | Deadline and progress tracking | Progress updates, parent roll-up and the on track, at risk and overdue status rule. | R3 | AC7 passes. |
-| 6.1 | Material register | Register of materials with quantities, deliveries and links to tasks. | R4 | AC8 passes for materials. |
-| 6.2 | Worker register and assignment | Register of workers and crews with assignment to tasks and a clash check. | R3 | AC8 passes for workers. |
-| 6.3 | Budget tracking | Planned and actual cost by project and department, linked to tasks. | R4 | AC8 passes for budget. |
-| 7.1 | Report draft generation | Report drafts built from task, material, worker and budget data for a chosen period. | R4 | AC9 passes for draft generation. |
-| 7.2 | Review and approval chain | Edit, approve or return steps that send a report up the company, project and department chain. | R3 | AC9 passes for approval. |
-| 7.3 | Dashboard | Dashboard of task status, overdue items, materials, workers and budget for each level. | R2 | AC9 passes for dashboard. |
-| 8.1 | Tested system | Functional, integration, usability and security testing, followed by defect fixes and retest. | R3 | No open critical or high defect. |
-| 8.2 | Deployed system | System running on the hosting and handed to the sponsor. | R3 | Sponsor signs the acceptance (AC10). |
-| 8.3 | User manual and training | User manual and training sessions for site and office users. | R1 | Manual issued and training held. |
+| 1.1.1 | Charter document | Purpose, objectives, summary milestones and budget. | R1 | Signed by the sponsor. |
+| 1.1.2 | Stakeholder list | Stakeholders with category, power, interest and strategy. | R1 | Reviewed by the sponsor at SM1. |
+| 1.2.1 | Scope statement | Product scope, deliverables, acceptance criteria, exclusions, assumptions and constraints. | R1 | Approved by the sponsor at SM2. |
+| 1.2.2 | Work breakdown structure | Three-level breakdown of the project scope. | R1 | Every element is a noun and the 100% rule holds. |
+| 1.2.3 | WBS dictionary | Description, owner and acceptance criteria for each work package. | R1 | Every work package has an entry. |
+| 1.3.1 | Activity list and network | Activities, milestones and dependencies drawn as a network. | R1 | Every work package is covered by an activity. |
+| 1.3.2 | Schedule | Durations, critical path and Gantt chart. | R1 | Approved by the sponsor. |
+| 1.3.3 | Cost estimate and budget | Resources, cost breakdown, reserves and project budget. | R1 | Activity costs add up to the base cost. |
+| 1.4.1 | Quality objectives and metrics | The standard the deliverables must meet and how it is measured. | R2 | Every objective has at least one metric. |
+| 1.4.2 | Quality assurance plan | Reviews, coding standard, test planning, change control and audits. | R2 | Approved by the sponsor before the build starts. |
+| 1.4.3 | Quality control plan | Tests, pass rules and defect severity levels. | R2 | Approved by the sponsor before the build starts. |
+| 1.5.1 | Final integrated report | Summary of scope, schedule, cost and quality, and how they fit together. | R1 | Accepted by the sponsor. |
+| 1.5.2 | Presentation slides | Ten slides or fewer, with a part for every team member. | R1 | Submitted before the session. |
+| 2.1.1 | Stakeholder interview notes | Notes from interviews with managers, department heads and site staff. | R1 | Each interview is recorded with its date and source. |
+| 2.1.2 | Requirements list | Business, stakeholder, functional, non-functional and transition requirements with source and priority. | R1 | Every requirement has a source and a priority. |
+| 2.1.3 | Role and permission rules | What each of the five roles may see and do. | R2 | Matches AC1. |
+| 2.1.4 | Status and validation rules | The on track, at risk and overdue rule, the roll-up rule and the field checks. | R2 | Every rule is testable. The sponsor approves the requirements at SM2. |
+| 2.2.1 | Navigation and user journeys | Menu structure and the main paths of each role. | R2 | Reviewed at SM3 with a site user and an office user. |
+| 2.2.2 | Screen layouts | Layouts for the transcript, task, material, worker, budget, report and dashboard screens. | R2 | Reviewed at SM3 with a site user and an office user. |
+| 2.2.3 | Forms, tables and right-to-left text display | Input forms, lists, and how Arabic text appears. | R2 | Reviewed at SM3 with a site user and an office user. |
+| 2.3.1 | System architecture | Parts of the system and how they connect. | R3 | Reviewed at SM3 against the requirements. |
+| 2.3.2 | Database model | Records and relations for company, project, department, task, material, worker, budget and report. | R3 | Reviewed at SM3 against the requirements. |
+| 2.3.3 | Access rules by role and department | Which role in which department can open which record. | R3 | Matches AC1. |
+| 2.3.4 | AI service interface | One interface to the AI model so the service can be replaced. | R3 | Reviewed at SM3 against the requirements. |
+| 3.1.1 | Code repository | Source control and a short coding standard. | R4 | All team members can commit and review changes. |
+| 3.1.2 | Hosting | Hosting for development and production, and the domain. | R4 | A team member can deploy a blank page to the hosting from the repository. |
+| 3.1.3 | AI service account | Account and access key for the AI model service. | R4 | A test request returns a result. |
+| 3.2.1 | Login and sessions | Sign-in, sign-out and session handling. | R3 | AC1 passes. |
+| 3.2.2 | Role permissions | Allowed and forbidden actions for each of the five roles. | R3 | AC1 passes. |
+| 3.2.3 | Account administration | Creating users and assigning roles and departments. | R3 | AC2 passes for user assignment. |
+| 3.3.1 | Company records | Company record and its administrator. | R3 | AC2 passes. |
+| 3.3.2 | Project records | Projects under a company. | R3 | AC2 passes. |
+| 3.3.3 | Department records and project links | Departments, and the link between a department and several projects. | R3 | AC2 passes. |
+| 4.1.1 | Text entry and file upload | Page to paste or upload up to 10,000 words of transcript. | R2 | AC3 passes. |
+| 4.1.2 | Project and department link | Choice of project and department for each transcript. | R2 | AC3 passes. |
+| 4.1.3 | Right-to-left text display | Arabic text shown right to left. | R2 | AC3 passes. |
+| 4.2.1 | Extraction instructions | Instructions that tell the AI model how to find tasks in English and Egyptian Arabic text. | R4 | AC4 passes on the ten-transcript test set. |
+| 4.2.2 | Task proposals with source sentences | Proposed tasks with owner or department, deadline, priority and the sentence they came from. | R4 | Every proposal shows its source sentence (AC4). |
+| 4.2.3 | Ten-transcript test set | Five English and five Egyptian Arabic transcripts with task lists written beforehand. | R4 | Task lists agreed by two team members. |
+| 4.3.1 | Proposal list | List of proposed tasks with their source sentences. | R2 | AC5 passes. |
+| 4.3.2 | Edit, delete and add controls | Changes to wording, owner, department, deadline and priority, and manual additions. | R2 | AC5 passes. |
+| 4.3.3 | Confirmation record | A saved task records that a person confirmed it and whether it was edited. | R2 | AC5 passes. |
+| 5.1.1 | Assignment to departments | Saved tasks go to the workspace of their department. | R3 | AC6 passes. |
+| 5.1.2 | Sub-tasks | Department head splits a task into sub-tasks and assigns members. | R3 | AC6 passes. |
+| 5.1.3 | Department meeting records | A department meeting that creates further tasks under the same parent. | R3 | AC6 passes. |
+| 5.2.1 | Progress entry | Percentage complete and deadline for each task. | R3 | AC7 passes. |
+| 5.2.2 | Parent roll-up | Parent progress as the average of its sub-tasks. | R3 | AC7 passes. |
+| 5.2.3 | Status rule | On track, at risk and overdue by a fixed rule. | R3 | AC7 passes. |
+| 6.1.1 | Material records | Materials with needed, ordered, delivered and used quantities. | R4 | AC8 passes for materials. |
+| 6.1.2 | Deliveries and usage | Entries for each delivery and each use. | R4 | AC8 passes for materials. |
+| 6.1.3 | Task links for materials | Link from a material record to a task. | R4 | AC8 passes for materials. |
+| 6.2.1 | Worker and crew records | Workers by trade and crew. | R3 | AC8 passes for workers. |
+| 6.2.2 | Task assignment by date | Assignment of a worker to a task for dates. | R3 | AC8 passes for workers. |
+| 6.2.3 | Clash warning | Warning when a worker has two tasks on the same date. | R3 | AC8 passes for workers. |
+| 6.3.1 | Budget lines | Planned cost by project and department. | R4 | AC8 passes for budget. |
+| 6.3.2 | Actual cost entries | Actual cost linked to a task. | R4 | AC8 passes for budget. |
+| 6.3.3 | Over-budget warning | Warning when actual cost goes above planned cost. | R4 | AC8 passes for budget. |
+| 7.1.1 | Report layout | Daily and weekly site report shape. | R4 | AC9 passes for draft generation. |
+| 7.1.2 | Draft generation | Draft built from task, material, worker and budget data. | R4 | A draft appears in under 30 seconds (AC9). |
+| 7.1.3 | Period and department selection | Choice of department and period for a report. | R4 | AC9 passes for draft generation. |
+| 7.2.1 | Report editing | Department head edits a draft. | R3 | AC9 passes for approval. |
+| 7.2.2 | Approve and return steps | Approve a report, or return it with a comment. | R3 | AC9 passes for approval. |
+| 7.2.3 | Delivery to the next level | An approved report appears for the manager at the next level up. | R3 | AC9 passes for approval. |
+| 7.3.1 | Task status view | Task counts by on track, at risk and overdue. | R2 | AC9 passes for the dashboard. |
+| 7.3.2 | Overdue list | List of overdue tasks. | R2 | AC9 passes for the dashboard. |
+| 7.3.3 | Material, worker and budget totals | Totals for the chosen level. | R2 | AC9 passes for the dashboard. |
+| 8.1.1 | Functional and integration test results | Test cases for AC1 to AC9, and the modules working together. | R3 | All test cases pass. |
+| 8.1.2 | Performance test results | Page load with 50 users online. | R3 | 95th percentile at 3 seconds or less (AC10). |
+| 8.1.3 | Usability test results | Five users, four main tasks each, and a satisfaction rating. | R1 | At least 18 of 20 attempts unaided and a rating of at least 4 out of 5. |
+| 8.1.4 | Security test results | Role permission scripts and attempts to open another department's tasks. | R1 | 100% of permission cases pass. |
+| 8.1.5 | Defect log and fixes | Every defect with severity, owner and status, and the retest. | R2 | No critical or high defect is open. |
+| 8.2.1 | Production deployment | The system running on the hosting. | R3 | System runs on the hosting (AC10). |
+| 8.2.2 | Acceptance test record | Demonstration of AC1 to AC10 with the sponsor. | R1 | Sponsor signs the acceptance (AC10). |
+| 8.2.3 | Handover notes | Known limitations, open medium and low defects and support notes. | R1 | Notes issued with the system. |
+| 8.3.1 | User manual | Manual for site and office users. | R1 | Manual issued. |
+| 8.3.2 | Training for site users | Training session for engineers, foremen and storekeepers. | R1 | Session held. |
+| 8.3.3 | Training for office users | Training session for managers, department heads and viewers. | R1 | Session held. |
 
 The scope statement, the WBS and this dictionary together are the scope baseline.
 

@@ -260,7 +260,7 @@ gen = {
  "gen_charter": ("Generated M1 section 1: Project charter", G1, "ins_charter", ["cc_charter", "cc_stakeholders", "cc_constraints"]),
  "gen_scopestmt": ("Generated M1 section 2: Scope statement (AC1-AC10, exclusions, change control)", G1, "ins_scopestmt", ["cc_scope_stmt", "cc_change_control"]),
  "gen_objectives": ("Generated M1 section 3: Project objectives (O1-O4, value chain)", G1, "ins_objectives", ["cc_smart", "cc_value_chain", "cc_success"]),
- "gen_wbs": ("Generated M1 section 4: WBS (8 deliverables, 25 work packages, dictionary)", G1, "ins_wbs", ["cc_wbs", "cc_wbs_dict"]),
+ "gen_wbs": ("Generated M1 section 4: WBS (8 deliverables, 25 sub-deliverables, 77 work packages, dictionary)", G1, "ins_wbs", ["cc_wbs", "cc_wbs_dict"]),
  "gen_deliverables": ("Generated M1 section 5: Project deliverables D1-D8", G1, "ins_deliverables", ["cc_scope_stmt"]),
  "gen_actlist": ("Generated M2 section 1: Activity list (30 activities, 7 milestones)", G2, "ins_actlist", ["cc_activities"]),
  "gen_actdeps": ("Generated M2 section 2: Activity dependencies (58 links, lag, lead, SS, FF)", G2, "ins_actdeps", ["cc_dependencies", "cc_network"]),

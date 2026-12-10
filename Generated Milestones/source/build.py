@@ -58,7 +58,7 @@ V["WEEKS"] = f"{T/100/5:.1f}"
 V["FINISH_WEEK"] = str(int((T-1)//500) + 1)
 V["END_DATE"] = dstr(T, True)
 _d = clock(T, True)[0]; V["END_DATE_LONG"] = f"{_d:%A} {_d.day} {_d:%B} {_d.year}"
-V["N_ACT"] = str(len(acts)); V["N_MS"] = str(len(mss)); V["N_WP"] = str(len(WP))
+V["N_ACT"] = str(len(acts)); V["N_MS"] = str(len(mss)); V["N_WP"] = str(len(WP3)); V["N_SUB"] = str(len(WP))
 crit_acts = [i for i in acts_sorted if A[i]["crit"]]
 V["N_CRIT"] = str(len(crit_acts))
 
@@ -105,56 +105,33 @@ for n in sorted(L1):
 V["T_DELIVERABLES"] = table(["ID", "WBS element", "What is delivered", "Accepted when", "Finish (working day, date)"], rows)
 
 # ---------- WBS tree + dictionary ----------
+def ckey(s): return tuple(int(x) for x in s.split("."))
 tree = []
 for n in sorted(L1):
     tree.append(f"- {n}.0 {L1[n]}")
-    for w in sorted([w for w in WP if w.startswith(n + ".")], key=lambda s: int(s.split(".")[1])):
+    for w in sorted([w for w in WP if w.startswith(n + ".")], key=ckey):
         tree.append(f"  - {w} {WP[w]}")
+        for c in sorted([c for c in WP3 if c.startswith(w + ".")], key=ckey):
+            tree.append(f"    - {c} {WP3[c][0]}")
 V["WBS_TREE"] = "\n".join(tree)
 
-def owner_role(w):
-    hrs = defaultdict(float)
-    for i in acts:
-        if A[i]["wp"] == w:
-            for r, h in A[i]["hours"].items(): hrs[r] += h
+def owner_role(act):
+    hrs = A[act]["hours"]
     return max(hrs, key=hrs.get)
 
-WPDESC = {
- "1.1": ("Charter that authorises the project, names the sponsor and project manager and sets objectives, summary milestones and budget.", "Signed by the sponsor."),
- "1.2": ("Scope statement, WBS and WBS dictionary. Together they form the scope baseline.", "Approved by the sponsor at SM2."),
- "1.3": ("Activity list, network, schedule and cost estimates combined into the schedule and budget baselines.", "Baselines approved by the sponsor."),
- "1.4": ("Quality objectives, metrics, assurance plan and control plan.", "Approved by the sponsor before the build starts."),
- "1.5": ("Final integrated report and the presentation delivered to the sponsor.", "Report and slides accepted by the sponsor."),
- "2.1": ("Collected and written requirements (business, stakeholder, functional, non-functional and transition) with source and priority.", "Every requirement is testable and the sponsor approves the document."),
- "2.2": ("Screens and navigation for every role, including right-to-left display of Arabic text.", "Design reviewed at SM3 with at least one site user and one office user."),
- "2.3": ("System architecture, database model, access rules by role and department, and the AI service interface.", "Design reviewed at SM3 against the requirements."),
- "3.1": ("Code repository, hosting for development and production, and the AI service account.", "A team member can deploy a blank page to the hosting from the repository."),
- "3.2": ("Sign-in and role-based access for the five roles.", "AC1 passes."),
- "3.3": ("Company, project and department records with the parent-child relation between them.", "AC2 passes."),
- "4.1": ("Page that accepts pasted meeting text in English or Egyptian Arabic and links it to a project and department.", "AC3 passes."),
- "4.2": ("Service that sends the transcript to the AI model and returns proposed tasks with owner or department, deadline, priority and source sentence.", "AC4 passes on the 10-transcript test set."),
- "4.3": ("Screen where a person reviews, edits, adds or removes proposed tasks before saving.", "AC5 passes."),
- "5.1": ("Assigning saved tasks to departments, splitting them into sub-tasks and holding department meetings that create more tasks.", "AC6 passes."),
- "5.2": ("Progress updates, parent roll-up and the on track, at risk and overdue status rule.", "AC7 passes."),
- "6.1": ("Register of materials with quantities, deliveries and links to tasks.", "AC8 passes for materials."),
- "6.2": ("Register of workers and crews with assignment to tasks and a clash check.", "AC8 passes for workers."),
- "6.3": ("Planned and actual cost by project and department, linked to tasks.", "AC8 passes for budget."),
- "7.1": ("Report drafts built from task, material, worker and budget data for a chosen period.", "AC9 passes for draft generation."),
- "7.2": ("Edit, approve or return steps that send a report up the company, project and department chain.", "AC9 passes for approval."),
- "7.3": ("Dashboard of task status, overdue items, materials, workers and budget for each level.", "AC9 passes for dashboard."),
- "8.1": ("Functional, integration, usability and security testing, followed by defect fixes and retest.", "No open critical or high defect."),
- "8.2": ("System running on the hosting and handed to the sponsor.", "Sponsor signs the acceptance (AC10)."),
- "8.3": ("User manual and training sessions for site and office users.", "Manual issued and training held."),
-}
 rows = []
-for w in sorted(WP, key=lambda s: tuple(int(x) for x in s.split("."))):
-    rows.append((w, WP[w], WPDESC[w][0], owner_role(w), WPDESC[w][1]))
+for c in sorted(WP3, key=ckey):
+    nm, ds, ac, act = WP3[c]
+    rows.append((c, nm, ds, owner_role(act), ac))
 V["T_WBS_DICT"] = table(["Code", "Work package", "Description", "Owner role", "Acceptance criteria"], rows)
 V["T_ROLES"] = table(["Role", "Title"], [(r, RES[r][0]) for r in RES])
 
 # ---------- activity list ----------
-rows = [(i, A[i]["name"], A[i]["wp"] + " " + WP[A[i]["wp"]]) for i in acts_sorted]
-V["T_ACTLIST"] = table(["ID", "Activity", "Work package"], rows)
+def wp3_range(i):
+    cs = [r[0] for r in ACT_WP3[i]]
+    return cs[0] if len(cs) == 1 else (f"{cs[0]} and {cs[1]}" if len(cs) == 2 else f"{cs[0]} to {cs[-1]}")
+rows = [(i, A[i]["name"], A[i]["wp"] + " " + WP[A[i]["wp"]], wp3_range(i)) for i in acts_sorted]
+V["T_ACTLIST"] = table(["ID", "Activity", "WBS element (level 2)", "Work packages (level 3)"], rows)
 rows = [(m, A[m]["name"], "Milestone (zero duration)") for m in mss]
 V["T_MSLIST"] = table(["ID", "Milestone", "Defined by"], [(m, A[m]["name"], ", ".join(p[0] for p in A[m]["preds"])) for m in mss])
 
@@ -246,7 +223,7 @@ rows = []
 for w in sorted(WP, key=lambda s: tuple(int(x) for x in s.split("."))):
     ia = [i for i in acts if A[i]["wp"] == w]
     rows.append((w, WP[w], ", ".join(ia), money(sum(A[i]["cost"] for i in ia))))
-V["T_COST_WP"] = table(["WBS", "Work package", "Activities", "Cost"], rows, "lllr")
+V["T_COST_WP"] = table(["WBS", "Sub-deliverable (level 2)", "Activities", "Cost"], rows, "lllr")
 rows = []
 for i in acts_sorted:
     a = A[i]
@@ -432,11 +409,7 @@ def build_xml():
     msum = nxt; nxt += 1
     for i in topo:
         uid[i] = nxt; nxt += 1
-    wbs_counter = defaultdict(int)
-    wbs_of = {}
-    for i in acts_sorted:
-        w = A[i]["wp"]; wbs_counter[w] += 1
-        wbs_of[i] = f"{w}.{wbs_counter[w]}"
+    wbs_of = {i: ACT_WP3[i][0][0] for i in acts_sorted}
     out = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', '<Project xmlns="http://schemas.microsoft.com/project">',
            "<SaveVersion>14</SaveVersion>", "<Name>CMTS_Schedule.xml</Name>", "<Title>Construction Meeting-to-Task System (CMTS) schedule</Title>",
            f"<CreationDate>{dt.date(2026,12,10).isoformat()}T09:00:00</CreationDate>", "<ScheduleFromStart>1</ScheduleFromStart>",

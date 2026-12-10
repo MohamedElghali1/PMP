@@ -1,5 +1,5 @@
 # Builds the study guide PDF and a PDF of each generated milestone with Edge (headless).
-import re, subprocess, pathlib, markdown
+import re, time, subprocess, pathlib, tempfile, markdown
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 GM = pathlib.Path(__file__).resolve().parent.parent
 CSS = """
@@ -19,14 +19,20 @@ p{margin:0 0 6pt}ul{margin:0 0 6pt;padding-left:17pt}
 p.fig{page:wide;break-before:page;break-after:page;text-align:center;margin:0}
 p.fig img{max-width:100%;max-height:185mm}
 """
+PROFILE = tempfile.mkdtemp()
+def run_edge(out, url):
+    out = pathlib.Path(out); out.unlink(missing_ok=True)
+    subprocess.run([EDGE, "--headless=old", "--disable-gpu", "--no-pdf-header-footer", f"--user-data-dir={PROFILE}",
+                    f"--print-to-pdf={out}", url], check=True, capture_output=True)
+    for _ in range(40):
+        if out.exists() and out.stat().st_size > 0: return
+        time.sleep(0.5)
+    raise SystemExit(f"Edge did not write {out}")
 def pdf(html, out):
     h = GM / "_tmp.html"; h.write_text(html, encoding="utf8")
-    subprocess.run([EDGE, "--headless", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={out}", h.as_uri()], check=True, capture_output=True)
+    run_edge(out, h.as_uri())
     h.unlink()
-subprocess.run([EDGE, "--headless", "--disable-gpu", "--no-pdf-header-footer",
-    f"--print-to-pdf={GM/'Study Guide'/'CMTS_PM_Study_Guide.pdf'}",
-    (GM/'Study Guide'/'CMTS_PM_Study_Guide.html').as_uri()], check=True, capture_output=True)
+run_edge(GM/'Study Guide'/'CMTS_PM_Study_Guide.pdf', (GM/'Study Guide'/'CMTS_PM_Study_Guide.html').as_uri())
 for md in sorted(GM.glob("Milestone_*.md")):
     body = markdown.markdown(md.read_text(encoding="utf8"), extensions=["tables", "sane_lists"])
     body = re.sub(r'<p>(<img [^>]*>)</p>', r'<p class="fig">\1</p>', body)

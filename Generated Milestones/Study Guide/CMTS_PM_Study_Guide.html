@@ -77,18 +77,18 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 </table>
 
 <h3>The milestones are one chain</h3>
-<p>M1 says what we build. M2 takes each piece of that and asks when and at what cost. M3 takes the same pieces and asks how good they must be, then ties everything together. Nothing is invented in a later milestone: every activity comes from a work package, and every quality target comes from an acceptance criterion.</p>
+<p>M1 says what we build. M2 takes each piece of that and asks when and at what cost. M3 takes the same pieces and asks how good they must be, then ties everything together. Nothing is invented in a later milestone: every activity produces work packages from the WBS, and every quality target comes from an acceptance criterion.</p>
 
 <div class="box here"><span class="tag">Follow one piece of work through all three milestones</span>
 <div class="chain" style="margin-top:4pt">
-<div>M1 WBS: work package 4.2 AI task extraction service</div>
+<div>M1 WBS: work packages 4.2.1 to 4.2.3, under 4.2 AI task extraction service</div>
 <div>M2: activity A13, expected 10.67 days</div>
 <div>M2: 85.4 hours of role R4</div>
 <div>M2: cost $2,510.08</div>
 <div>M3: metric QM4, at least 70%</div>
 <div>M1: criterion AC4</div>
 </div>
-<p>Work package 4.2 is a noun, a thing we deliver. A13 is the verb phrase "Build the AI task extraction service", the work that produces it. The three duration estimates become 10.67 days. Those days become hours for the person who does the work, and hours times the hourly rate become money. M3 then says how we check the result (the AI must propose at least 70% of the tasks on the test set), and that check is the acceptance criterion AC4 written in M1.</p>
+<p>Work packages 4.2.1 to 4.2.3 are nouns, things we deliver (extraction instructions, task proposals with source sentences, and the ten-transcript test set). A13 is the verb phrase "Build the AI task extraction service", the work that produces it. The three duration estimates become 10.67 days. Those days become hours for the person who does the work, and hours times the hourly rate become money. M3 then says how we check the result (the AI must propose at least 70% of the tasks on the test set), and that check is the acceptance criterion AC4 written in M1.</p>
 </div>
 </section>
 
@@ -107,7 +107,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <li>Temporary: the plan runs from 4 January 2027 to 4 May 2027, which is 86.67 working days (M1 charter).</li>
 <li>Unique: a system that reads a meeting transcript and turns it into tracked tasks. The team has not built one before.</li>
 <li>Operations: once the system is handed over, a company using it every day is operations. Our project ends at handover and acceptance by the sponsor.</li>
-<li>Progressive elaboration: M1 stays broad (25 work packages). M2 adds detail by turning each into activities with durations. The scope does not change when this happens.</li>
+<li>Progressive elaboration: M1 stays broad (77 work packages in three levels). M2 adds detail by grouping them into activities with durations. The scope does not change when this happens.</li>
 </ul>
 </div>
 
@@ -271,7 +271,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 </div>
 <p>The point students miss is that a WBS shows deliverables, which are nouns. Activities, which are verbs, come later when you build the schedule. "Design the database" is not a WBS element. "Database design" is. The course checks a WBS for four faults: verbs instead of nouns, overlapping elements, work that is not project work, and missing work such as project management or training (a break of the 100% rule).</p>
 <div class="box here"><span class="tag">In our project (M1 section 4)</span>
-<p>Level 1 has eight deliverables, level 2 has 25 work packages, and every element is a noun. A piece of the tree and one dictionary row:</p>
+<p>The WBS has three levels, written x.0, x.x and x.x.x. Level 1 has eight deliverables, level 2 has 25 sub-deliverables and level 3 has 77 work packages. Every element is a noun, and the work package is the lowest level. A piece of the tree and one dictionary row:</p>
 <div class="tree">CMTS
  1.0 Project management documents        5.0 Task assignment and tracking
  2.0 Requirements and design             6.0 Materials, workers and budget tracking
@@ -280,10 +280,13 @@ td.n, th.n { text-align: right; white-space: nowrap; }
      extraction
       4.1 Transcript input page
       4.2 AI task extraction service
+          4.2.1 Extraction instructions
+          4.2.2 Task proposals with source sentences
+          4.2.3 Ten-transcript test set
       4.3 Task review and edit screen</div>
 <table style="margin-top:0">
 <tr><th>Code</th><th>Work package</th><th>Description</th><th>Owner</th><th>Acceptance</th></tr>
-<tr><td>4.2</td><td>AI task extraction service</td><td>Service that sends the transcript to the AI model and returns proposed tasks with owner or department, deadline, priority and source sentence</td><td>R4</td><td>AC4 passes on the ten-transcript test set</td></tr>
+<tr><td>4.2.2</td><td>Task proposals with source sentences</td><td>Proposed tasks with owner or department, deadline, priority and the sentence they came from</td><td>R4</td><td>Every proposal shows its source sentence (AC4)</td></tr>
 </table>
 <p>The 100% rule holds because project management documents (1.0) and testing, deployment and training (8.0) are in the tree next to the product features. The scope baseline is the scope statement, the WBS and the dictionary together.</p>
 </div>
@@ -303,7 +306,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 </div>
 <p>The course has six processes: plan schedule management, define activities, sequence activities, estimate activity durations, develop schedule, control schedule. M2 covers the four in the middle. Define activities gives the activity list (M2 section 1). Sequence gives the dependencies and the network (section 2). Estimate gives the durations (section 3). Develop schedule gives the Gantt chart and critical path (sections 4 and 5).</p>
 <div class="box here"><span class="tag">In our project (M2 section 1)</span>
-<p>The 25 work packages become 30 activities (A01 to A30) and 7 milestones (SM1 to SM7). Work package 4.2 becomes A13, "Build the AI task extraction service". The seven milestones are charter approved, requirements and scope approved, design complete, platform ready, build complete, system deployed and project closed. Each is reached when the activities before it are done.</p>
+<p>The 77 work packages are produced by 30 activities (A01 to A30), and there are 7 milestones (SM1 to SM7). One activity produces the work packages of one sub-deliverable. Work packages 4.2.1 to 4.2.3 are produced by A13, "Build the AI task extraction service". The seven milestones are charter approved, requirements and scope approved, design complete, platform ready, build complete, system deployed and project closed. Each is reached when the activities before it are done.</p>
 </div>
 
 <h3>Dependencies</h3>
@@ -387,7 +390,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <tr><td>Project budget</td><td>Cost baseline plus management reserve</td><td class="n">$40,071.99</td></tr>
 </table>
 <div class="box here"><span class="tag">In our project: the cost of A13 worked by hand (M2 sections 6 and 7)</span>
-<p>The expected duration is 10.67 days. At 8 hours a day that is 85.36 hours (shown as 85.4) for R4. At $28 an hour the labor is $2,390.08. Add the $120 of AI service use and the activity costs $2,510.08, which is the figure shown for work package 4.2.</p>
+<p>The expected duration is 10.67 days. At 8 hours a day that is 85.36 hours (shown as 85.4) for R4. At $28 an hour the labor is $2,390.08. Add the $120 of AI service use and the activity costs $2,510.08, which is the figure shown for sub-deliverable 4.2. Cost is shown down to level 2, because an activity is estimated for all of its work packages together.</p>
 <p>The whole cost is then grouped by the WBS, because the WBS is how the scope is organised. Deliverable 8.0 (testing, deployment and training) is the largest share at 20.3%, and 6.0 (materials, workers and budget tracking) is the smallest at 8.1%. Hours come from the durations, so a change in an estimate in M2 section 3 changes the hours, the costs and the budget together. R3 is the busiest role at an average load of 59%, and no role is assigned more than 100% of its time at any point.</p>
 <p>Reserves are not spread across the schedule, because they are spent only if a risk happens. The planned value at each milestone is the cumulative planned cost of the work scheduled up to that day.</p>
 </div>
@@ -429,7 +432,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 </div>
 <p>The course has no template for a final report. It does say that Close Project or Phase is the integration process in the closing group, and that its output is the final transition and the final report. The idea of integration is that scope, time, cost and quality must tell one consistent story.</p>
 <div class="box here"><span class="tag">In our project (M3 sections 5 and 6)</span>
-<p>The final integrated report has a project summary table (8 deliverables, 25 work packages, 30 activities, 86.67 days, $40,071.99), then a scope, schedule, cost and quality summary, the plan across the five process groups and the change control path. Its central table joins each deliverable D1 to D8 to its activities, finish day, cost, acceptance criteria and quality objectives. The costs in that table add up to the base cost of $34,694.36, which is the check that nothing was lost.</p>
+<p>The final integrated report has a project summary table (8 deliverables, 25 sub-deliverables, 77 work packages, 30 activities, 86.67 days, $40,071.99), then a scope, schedule, cost and quality summary, the plan across the five process groups and the change control path. Its central table joins each deliverable D1 to D8 to its activities, finish day, cost, acceptance criteria and quality objectives. The costs in that table add up to the base cost of $34,694.36, which is the check that nothing was lost.</p>
 <p>The presentation has 10 slides in the course order, and adds slides on schedule, budget, quality and integration, because the last milestone covers them. Slides 1 to 3 go to Mohamud, 4 and 5 to Mohamed Mustafa, 6 to 8 to MohamedElghali and 9 and 10 to Nour El Deen, which satisfies "every member presents". The split is a suggestion the team can change.</p>
 </div>
 <h3>What the course rubric rewards</h3>
@@ -485,7 +488,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <h3>Our project in numbers</h3>
 <table>
 <tr><th>Scope (M1)</th><th>Time (M2)</th><th>Cost (M2)</th><th>Quality (M3)</th></tr>
-<tr><td>8 deliverables<br>25 work packages<br>10 acceptance criteria<br>4 objectives</td><td>30 activities<br>7 milestones<br>58 links<br>86.67 working days<br>4 Jan to 4 May 2027<br>18 critical activities</td><td>1,256.3 hours<br>Base cost $34,694.36<br>Baseline $38,163.80<br>Budget $40,071.99</td><td>8 objectives<br>13 metrics<br>8 assurance activities<br>8 tests</td></tr>
+<tr><td>8 deliverables<br>25 sub-deliverables<br>77 work packages<br>10 acceptance criteria<br>4 objectives</td><td>30 activities<br>7 milestones<br>58 links<br>86.67 working days<br>4 Jan to 4 May 2027<br>18 critical activities</td><td>1,256.3 hours<br>Base cost $34,694.36<br>Baseline $38,163.80<br>Budget $40,071.99</td><td>8 objectives<br>13 metrics<br>8 assurance activities<br>8 tests</td></tr>
 </table>
 
 <h3>Mistakes the course warns about</h3>

@@ -95,7 +95,8 @@ The Construction Meeting-to-Task System (CMTS) is a web application that turns m
 | Item | Value |
 |---|---|
 | Deliverables | 8 (D1 to D8) |
-| Work packages | 25 |
+| Sub-deliverables | 25 |
+| Work packages | 77 |
 | Activities and milestones | 30 activities, 7 milestones |
 | Duration | 86.67 working days, 4 January 2027 to 4 May 2027 |
 | Critical activities | 18 of 30 |

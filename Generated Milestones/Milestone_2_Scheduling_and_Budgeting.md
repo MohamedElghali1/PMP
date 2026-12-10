@@ -6,46 +6,46 @@ Project Management, term 5. Topic: time and cost management.
 
 Team: Mohamud Abdi Hassan (241007967), Mohamed Mustafa Fathi (241014370), MohamedElghali Elrasheed (241012821), Nour El Deen Mahmoud said (241005501)
 
-The schedule follows the course time management tutorial (activities, dependencies, PERT, CPM, Gantt). The course files do not cover resource estimation, cost breakdown or the project budget, so those three sections follow PMBOK basics and say so. Everything in this document comes from the work packages in Milestone 1.
+The schedule follows the course time management tutorial (activities, dependencies, PERT, CPM, Gantt). The course files do not cover resource estimation, cost breakdown or the project budget, so those three sections follow PMBOK basics and say so. Everything in this document comes from the WBS in Milestone 1.
 
 Time is counted in working days. The calendar is Monday to Friday, eight hours a day, with no holidays, and Day 0 is 4 January 2027. Durations are the expected PERT values rounded to two decimals, and the schedule, the critical path and the costs all use these same numbers. The schedule is also saved as a Microsoft Project file, `Milestone_2_Schedule_MSProject.xml`, with 30 activities, 7 milestones, 4 resources, 38 assignments and 58 links.
 
 ## 1. Activity list
 
-An activity is the work needed to produce a work package, so it is a verb. A milestone has zero duration. The project has 30 activities and 7 milestones. Every work package in Milestone 1 has at least one activity.
+An activity is the work needed to produce one or more work packages, so it is a verb. A milestone has zero duration. The project has 30 activities and 7 milestones. Every work package in Milestone 1 is produced by one activity, and the table shows which.
 
-| ID | Activity | Work package |
-|---|---|---|
-| A01 | Develop the project charter | 1.1 Project charter |
-| A02 | Collect requirements from stakeholders | 2.1 Requirements document |
-| A03 | Write the scope statement, WBS and WBS dictionary | 1.2 Scope baseline |
-| A04 | Write the requirements document | 2.1 Requirements document |
-| A05 | Build the schedule and budget baseline | 1.3 Schedule and budget baseline |
-| A06 | Write the quality plan | 1.4 Quality plan |
-| A07 | Design the user interface | 2.2 User interface design |
-| A08 | Design the architecture, database and access rules | 2.3 Architecture and database design |
-| A09 | Set up the development environment | 3.1 Development environment |
-| A10 | Build login and role access | 3.2 Login and roles |
-| A11 | Build the company, project and department structure | 3.3 Company, project and department structure |
-| A12 | Build the transcript input page | 4.1 Transcript input page |
-| A13 | Build the AI task extraction service | 4.2 AI task extraction service |
-| A14 | Build the task review and edit screen | 4.3 Task review and edit screen |
-| A15 | Build task assignment and sub-tasks | 5.1 Task assignment and sub-tasks |
-| A16 | Build deadline and progress tracking | 5.2 Deadline and progress tracking |
-| A17 | Build the material register | 6.1 Material register |
-| A18 | Build the worker register and assignment | 6.2 Worker register and assignment |
-| A19 | Build budget tracking | 6.3 Budget tracking |
-| A20 | Build report draft generation | 7.1 Report draft generation |
-| A21 | Build the review and approval chain | 7.2 Review and approval chain |
-| A22 | Build the dashboard | 7.3 Dashboard |
-| A23 | Run functional and integration tests | 8.1 Tested system |
-| A24 | Run usability and security tests | 8.1 Tested system |
-| A25 | Fix defects and retest | 8.1 Tested system |
-| A26 | Deploy the system to hosting | 8.2 Deployed system |
-| A27 | Write the user manual | 8.3 User manual and training |
-| A28 | Train site and office users | 8.3 User manual and training |
-| A29 | Hand over the system and obtain sponsor acceptance | 8.2 Deployed system |
-| A30 | Prepare the final report and presentation | 1.5 Final report and presentation |
+| ID | Activity | WBS element (level 2) | Work packages (level 3) |
+|---|---|---|---|
+| A01 | Develop the project charter | 1.1 Project charter | 1.1.1 and 1.1.2 |
+| A02 | Collect requirements from stakeholders | 2.1 Requirements document | 2.1.1 and 2.1.2 |
+| A03 | Write the scope statement, WBS and WBS dictionary | 1.2 Scope baseline | 1.2.1 to 1.2.3 |
+| A04 | Write the requirements document | 2.1 Requirements document | 2.1.3 and 2.1.4 |
+| A05 | Build the schedule and budget baseline | 1.3 Schedule and budget baseline | 1.3.1 to 1.3.3 |
+| A06 | Write the quality plan | 1.4 Quality plan | 1.4.1 to 1.4.3 |
+| A07 | Design the user interface | 2.2 User interface design | 2.2.1 to 2.2.3 |
+| A08 | Design the architecture, database and access rules | 2.3 Architecture and database design | 2.3.1 to 2.3.4 |
+| A09 | Set up the development environment | 3.1 Development environment | 3.1.1 to 3.1.3 |
+| A10 | Build login and role access | 3.2 Login and roles | 3.2.1 to 3.2.3 |
+| A11 | Build the company, project and department structure | 3.3 Company, project and department structure | 3.3.1 to 3.3.3 |
+| A12 | Build the transcript input page | 4.1 Transcript input page | 4.1.1 to 4.1.3 |
+| A13 | Build the AI task extraction service | 4.2 AI task extraction service | 4.2.1 to 4.2.3 |
+| A14 | Build the task review and edit screen | 4.3 Task review and edit screen | 4.3.1 to 4.3.3 |
+| A15 | Build task assignment and sub-tasks | 5.1 Task assignment and sub-tasks | 5.1.1 to 5.1.3 |
+| A16 | Build deadline and progress tracking | 5.2 Deadline and progress tracking | 5.2.1 to 5.2.3 |
+| A17 | Build the material register | 6.1 Material register | 6.1.1 to 6.1.3 |
+| A18 | Build the worker register and assignment | 6.2 Worker register and assignment | 6.2.1 to 6.2.3 |
+| A19 | Build budget tracking | 6.3 Budget tracking | 6.3.1 to 6.3.3 |
+| A20 | Build report draft generation | 7.1 Report draft generation | 7.1.1 to 7.1.3 |
+| A21 | Build the review and approval chain | 7.2 Review and approval chain | 7.2.1 to 7.2.3 |
+| A22 | Build the dashboard | 7.3 Dashboard | 7.3.1 to 7.3.3 |
+| A23 | Run functional and integration tests | 8.1 Tested system | 8.1.1 and 8.1.2 |
+| A24 | Run usability and security tests | 8.1 Tested system | 8.1.3 and 8.1.4 |
+| A25 | Fix defects and retest | 8.1 Tested system | 8.1.5 |
+| A26 | Deploy the system to hosting | 8.2 Deployed system | 8.2.1 |
+| A27 | Write the user manual | 8.3 User manual and training | 8.3.1 |
+| A28 | Train site and office users | 8.3 User manual and training | 8.3.2 and 8.3.3 |
+| A29 | Hand over the system and obtain sponsor acceptance | 8.2 Deployed system | 8.2.2 and 8.2.3 |
+| A30 | Prepare the final report and presentation | 1.5 Final report and presentation | 1.5.1 and 1.5.2 |
 
 The milestones are points in time with no work of their own. Each one is reached when the activities it depends on are done.
 
@@ -381,9 +381,9 @@ By deliverable (WBS level 1):
 | 8.0 | Testing, deployment and training | $6,982.64 | $50.00 | $7,032.64 | 20.3% |
 |  | Total | $34,379.36 | $315.00 | $34,694.36 | 100.0% |
 
-By work package:
+By sub-deliverable (WBS level 2). An activity is estimated for all of its work packages together, so cost is shown down to this level:
 
-| WBS | Work package | Activities | Cost |
+| WBS | Sub-deliverable (level 2) | Activities | Cost |
 |---|---|---|---:|
 | 1.1 | Project charter | A01 | $720.00 |
 | 1.2 | Scope baseline | A03 | $1,000.80 |

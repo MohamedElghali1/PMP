@@ -1036,7 +1036,7 @@
   },
   {
    "id": "gen_wbs",
-   "label": "Generated M1 section 4: WBS (8 deliverables, 25 work packages, dictionary)",
+   "label": "Generated M1 section 4: WBS (8 deliverables, 25 sub-deliverables, 77 work packages, dictionary)",
    "file_type": "document",
    "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
    "source_location": null,
