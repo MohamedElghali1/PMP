@@ -56,10 +56,16 @@ The course content is what we follow. Do not go beyond it.
 | `MilestoneInstructions/` | The instructions. Read `project milestones.md`. Never edit. |
 | `Course Content/` | Course PDFs and their .md versions. Read only. |
 | `Current Milestones/` | The team's earlier drafts (M1 WBS, M2 time schedule, M3 quality and report) and their .md versions. Read only. They are source material, not the final answer. |
-| `Generated Milestones/` | The only place to write generated milestones, as .md files. |
-| `graphify-out/` | The consistency graph (`graph.json`). |
+| `Generated Milestones/` | The only place to write generated milestones. Holds the three milestone .md files, the MS Project XML and the Gantt and network SVGs. `source/` has the model (`model.py`), the generator (`build.py`) and the text templates (`tpl/`). |
+| `graphify-out/` | The consistency graph (`graph.json`) and `build_graph.py`, which rebuilds it. |
 
 Do not change files in any other folder. The only things you may create outside `Generated Milestones/` are .md conversions of source files and the graph.
+
+### How the generated milestones are built
+
+All numbers (activities, durations, CPM, hours, costs, dates, budget) come from `Generated Milestones/source/model.py`. `build.py` reads it and the templates in `source/tpl/`, then writes the three milestone .md files, the XML and the SVGs. To change a number, a dependency, an estimate or a sentence, edit `model.py` or a template and run `python "Generated Milestones/source/build.py"`. Do not edit the generated files by hand, or the three milestones drift apart. After a change, run `python graphify-out/build_graph.py`.
+
+Current figures: 30 activities, 7 milestones, 86.67 working days (4 Jan 2027 to 4 May 2027), one critical path plus A30 by an FF link, budget $40,071.99 (cost baseline $38,163.80 with 10% contingency, plus 5% management reserve), 8 deliverables, 25 work packages, 10 acceptance criteria, 8 quality objectives, 13 quality metrics. Hourly rates, the reserves and the roles R1 to R4 are planning assumptions the team can change.
 
 Always read the .md versions, not the xlsx, pdf or docx, to save tokens.
 
@@ -67,9 +73,9 @@ Always read the .md versions, not the xlsx, pdf or docx, to save tokens.
 
 The team uses Microsoft Project for the schedule and budget work. The Gantt chart, critical path, resource estimation, cost breakdown and project budget in Milestone 2 must be consistent with what Microsoft Project would show: tasks with IDs and durations in working days, predecessors with FS/SS/FF/SF types plus lags and leads, resources with rates, and costs rolled up by task. The existing `Current Milestones/Milestone2_Time_Schedule_MSProject.xml` is the team's Microsoft Project file. Keep activity IDs, durations and dependencies identical to it unless the user says to change them.
 
-## Known gaps in the current drafts
+## Known gaps in the old drafts (Current Milestones)
 
-Check these against the instruction table before generating.
+These describe the old dashboard drafts. The generated milestones in `Generated Milestones/` replace them and follow the confirmed concept above.
 
 - M1 has no section named Project Charter, Scope Statement or Project Objectives. It has a big picture, goals, MVP scope, deliverables D1 to D10 and a WBS.
 - M2 covers time only. It has no resource estimation, cost breakdown or project budget.
@@ -113,7 +119,7 @@ Consistency across the three milestones matters. The same project name, team, de
 4. Write the milestone as a .md file in `Generated Milestones/` with only the required deliverables.
 5. Humanize the text, check consistency with the other milestones, then report what was written and anything that could not be covered.
 
-Do not generate a milestone until the user asks for it. The user decides the order. Do not commit or push unless asked.
+The first full set of milestones was generated on 2026-12-10 at the user's request. Regenerate or change them only when the user asks. Do not commit or push unless asked.
 
 ## Team
 

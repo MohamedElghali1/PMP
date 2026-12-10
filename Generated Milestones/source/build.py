@@ -1,0 +1,547 @@
+import re, sys, json, datetime as dt
+from pathlib import Path
+from xml.sax.saxutils import escape
+sys.path.insert(0, str(Path(__file__).parent))
+from model import *
+
+OUT = Path(__file__).resolve().parent.parent
+SRC = Path(__file__).resolve().parent / "tpl"
+OUT.mkdir(exist_ok=True)
+
+A, topo, T, succ = compute()
+assert not conflicts(A, topo)
+START = dt.date(2027, 1, 4)
+
+def d2(x): return f"{x/100:.2f}"
+def money(x): return f"${x:,.2f}"
+def money0(x): return f"${x:,.0f}"
+
+def workday(n):
+    return START + dt.timedelta(days=(n // 5) * 7 + (n % 5))
+
+def clock(off, finish):
+    day, frac = off // 100, off % 100
+    if finish and frac == 0 and off > 0:
+        return workday(day - 1), 17 * 60
+    m = round(frac * 4.8)
+    return workday(day), (8 * 60 + m) if m < 240 else (13 * 60 + (m - 240))
+
+def dstr(off, finish):
+    d, _ = clock(off, finish)
+    return d.strftime("%d %b %Y").lstrip("0")
+
+def dtiso(off, finish):
+    d, mins = clock(off, finish)
+    return f"{d.isoformat()}T{mins//60:02d}:{mins%60:02d}:00"
+
+def iso_dur(h):  # h = hundredths of day
+    mins = round(h * 4.8)
+    return f"PT{mins//60}H{mins%60}M0S"
+
+def iso_work(hours):
+    mins = round(hours * 60)
+    return f"PT{mins//60}H{mins%60}M0S"
+
+def table(headers, rows, align=None):
+    out = ["| " + " | ".join(headers) + " |", "|" + "|".join(("---:" if (align and align[i] == "r") else "---") for i in range(len(headers))) + "|"]
+    for r in rows:
+        out.append("| " + " | ".join(str(c) for c in r) + " |")
+    return "\n".join(out)
+
+acts = [i for i in topo if not A[i]["ms"]]
+mss = sorted([i for i in topo if A[i]["ms"]], key=lambda x: int(x[2:]))
+acts_sorted = sorted(acts, key=lambda x: int(x[1:]))
+V = {}
+V["START_DATE"] = START.strftime("%d %B %Y").lstrip("0")
+V["TOTAL_DAYS"] = d2(T)
+V["WEEKS"] = f"{T/100/5:.1f}"
+V["FINISH_WEEK"] = str(int((T-1)//500) + 1)
+V["END_DATE"] = dstr(T, True)
+_d = clock(T, True)[0]; V["END_DATE_LONG"] = f"{_d:%A} {_d.day} {_d:%B} {_d.year}"
+V["N_ACT"] = str(len(acts)); V["N_MS"] = str(len(mss)); V["N_WP"] = str(len(WP))
+crit_acts = [i for i in acts_sorted if A[i]["crit"]]
+V["N_CRIT"] = str(len(crit_acts))
+
+# ---------- money ----------
+labor = round(sum(A[i]["labor"] for i in acts), 2)
+nonlab = round(sum(A[i]["nonlabor"] for i in acts), 2)
+base = round(labor + nonlab, 2)
+cont = round(base * 0.10, 2)
+baseline = round(base + cont, 2)
+mres = round(baseline * 0.05, 2)
+budget = round(baseline + mres, 2)
+hours_total = sum(sum(A[i]["hours"].values()) for i in acts)
+V.update(LABOR=money(labor), NONLABOR=money(nonlab), BASE_COST=money(base), CONTINGENCY=money(cont),
+         COST_BASELINE=money(baseline), MGMT_RESERVE=money(mres), BUDGET=money(budget), BUDGET0=money0(budget),
+         HOURS_TOTAL=f"{hours_total:,.1f}")
+
+# ---------- milestones table ----------
+def ms_rows():
+    rows = []
+    for m in mss:
+        a = A[m]
+        rows.append((m.replace("SM", "SM"), a["name"], d2(a["EF"]), dstr(a["EF"], True)))
+    return rows
+V["T_MILESTONES"] = table(["ID", "Milestone", "Working day", "Date"], ms_rows(), "llrl")
+
+# ---------- deliverables ----------
+def l1_acts(n): return [i for i in acts if A[i]["wp"].split(".")[0] == n]
+fin_l1 = {n: max(A[i]["EF"] for i in l1_acts(n)) for n in L1}
+fin_wp = {w: max(A[i]["EF"] for i in acts if A[i]["wp"] == w) for w in WP}
+DELIV = {
+ "1": ("Charter, scope baseline, schedule and budget baseline, quality plan, final report and presentation.", "The sponsor approves the charter (SM1), the scope baseline (SM2) and the final report.", "Sponsor approval"),
+ "2": ("Requirements document, user interface design, architecture and database design.", "The sponsor approves the requirements (SM2) and the designs pass review (SM3).", "Sponsor approval, design review"),
+ "3": ("Development environment, login and roles, company, project and department structure.", "Role permission tests pass for every role (AC1) and users can create the company, project and department structure (AC2).", "AC1, AC2"),
+ "4": ("Page to paste a meeting transcript, AI service that proposes tasks, screen to review and edit them.", "AC3, AC4 and AC5 pass.", "AC3, AC4, AC5"),
+ "5": ("Assignment of tasks to departments with sub-tasks, and deadline and progress tracking with the status rule.", "AC6 and AC7 pass.", "AC6, AC7"),
+ "6": ("Registers for materials and workers, and budget tracking linked to tasks.", "AC8 passes.", "AC8"),
+ "7": ("Auto-drafted reports, the review and approval chain, and the dashboard.", "AC9 passes.", "AC9"),
+ "8": ("Tested and deployed system, user manual and user training.", "No open critical or high defect, system is deployed, users are trained and the sponsor signs the acceptance (AC10).", "AC10"),
+}
+rows = []
+for n in sorted(L1):
+    d = DELIV[n]
+    rows.append((f"D{n}", f"{n}.0 {L1[n]}", d[0], d[1], d2(fin_l1[n]) + " (" + dstr(fin_l1[n], True) + ")"))
+V["T_DELIVERABLES"] = table(["ID", "WBS element", "What is delivered", "Accepted when", "Finish (working day, date)"], rows)
+
+# ---------- WBS tree + dictionary ----------
+tree = []
+for n in sorted(L1):
+    tree.append(f"- {n}.0 {L1[n]}")
+    for w in sorted([w for w in WP if w.startswith(n + ".")], key=lambda s: int(s.split(".")[1])):
+        tree.append(f"  - {w} {WP[w]}")
+V["WBS_TREE"] = "\n".join(tree)
+
+def owner_role(w):
+    hrs = defaultdict(float)
+    for i in acts:
+        if A[i]["wp"] == w:
+            for r, h in A[i]["hours"].items(): hrs[r] += h
+    return max(hrs, key=hrs.get)
+
+WPDESC = {
+ "1.1": ("Charter that authorises the project, names the sponsor and project manager and sets objectives, summary milestones and budget.", "Signed by the sponsor."),
+ "1.2": ("Scope statement, WBS and WBS dictionary. Together they form the scope baseline.", "Approved by the sponsor at SM2."),
+ "1.3": ("Activity list, network, schedule and cost estimates combined into the schedule and budget baselines.", "Baselines approved by the sponsor."),
+ "1.4": ("Quality objectives, metrics, assurance plan and control plan.", "Approved by the sponsor before the build starts."),
+ "1.5": ("Final integrated report and the presentation delivered to the sponsor.", "Report and slides accepted by the sponsor."),
+ "2.1": ("Collected and written requirements (business, stakeholder, functional, non-functional and transition) with source and priority.", "Every requirement is testable and the sponsor approves the document."),
+ "2.2": ("Screens and navigation for every role, including right-to-left display of Arabic text.", "Design reviewed at SM3 with at least one site user and one office user."),
+ "2.3": ("System architecture, database model, access rules by role and department, and the AI service interface.", "Design reviewed at SM3 against the requirements."),
+ "3.1": ("Code repository, hosting for development and production, and the AI service account.", "A team member can deploy a blank page to the hosting from the repository."),
+ "3.2": ("Sign-in and role-based access for the five roles.", "AC1 passes."),
+ "3.3": ("Company, project and department records with the parent-child relation between them.", "AC2 passes."),
+ "4.1": ("Page that accepts pasted meeting text in English or Egyptian Arabic and links it to a project and department.", "AC3 passes."),
+ "4.2": ("Service that sends the transcript to the AI model and returns proposed tasks with owner or department, deadline, priority and source sentence.", "AC4 passes on the 10-transcript test set."),
+ "4.3": ("Screen where a person reviews, edits, adds or removes proposed tasks before saving.", "AC5 passes."),
+ "5.1": ("Assigning saved tasks to departments, splitting them into sub-tasks and holding department meetings that create more tasks.", "AC6 passes."),
+ "5.2": ("Progress updates, parent roll-up and the on track, at risk and overdue status rule.", "AC7 passes."),
+ "6.1": ("Register of materials with quantities, deliveries and links to tasks.", "AC8 passes for materials."),
+ "6.2": ("Register of workers and crews with assignment to tasks and a clash check.", "AC8 passes for workers."),
+ "6.3": ("Planned and actual cost by project and department, linked to tasks.", "AC8 passes for budget."),
+ "7.1": ("Report drafts built from task, material, worker and budget data for a chosen period.", "AC9 passes for draft generation."),
+ "7.2": ("Edit, approve or return steps that send a report up the company, project and department chain.", "AC9 passes for approval."),
+ "7.3": ("Dashboard of task status, overdue items, materials, workers and budget for each level.", "AC9 passes for dashboard."),
+ "8.1": ("Functional, integration, usability and security testing, followed by defect fixes and retest.", "No open critical or high defect."),
+ "8.2": ("System running on the hosting and handed to the sponsor.", "Sponsor signs the acceptance (AC10)."),
+ "8.3": ("User manual and training sessions for site and office users.", "Manual issued and training held."),
+}
+rows = []
+for w in sorted(WP, key=lambda s: tuple(int(x) for x in s.split("."))):
+    rows.append((w, WP[w], WPDESC[w][0], owner_role(w), WPDESC[w][1]))
+V["T_WBS_DICT"] = table(["Code", "Work package", "Description", "Owner role", "Acceptance criteria"], rows)
+V["T_ROLES"] = table(["Role", "Title"], [(r, RES[r][0]) for r in RES])
+
+# ---------- activity list ----------
+rows = [(i, A[i]["name"], A[i]["wp"] + " " + WP[A[i]["wp"]]) for i in acts_sorted]
+V["T_ACTLIST"] = table(["ID", "Activity", "Work package"], rows)
+rows = [(m, A[m]["name"], "Milestone (zero duration)") for m in mss]
+V["T_MSLIST"] = table(["ID", "Milestone", "Defined by"], [(m, A[m]["name"], ", ".join(p[0] for p in A[m]["preds"])) for m in mss])
+
+# ---------- dependencies ----------
+CAT = {"M": "Mandatory", "D": "Discretionary", "E": "External"}
+def lagtxt(t, lag):
+    if lag == 0: return "none"
+    return f"+{lag} days (lag)" if lag > 0 else f"{lag} days (lead of {-lag})"
+rows = []
+for i in sorted(topo, key=lambda x: (A[x]["ms"], int(re.sub(r"\D", "", x)))) if False else sorted(topo, key=lambda x: (A[x]["ES"], x)):
+    for (p, t, lag, cat) in A[i]["preds"]:
+        rows.append((i, p, t, lagtxt(t, lag), CAT[cat]))
+V["T_DEPS"] = table(["Activity", "Predecessor", "Type", "Lead or lag", "Kind"], rows)
+V["N_DEPS"] = str(len(rows))
+V["N_LINKS"] = str(sum(len(A[i]["preds"]) for i in topo))
+
+# ---------- durations ----------
+rows = []
+for i in acts_sorted:
+    o, m, p = A[i]["est"]
+    sd = (p - o) / 6
+    rows.append((i, o, m, p, d2(A[i]["d"]), f"{sd:.2f}"))
+V["T_DURATIONS"] = table(["ID", "Optimistic (O)", "Most likely (M)", "Pessimistic (P)", "Expected (PERT)", "SD"], rows, "lrrrrr")
+ex = A["A13"]; o, m, p = ex["est"]
+V["EX_A13"] = f"(8 + 4 x 10 + 16) / 6 = {(o+4*m+p)/6:.2f}"
+V["SUM_DUR"] = d2(sum(A[i]["d"] for i in acts))
+
+# ---------- CPM ----------
+rows = []
+for i in sorted(topo, key=lambda x: (A[x]["ES"], int(re.sub(r"\D", "", x)) + (1000 if A[x]["ms"] else 0))):
+    a = A[i]
+    rows.append((i, a["name"], d2(a["d"]), d2(a["ES"]), d2(a["EF"]), d2(a["LS"]), d2(a["LF"]), d2(a["float"]), "yes" if a["crit"] else ""))
+V["T_CPM"] = table(["ID", "Activity or milestone", "Dur", "ES", "EF", "LS", "LF", "Float", "Critical"], rows, "llrrrrrrl")
+# critical path chain (driving)
+chain = [i for i in sorted(topo, key=lambda x: (A[x]["ES"], x)) if A[i]["crit"]]
+V["CRIT_PATH"] = " → ".join(chain).replace("→", "to")
+V["CRIT_ACTS"] = ", ".join(i for i in chain if not A[i]["ms"])
+nc = [i for i in acts_sorted if not A[i]["crit"]]
+rows = [(i, A[i]["name"], d2(A[i]["float"])) for i in sorted(nc, key=lambda x: A[x]["float"])]
+V["T_FLOAT"] = table(["ID", "Activity", "Total float (days)"], rows, "llr")
+V["N_NONCRIT"] = str(len(nc))
+V["MIN_FLOAT"] = d2(min(A[i]["float"] for i in nc))
+V["A27_FLOAT"] = d2(A["A27"]["float"])
+# dates
+rows = []
+for i in sorted(topo, key=lambda x: (A[x]["ES"], x)):
+    a = A[i]
+    w1 = a["ES"] // 500 + 1; w2 = (max(a["EF"] - 1, 0)) // 500 + 1
+    wk_txt = f"W{w2}" if (a["ms"] or w1 == w2) else f"W{w1} to W{w2}"
+    rows.append((i, a["name"], dstr(a["EF"], True) if a["ms"] else dstr(a["ES"], False), dstr(a["EF"], True), wk_txt))
+V["T_DATES"] = table(["ID", "Name", "Start", "Finish", "Weeks"], rows)
+
+# ---------- resources & costs ----------
+rows = []
+rh = defaultdict(float); rc = defaultdict(float)
+for i in acts:
+    for r, h in A[i]["hours"].items():
+        rh[r] += h; rc[r] += round(h * RES[r][1], 2)
+for r in RES:
+    util = rh[r] / (T / 100 * HPD) * 100
+    rows.append((r, RES[r][0], f"${RES[r][1]:.0f}", f"{rh[r]:,.1f}", money(rc[r]), f"{util:.0f}%"))
+rows.append(("", "Total", "", f"{sum(rh.values()):,.1f}", money(sum(rc.values())), ""))
+V["T_RESOURCES"] = table(["Role", "Title", "Rate per hour", "Hours", "Labor cost", "Average load over the project"], rows, "llrrrr")
+rows = []
+for i in acts_sorted:
+    a = A[i]
+    rs = ", ".join(f"{r} {int(u*100)}%" for r, u in a["res"].items())
+    hs = ", ".join(f"{r} {a['hours'][r]:.1f}" for r in a["res"])
+    rows.append((i, a["name"], rs, hs, f"{sum(a['hours'].values()):.1f}"))
+V["T_ASSIGN"] = table(["ID", "Activity", "Assigned (units)", "Hours by role", "Total hours"], rows, "llllr")
+V["PEAK"] = "100%"
+
+NL = {"A09": "Hosting for development and production (5 months at $25) and domain with SSL certificate ($20)",
+      "A13": "AI model service usage during development and testing",
+      "A24": "Refreshments for five usability test participants"}
+rows = [(i, NL[i], money(A[i]["nonlabor"])) for i in ("A09", "A13", "A24")]
+rows.append(("", "Total non-labor", money(nonlab)))
+V["T_NONLABOR"] = table(["Activity", "Item", "Cost"], rows, "llr")
+rows = []
+tl = tn = 0
+for n in sorted(L1):
+    ia = l1_acts(n)
+    l = round(sum(A[i]["labor"] for i in ia), 2); nn = round(sum(A[i]["nonlabor"] for i in ia), 2)
+    tl += l; tn += nn
+    rows.append((f"{n}.0", L1[n], money(l), money(nn), money(l + nn), f"{(l+nn)/base*100:.1f}%"))
+rows.append(("", "Total", money(tl), money(tn), money(tl + tn), "100.0%"))
+V["T_COST_DELIV"] = table(["WBS", "Deliverable", "Labor", "Non-labor", "Total", "Share"], rows, "llrrrr")
+rows = []
+for w in sorted(WP, key=lambda s: tuple(int(x) for x in s.split("."))):
+    ia = [i for i in acts if A[i]["wp"] == w]
+    rows.append((w, WP[w], ", ".join(ia), money(sum(A[i]["cost"] for i in ia))))
+V["T_COST_WP"] = table(["WBS", "Work package", "Activities", "Cost"], rows, "lllr")
+rows = []
+for i in acts_sorted:
+    a = A[i]
+    rows.append((i, a["name"], money(a["labor"]), money(a["nonlabor"]) if a["nonlabor"] else "", money(a["cost"])))
+V["T_COST_ACT"] = table(["ID", "Activity", "Labor", "Non-labor", "Cost"], rows, "llrrr")
+
+rows = [("Labor", money(labor)), ("Non-labor", money(nonlab)), ("Base cost (activity estimates)", money(base)),
+        ("Contingency reserve (10% of base cost)", money(cont)), ("Cost baseline", money(baseline)),
+        ("Management reserve (5% of cost baseline)", money(mres)), ("Project budget", money(budget))]
+V["T_BUDGET"] = table(["Line", "Amount"], rows, "lr")
+# time phased (activity costs only), 4-week periods
+wk = defaultdict(float)
+for i in acts:
+    a = A[i]
+    if a["d"] == 0: continue
+    per_day = a["cost"] / (a["d"] / 100)
+    for off in range(a["ES"], a["EF"]):
+        wk[off // 500] += per_day * 0.01
+nweeks = max(wk) + 1
+periods = [(k, min(k + 4, nweeks)) for k in range(0, nweeks, 4)]
+rows = []; cum = 0
+tot_phased = sum(wk.values())
+for (s, e) in periods:
+    c = sum(wk[w] for w in range(s, e)); cum += c
+    rows.append((f"Weeks {s+1} to {e}", money(c), money(cum), f"{cum/tot_phased*100:.0f}%"))
+V["T_PHASED"] = table(["Period", "Planned cost", "Cumulative", "Cumulative share"], rows, "lrrr")
+V["PV_CHECK"] = money(tot_phased)
+assert abs(tot_phased - base) < 1.0, (tot_phased, base)
+
+# ---------- M3 integration ----------
+QOMAP = {"1": "QO8", "2": "QO1, QO8", "3": "QO1, QO2", "4": "QO1, QO3, QO4", "5": "QO1, QO7", "6": "QO1, QO7", "7": "QO1, QO5, QO6", "8": "QO1, QO4, QO5"}
+SMOF = {"1": "SM7", "2": "SM3", "3": "SM4", "4": "SM5", "5": "SM5", "6": "SM5", "7": "SM5", "8": "SM7"}
+rows = []
+for n in sorted(L1):
+    ia = l1_acts(n)
+    rows.append((f"D{n}", L1[n], ", ".join(ia), d2(fin_l1[n]), money(sum(A[i]["cost"] for i in ia)), DELIV[n][2], QOMAP[n]))
+V["T_INTEGRATION"] = table(["ID", "Deliverable", "Activities", "Finish day", "Cost", "Acceptance criteria", "Quality objectives"], rows, "lllrrll")
+
+# process groups mapping
+PG = {
+ "Initiating": ["A01", "SM1"],
+ "Planning": ["A02", "A03", "A04", "A05", "A06", "SM2"],
+ "Executing": ["A07", "A08", "SM3", "A09", "A10", "A11", "SM4", "A12", "A13", "A14", "A15", "A16", "A17", "A18", "A19", "A20", "A21", "A22", "SM5", "A25", "A26", "SM6", "A27", "A28"],
+ "Monitoring and controlling": ["A23", "A24"],
+ "Closing": ["A29", "A30", "SM7"],
+}
+assert sorted(sum(PG.values(), [])) == sorted(topo)
+PGOUT = {"Initiating": "Project charter, stakeholder list",
+         "Planning": "Requirements, scope baseline, schedule and budget baselines, quality plan",
+         "Executing": "Designs, the eight features, the deployed system, the user manual, trained users",
+         "Monitoring and controlling": "Test results, defect log, performance reports, approved changes (milestone reviews, change control and the SPI check run through the whole project)",
+         "Closing": "Sponsor acceptance, final report, presentation, lessons learned"}
+V["T_PG"] = table(["Process group", "Activities and milestones", "Key output"], [(g, ", ".join(sorted(ids, key=lambda x: (x[:2] == "SM", int(re.sub(r"\D", "", x))))), PGOUT[g]) for g, ids in PG.items()])
+for i in topo:
+    V[i + "_DAY"] = d2(A[i]["EF"]); V[i + "_END"] = dstr(A[i]["EF"], True); V[i + "_START"] = dstr(A[i]["ES"], False)
+V["_PG"] = PG
+
+# per-milestone cumulative planned cost (PV) at milestone date
+def pv_at(off):
+    tot = 0.0
+    for i in acts:
+        a = A[i]
+        if a["d"] == 0 or off <= a["ES"]: continue
+        done = min(off, a["EF"]) - a["ES"]
+        tot += a["cost"] * done / a["d"]
+    return tot
+rows = []
+for m in mss:
+    off = A[m]["EF"]
+    pv = pv_at(off)
+    rows.append((m, A[m]["name"], d2(off), money(pv), f"{pv/base*100:.0f}%"))
+V["T_PV"] = table(["ID", "Milestone", "Working day", "Planned value (PV)", "Share of base cost"], rows, "llrrr")
+
+# ---------- SVG: Gantt ----------
+def gantt_svg():
+    order = sorted(topo, key=lambda x: (A[x]["ES"], x))
+    rowh, left, scale, top = 20, 330, 8.0, 56
+    W = int(left + T / 100 * scale + 40); H = top + rowh * len(order) + 40
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Arial, sans-serif" font-size="11">',
+         f'<rect width="{W}" height="{H}" fill="white"/>',
+         f'<text x="10" y="20" font-size="14" font-weight="bold">CMTS schedule: Gantt chart (working days, start {START.strftime("%d %B %Y").lstrip("0")})</text>']
+    nweeks_ = int(T // 500) + 1
+    for w in range(nweeks_ + 1):
+        x = left + w * 5 * scale
+        s.append(f'<line x1="{x}" y1="{top-14}" x2="{x}" y2="{top + rowh*len(order)}" stroke="#dddddd"/>')
+        if w < nweeks_:
+            s.append(f'<text x="{x+2}" y="{top-18}" font-size="9" fill="#555">W{w+1}</text>')
+    for k, i in enumerate(order):
+        a = A[i]; y = top + k * rowh
+        if k % 2 == 0:
+            s.append(f'<rect x="0" y="{y}" width="{W}" height="{rowh}" fill="#f7f7f7"/>')
+        label = f'{i} {a["name"]}'
+        if len(label) > 52: label = label[:50] + "..."
+        s.append(f'<text x="8" y="{y+14}" fill="{"#a32020" if a["crit"] else "#222"}">{escape(label)}</text>')
+        x0 = left + a["ES"] / 100 * scale; w_ = a["d"] / 100 * scale
+        if a["ms"]:
+            cx = left + a["EF"] / 100 * scale; cy = y + rowh / 2
+            s.append(f'<polygon points="{cx},{cy-7} {cx+7},{cy} {cx},{cy+7} {cx-7},{cy}" fill="#111"/>')
+        else:
+            col = "#c0392b" if a["crit"] else "#2e6da4"
+            s.append(f'<rect x="{x0:.1f}" y="{y+4}" width="{w_:.1f}" height="{rowh-8}" fill="{col}"/>')
+            if a["float"] > 0:
+                s.append(f'<rect x="{x0+w_:.1f}" y="{y+8}" width="{a["float"]/100*scale:.1f}" height="{rowh-16}" fill="#bbbbbb"/>')
+    ly = top + rowh * len(order) + 18
+    s.append(f'<rect x="10" y="{ly-9}" width="14" height="9" fill="#c0392b"/><text x="30" y="{ly}">Critical activity</text>')
+    s.append(f'<rect x="130" y="{ly-9}" width="14" height="9" fill="#2e6da4"/><text x="150" y="{ly}">Non-critical activity</text>')
+    s.append(f'<rect x="270" y="{ly-7}" width="14" height="5" fill="#bbbbbb"/><text x="290" y="{ly}">Total float</text>')
+    s.append(f'<polygon points="372,{ly-9} 379,{ly-4} 372,{ly+1} 365,{ly-4}" fill="#111"/><text x="386" y="{ly}">Milestone</text>')
+    s.append("</svg>")
+    return "\n".join(s)
+(OUT / "Milestone_2_Gantt_Chart.svg").write_text(gantt_svg(), encoding="utf-8")
+
+# ---------- SVG: network ----------
+def network_svgs():
+    layer = {}
+    for i in topo:
+        layer[i] = 0 if not A[i]["preds"] else 1 + max(layer[p[0]] for p in A[i]["preds"])
+    L = max(layer.values()) + 1
+    cut = L // 2
+    bw, bh, gx, gy = 168, 66, 34, 18
+    figs = []
+    for fi, (lo, hi) in enumerate([(0, cut), (cut, L)]):
+        nodes = [i for i in topo if lo <= layer[i] < hi]
+        cols = defaultdict(list)
+        for i in nodes: cols[layer[i]].append(i)
+        for c in cols: cols[c].sort(key=lambda x: (not A[x]["crit"], A[x]["ES"], x))
+        maxr = max(len(v) for v in cols.values())
+        W = (hi - lo) * (bw + gx) + gx + 80; H = maxr * (bh + gy) + 90
+        pos = {}
+        for c, lst in cols.items():
+            for r, i in enumerate(lst):
+                pos[i] = (gx + 40 + (c - lo) * (bw + gx), 50 + r * (bh + gy))
+        s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Arial, sans-serif" font-size="9">',
+             '<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker>'
+             '<marker id="arc" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>',
+             f'<rect width="{W}" height="{H}" fill="white"/>',
+             f'<text x="10" y="22" font-size="13" font-weight="bold">Network diagram, part {fi+1} of 2 (activity on node, durations in working days)</text>']
+        for i in nodes:
+            for (p, t, lag, cat) in A[i]["preds"]:
+                x2, y2 = pos[i]
+                crit = A[i]["crit"] and A[p]["crit"] and abs(A[p]["EF"] - A[i]["ES"]) < 1 and t == "FS" and lag == 0 or (A[i]["crit"] and A[p]["crit"] and t != "FS")
+                col = "#c0392b" if crit else "#555"
+                mk = "arc" if crit else "ar"
+                if p in pos:
+                    x1, y1 = pos[p]
+                    x1 += bw; y1 += bh / 2; y2m = y2 + bh / 2
+                    mid = x1 + (x2 - x1) / 2
+                    s.append(f'<polyline points="{x1},{y1} {mid},{y1} {mid},{y2m} {x2},{y2m}" fill="none" stroke="{col}" stroke-width="{2 if crit else 1}" marker-end="url(#{mk})"/>')
+                    if t != "FS" or lag != 0:
+                        lab = t + (f" {lag:+d}d" if lag else "")
+                        s.append(f'<text x="{mid+2}" y="{(y1+y2m)/2-2}" fill="{col}" font-size="8">{lab}</text>')
+                else:
+                    s.append(f'<text x="{x2-gx+2}" y="{y2+bh/2-3}" fill="#888" font-size="8">from {p}</text>')
+                    s.append(f'<line x1="{x2-gx}" y1="{y2+bh/2}" x2="{x2}" y2="{y2+bh/2}" stroke="#888" marker-end="url(#ar)"/>')
+            for (j, t, lag) in succ[i]:
+                if j not in pos:
+                    x1, y1 = pos[i]
+                    s.append(f'<line x1="{x1+bw}" y1="{y1+bh/2}" x2="{x1+bw+gx-6}" y2="{y1+bh/2}" stroke="#888"/>')
+                    s.append(f'<text x="{x1+bw+2}" y="{y1+bh/2-3}" fill="#888" font-size="8">to {j}</text>')
+        for i in nodes:
+            a = A[i]; x, y = pos[i]
+            col = "#c0392b" if a["crit"] else "#2e6da4"
+            fill = "#fdecea" if a["crit"] else "#eaf2fb"
+            s.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="3" fill="{fill}" stroke="{col}" stroke-width="{2 if a["crit"] else 1}"/>')
+            nm = a["name"] if len(a["name"]) <= 30 else a["name"][:28] + "..."
+            s.append(f'<text x="{x+5}" y="{y+13}" font-weight="bold" font-size="10">{i}  {"milestone" if a["ms"] else d2(a["d"]) + " d"}</text>')
+            s.append(f'<text x="{x+5}" y="{y+27}">{escape(nm)}</text>')
+            s.append(f'<text x="{x+5}" y="{y+43}">ES {d2(a["ES"])}   EF {d2(a["EF"])}</text>')
+            s.append(f'<text x="{x+5}" y="{y+57}">LS {d2(a["LS"])}   LF {d2(a["LF"])}   Float {d2(a["float"])}</text>')
+        s.append("</svg>")
+        figs.append("\n".join(s))
+    return figs
+f1, f2 = network_svgs()
+(OUT / "Milestone_2_Network_Diagram_Part1.svg").write_text(f1, encoding="utf-8")
+(OUT / "Milestone_2_Network_Diagram_Part2.svg").write_text(f2, encoding="utf-8")
+
+# ---------- MS Project XML ----------
+def build_xml():
+    uid = {}; nxt = 1
+    summ = {}
+    for n in sorted(L1):
+        summ[n] = nxt; nxt += 1
+    msum = nxt; nxt += 1
+    for i in topo:
+        uid[i] = nxt; nxt += 1
+    wbs_counter = defaultdict(int)
+    wbs_of = {}
+    for i in acts_sorted:
+        w = A[i]["wp"]; wbs_counter[w] += 1
+        wbs_of[i] = f"{w}.{wbs_counter[w]}"
+    out = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', '<Project xmlns="http://schemas.microsoft.com/project">',
+           "<SaveVersion>14</SaveVersion>", "<Name>CMTS_Schedule.xml</Name>", "<Title>Construction Meeting-to-Task System (CMTS) schedule</Title>",
+           f"<CreationDate>{dt.date(2026,12,10).isoformat()}T09:00:00</CreationDate>", "<ScheduleFromStart>1</ScheduleFromStart>",
+           f"<StartDate>{dtiso(0, False)}</StartDate>", f"<FinishDate>{dtiso(T, True)}</FinishDate>", "<FYStartDate>1</FYStartDate>",
+           "<CriticalSlackLimit>0</CriticalSlackLimit>", "<CurrencyDigits>2</CurrencyDigits>", "<CurrencySymbol>$</CurrencySymbol>",
+           "<CurrencyCode>USD</CurrencyCode>", "<CurrencySymbolPosition>0</CurrencySymbolPosition>", "<CalendarUID>1</CalendarUID>",
+           "<DefaultStartTime>08:00:00</DefaultStartTime>", "<DefaultFinishTime>17:00:00</DefaultFinishTime>", "<MinutesPerDay>480</MinutesPerDay>",
+           "<MinutesPerWeek>2400</MinutesPerWeek>", "<DaysPerMonth>20</DaysPerMonth>", "<DefaultTaskType>1</DefaultTaskType>",
+           "<DefaultFixedCostAccrual>3</DefaultFixedCostAccrual>", "<DefaultStandardRate>0</DefaultStandardRate>", "<DefaultOvertimeRate>0</DefaultOvertimeRate>",
+           "<DurationFormat>7</DurationFormat>", "<WorkFormat>2</WorkFormat>", "<EditableActualCosts>0</EditableActualCosts>", "<HonorConstraints>0</HonorConstraints>",
+           "<EarnedValueMethod>0</EarnedValueMethod>", "<CalculateMultipleCriticalPaths>1</CalculateMultipleCriticalPaths>", "<NewTasksAreManual>0</NewTasksAreManual>",
+           "<Calendars><Calendar><UID>1</UID><Name>Standard</Name><IsBaseCalendar>1</IsBaseCalendar><BaseCalendarUID>-1</BaseCalendarUID><WeekDays>"]
+    out.append("<WeekDay><DayType>1</DayType><DayWorking>0</DayWorking></WeekDay>")
+    for dtp in range(2, 7):
+        out.append(f"<WeekDay><DayType>{dtp}</DayType><DayWorking>1</DayWorking><WorkingTimes>"
+                   "<WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime>"
+                   "<WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay>")
+    out.append("<WeekDay><DayType>7</DayType><DayWorking>0</DayWorking></WeekDay></WeekDays></Calendar></Calendars>")
+    # tasks
+    out.append("<Tasks>")
+    tid = 0
+    def task(u, name, wbs, outline, level, start, finish, dur, work, ms, summary, crit, extra="", cost=0.0, fixed=0.0):
+        nonlocal tid
+        tid += 1
+        return (f"<Task><UID>{u}</UID><ID>{tid}</ID><Name>{escape(name)}</Name><Type>1</Type><IsNull>0</IsNull><WBS>{wbs}</WBS>"
+                f"<OutlineNumber>{outline}</OutlineNumber><OutlineLevel>{level}</OutlineLevel><Priority>500</Priority>"
+                f"<Start>{start}</Start><Finish>{finish}</Finish><Duration>{dur}</Duration><DurationFormat>7</DurationFormat><Work>{work}</Work>"
+                f"<EffortDriven>0</EffortDriven><Estimated>0</Estimated><Milestone>{1 if ms else 0}</Milestone><Summary>{1 if summary else 0}</Summary>"
+                f"<Critical>{1 if crit else 0}</Critical><ConstraintType>0</ConstraintType><FixedCost>{fixed:.2f}</FixedCost><FixedCostAccrual>3</FixedCostAccrual>"
+                f"<Cost>{cost:.2f}</Cost>{extra}</Task>")
+    def links(i):
+        tmap = {"FF": 0, "FS": 1, "SF": 2, "SS": 3}
+        s = ""
+        for (p, t, lag, cat) in A[i]["preds"]:
+            s += (f"<PredecessorLink><PredecessorUID>{uid[p]}</PredecessorUID><Type>{tmap[t]}</Type><CrossProject>0</CrossProject>"
+                  f"<LinkLag>{int(lag*4800)}</LinkLag><LagFormat>7</LagFormat></PredecessorLink>")
+        return s
+    for n in sorted(L1):
+        ia = [i for i in acts_sorted if A[i]["wp"].split(".")[0] == n]
+        smin = min(A[i]["ES"] for i in ia); fmax = max(A[i]["EF"] for i in ia)
+        wk = sum(sum(A[i]["hours"].values()) for i in ia)
+        out.append(task(summ[n], f"{n}.0 {L1[n]}", f"{n}", f"{n}", 1, dtiso(smin, False), dtiso(fmax, True), iso_dur(fmax - smin), iso_work(wk), False, True, False,
+                        cost=sum(A[i]["cost"] for i in ia)))
+        k = 0
+        for i in sorted(ia, key=lambda x: (A[x]["ES"], x)):
+            k += 1
+            a = A[i]
+            out.append(task(uid[i], f"{i} {a['name']}", wbs_of[i], f"{n}.{k}", 2, dtiso(a["ES"], False), dtiso(a["EF"], True), iso_dur(a["d"]),
+                            iso_work(sum(a["hours"].values())), False, False, a["crit"], extra=links(i), cost=a["cost"], fixed=a["nonlabor"]))
+    out.append(task(msum, "9.0 Schedule milestones", "9", "9", 1, dtiso(A[mss[0]]["EF"], True), dtiso(T, True), iso_dur(T - A[mss[0]]["EF"]), iso_work(0), False, True, False))
+    for k, m in enumerate(mss, 1):
+        a = A[m]
+        out.append(task(uid[m], f"{m} {a['name']}", f"9.{k}", f"9.{k}", 2, dtiso(a["EF"], True), dtiso(a["EF"], True), "PT0H0M0S", "PT0H0M0S", True, False, a["crit"], extra=links(m)))
+    out.append("</Tasks><Resources>")
+    out.append("<Resource><UID>0</UID><ID>0</ID><Name></Name><Type>1</Type><IsNull>1</IsNull></Resource>")
+    ruid = {}
+    for k, r in enumerate(RES, 1):
+        ruid[r] = k
+        out.append(f"<Resource><UID>{k}</UID><ID>{k}</ID><Name>{r} {escape(RES[r][0])}</Name><Type>1</Type><IsNull>0</IsNull><Initials>{r}</Initials>"
+                   f"<Group>Team</Group><MaxUnits>1.00</MaxUnits><CalendarUID>1</CalendarUID><StandardRate>{RES[r][1]:.2f}</StandardRate>"
+                   f"<StandardRateFormat>2</StandardRateFormat><OvertimeRate>0</OvertimeRate><OvertimeRateFormat>2</OvertimeRateFormat><CostPerUse>0</CostPerUse><AccrueAt>3</AccrueAt></Resource>")
+    out.append("</Resources><Assignments>")
+    au = 0
+    for i in acts_sorted:
+        a = A[i]
+        for r, u in a["res"].items():
+            au += 1
+            cost = round(a["hours"][r] * RES[r][1], 2)
+            out.append(f"<Assignment><UID>{au}</UID><TaskUID>{uid[i]}</TaskUID><ResourceUID>{ruid[r]}</ResourceUID><Units>{u:.2f}</Units>"
+                       f"<Work>{iso_work(a['hours'][r])}</Work><Cost>{cost:.2f}</Cost><Start>{dtiso(a['ES'], False)}</Start><Finish>{dtiso(a['EF'], True)}</Finish></Assignment>")
+    out.append("</Assignments></Project>")
+    return "\n".join(out), au
+xml, n_assign = build_xml()
+(OUT / "Milestone_2_Schedule_MSProject.xml").write_text(xml, encoding="utf-8")
+V["N_ASSIGN"] = str(n_assign)
+V["N_TASKS_XML"] = str(xml.count("<Task>"))
+V["N_RES_XML"] = str(len(RES))
+
+
+V["SM5_DATE"] = dstr(A["SM5"]["EF"], True)
+V["A24_DATE"] = dstr(A["A24"]["EF"], True)
+cnt = defaultdict(int)
+for i in topo:
+    for (p, t, lag, cat) in A[i]["preds"]:
+        cnt[t] += 1; cnt[cat] += 1
+V["N_FS"], V["N_SS"], V["N_FF"] = str(cnt["FS"]), str(cnt["SS"]), str(cnt["FF"])
+V["N_MAND"], V["N_DISC"], V["N_EXT"] = str(cnt["M"]), str(cnt["D"]), str(cnt["E"])
+main_path = [i for i in topo if A[i]["crit"] and i != "A30"]
+V["CRIT_PATH_TEXT"] = ", ".join(main_path[:-1]) + " and " + main_path[-1]
+V["N_SUMMARY"] = "9"
+
+# ---------- fill templates ----------
+def fill(name, outname):
+    t = (SRC / name).read_text(encoding="utf-8")
+    def rep(m):
+        k = m.group(1)
+        assert k in V, f"missing placeholder {k} in {name}"
+        return V[k]
+    res = re.sub(r"\{\{([A-Z0-9_]+)\}\}", rep, t)
+    (OUT / outname).write_text(res, encoding="utf-8")
+    return res
+
+if __name__ == "__main__":
+    json.dump({k: v for k, v in V.items() if not k.startswith("_")}, open(Path(__file__).resolve().parent / "values.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    for tpl, outn in [("m1.md", "Milestone_1_Project_Initiation_and_Planning.md"), ("m2.md", "Milestone_2_Scheduling_and_Budgeting.md"), ("m3.md", "Milestone_3_Quality_and_Final_Submission.md")]:
+        if (SRC / tpl).exists():
+            fill(tpl, outn); print("wrote", outn)
+    print("T", T/100, "end", V["END_DATE_LONG"], "budget", V["BUDGET"], "base", V["BASE_COST"], "hours", V["HOURS_TOTAL"], "crit", V["N_CRIT"], "tasks", V["N_TASKS_XML"], "assign", V["N_ASSIGN"])

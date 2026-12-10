@@ -1000,6 +1000,226 @@
    "captured_at": null,
    "author": null,
    "contributor": null
+  },
+  {
+   "id": "gen_charter",
+   "label": "Generated M1 section 1: Project charter",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_scopestmt",
+   "label": "Generated M1 section 2: Scope statement (AC1-AC10, exclusions, change control)",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_objectives",
+   "label": "Generated M1 section 3: Project objectives (O1-O4, value chain)",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_wbs",
+   "label": "Generated M1 section 4: WBS (8 deliverables, 25 work packages, dictionary)",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_deliverables",
+   "label": "Generated M1 section 5: Project deliverables D1-D8",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_actlist",
+   "label": "Generated M2 section 1: Activity list (30 activities, 7 milestones)",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_actdeps",
+   "label": "Generated M2 section 2: Activity dependencies (58 links, lag, lead, SS, FF)",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_durations",
+   "label": "Generated M2 section 3: Duration estimates (PERT)",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_gantt",
+   "label": "Generated M2 section 4: Gantt chart (SVG and MS Project XML)",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_cp",
+   "label": "Generated M2 section 5: Critical path (86.67 days, one path plus A30 by FF)",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_resest",
+   "label": "Generated M2 section 6: Resource estimation (PMBOK basics)",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_costbd",
+   "label": "Generated M2 section 7: Cost breakdown (PMBOK basics)",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_budget",
+   "label": "Generated M2 section 8: Project budget (PMBOK basics)",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_qobj",
+   "label": "Generated M3 section 1: Quality objectives QO1-QO8 (PMBOK basics)",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_qmetrics",
+   "label": "Generated M3 section 2: Quality metrics QM1-QM13, SPI",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_qa",
+   "label": "Generated M3 section 3: Quality assurance plan QA1-QA8",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_qc",
+   "label": "Generated M3 section 4: Quality control plan QC1-QC8, defect severity",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_final",
+   "label": "Generated M3 section 5: Final integrated report",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_pres",
+   "label": "Generated M3 section 6: Presentation (10 slides, 4 presenters)",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
+  },
+  {
+   "id": "gen_xml",
+   "label": "Generated MS Project XML (46 task records, 4 resources, 38 assignments, 58 links)",
+   "file_type": "document",
+   "source_file": "Generated Milestones/Milestone_2_Schedule_MSProject.xml",
+   "source_location": null,
+   "source_url": null,
+   "captured_at": null,
+   "author": null,
+   "contributor": null
   }
  ],
  "edges": [
@@ -2350,6 +2570,916 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "AGENTS.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_charter",
+   "target": "ins_charter",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_charter",
+   "target": "cc_charter",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_charter",
+   "target": "cc_stakeholders",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_charter",
+   "target": "cc_constraints",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_charter",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_scopestmt",
+   "target": "ins_scopestmt",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_scopestmt",
+   "target": "cc_scope_stmt",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_scopestmt",
+   "target": "cc_change_control",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_scopestmt",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_objectives",
+   "target": "ins_objectives",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_objectives",
+   "target": "cc_smart",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_objectives",
+   "target": "cc_value_chain",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_objectives",
+   "target": "cc_success",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_objectives",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_wbs",
+   "target": "ins_wbs",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_wbs",
+   "target": "cc_wbs",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_wbs",
+   "target": "cc_wbs_dict",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_wbs",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_deliverables",
+   "target": "ins_deliverables",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_deliverables",
+   "target": "cc_scope_stmt",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_deliverables",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_actlist",
+   "target": "ins_actlist",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_actlist",
+   "target": "cc_activities",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_actlist",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_actdeps",
+   "target": "ins_actdeps",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_actdeps",
+   "target": "cc_dependencies",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_actdeps",
+   "target": "cc_network",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_actdeps",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_durations",
+   "target": "ins_durations",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_durations",
+   "target": "cc_pert",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_durations",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_gantt",
+   "target": "ins_gantt",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_gantt",
+   "target": "cc_gantt",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_gantt",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_cp",
+   "target": "ins_cp",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_cp",
+   "target": "cc_cpm",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_cp",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_resest",
+   "target": "ins_resest",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_resest",
+   "target": "cc_gap_cost",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_resest",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_costbd",
+   "target": "ins_costbd",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_costbd",
+   "target": "cc_gap_cost",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_costbd",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_budget",
+   "target": "ins_budget",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_budget",
+   "target": "cc_gap_cost",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_budget",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_2_Scheduling_and_Budgeting.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_qobj",
+   "target": "ins_qobj",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_qobj",
+   "target": "cc_gap_quality",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_qobj",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_qmetrics",
+   "target": "ins_qmetrics",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_qmetrics",
+   "target": "cc_gap_quality",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_qmetrics",
+   "target": "cc_spi",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_qmetrics",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_qa",
+   "target": "ins_qa",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_qa",
+   "target": "cc_gap_quality",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_qa",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_qc",
+   "target": "ins_qc",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_qc",
+   "target": "cc_gap_quality",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_qc",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_final",
+   "target": "ins_final",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_final",
+   "target": "cc_integration",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_final",
+   "target": "cc_change_control",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_final",
+   "target": "cc_process_groups",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_final",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_pres",
+   "target": "ins_pres",
+   "relation": "satisfies",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_pres",
+   "target": "cc_pres_format",
+   "relation": "follows",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "pc_concept",
+   "target": "gen_pres",
+   "relation": "described_by",
+   "confidence": "INFERRED",
+   "confidence_score": 0.8,
+   "source_file": "Generated Milestones/Milestone_3_Quality_and_Final_Submission.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_wbs",
+   "target": "gen_actlist",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_deliverables",
+   "target": "gen_wbs",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_actlist",
+   "target": "gen_actdeps",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_actdeps",
+   "target": "gen_durations",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_durations",
+   "target": "gen_cp",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_cp",
+   "target": "gen_gantt",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_cp",
+   "target": "gen_resest",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_resest",
+   "target": "gen_costbd",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_costbd",
+   "target": "gen_budget",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_charter",
+   "target": "gen_objectives",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_scopestmt",
+   "target": "gen_qobj",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_qobj",
+   "target": "gen_qmetrics",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_qobj",
+   "target": "gen_qa",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_qa",
+   "target": "gen_qc",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_budget",
+   "target": "gen_final",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_cp",
+   "target": "gen_final",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_qc",
+   "target": "gen_final",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_final",
+   "target": "gen_pres",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_budget",
+   "target": "gen_charter",
+   "relation": "feeds",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_xml",
+   "target": "gen_gantt",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Schedule_MSProject.xml",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_xml",
+   "target": "gen_cp",
+   "relation": "implements",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "Generated Milestones/Milestone_2_Schedule_MSProject.xml",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_wbs",
+   "target": "m1_wbs",
+   "relation": "supersedes",
+   "confidence": "INFERRED",
+   "confidence_score": 0.9,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_actlist",
+   "target": "m2_acts",
+   "relation": "supersedes",
+   "confidence": "INFERRED",
+   "confidence_score": 0.9,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
+   "source_location": null,
+   "weight": 1.0
+  },
+  {
+   "source": "gen_qobj",
+   "target": "m3_qobj",
+   "relation": "supersedes",
+   "confidence": "INFERRED",
+   "confidence_score": 0.9,
+   "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
    "source_location": null,
    "weight": 1.0
   }

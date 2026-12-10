@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1063" height="836" viewBox="0 0 1063 836" font-family="Arial, sans-serif" font-size="11">
+<rect width="1063" height="836" fill="white"/>
+<text x="10" y="20" font-size="14" font-weight="bold">CMTS schedule: Gantt chart (working days, start 4 January 2027)</text>
+<line x1="330.0" y1="42" x2="330.0" y2="796" stroke="#dddddd"/>
+<text x="332.0" y="38" font-size="9" fill="#555">W1</text>
+<line x1="370.0" y1="42" x2="370.0" y2="796" stroke="#dddddd"/>
+<text x="372.0" y="38" font-size="9" fill="#555">W2</text>
+<line x1="410.0" y1="42" x2="410.0" y2="796" stroke="#dddddd"/>
+<text x="412.0" y="38" font-size="9" fill="#555">W3</text>
+<line x1="450.0" y1="42" x2="450.0" y2="796" stroke="#dddddd"/>
+<text x="452.0" y="38" font-size="9" fill="#555">W4</text>
+<line x1="490.0" y1="42" x2="490.0" y2="796" stroke="#dddddd"/>
+<text x="492.0" y="38" font-size="9" fill="#555">W5</text>
+<line x1="530.0" y1="42" x2="530.0" y2="796" stroke="#dddddd"/>
+<text x="532.0" y="38" font-size="9" fill="#555">W6</text>
+<line x1="570.0" y1="42" x2="570.0" y2="796" stroke="#dddddd"/>
+<text x="572.0" y="38" font-size="9" fill="#555">W7</text>
+<line x1="610.0" y1="42" x2="610.0" y2="796" stroke="#dddddd"/>
+<text x="612.0" y="38" font-size="9" fill="#555">W8</text>
+<line x1="650.0" y1="42" x2="650.0" y2="796" stroke="#dddddd"/>
+<text x="652.0" y="38" font-size="9" fill="#555">W9</text>
+<line x1="690.0" y1="42" x2="690.0" y2="796" stroke="#dddddd"/>
+<text x="692.0" y="38" font-size="9" fill="#555">W10</text>
+<line x1="730.0" y1="42" x2="730.0" y2="796" stroke="#dddddd"/>
+<text x="732.0" y="38" font-size="9" fill="#555">W11</text>
+<line x1="770.0" y1="42" x2="770.0" y2="796" stroke="#dddddd"/>
+<text x="772.0" y="38" font-size="9" fill="#555">W12</text>
+<line x1="810.0" y1="42" x2="810.0" y2="796" stroke="#dddddd"/>
+<text x="812.0" y="38" font-size="9" fill="#555">W13</text>
+<line x1="850.0" y1="42" x2="850.0" y2="796" stroke="#dddddd"/>
+<text x="852.0" y="38" font-size="9" fill="#555">W14</text>
+<line x1="890.0" y1="42" x2="890.0" y2="796" stroke="#dddddd"/>
+<text x="892.0" y="38" font-size="9" fill="#555">W15</text>
+<line x1="930.0" y1="42" x2="930.0" y2="796" stroke="#dddddd"/>
+<text x="932.0" y="38" font-size="9" fill="#555">W16</text>
+<line x1="970.0" y1="42" x2="970.0" y2="796" stroke="#dddddd"/>
+<text x="972.0" y="38" font-size="9" fill="#555">W17</text>
+<line x1="1010.0" y1="42" x2="1010.0" y2="796" stroke="#dddddd"/>
+<text x="1012.0" y="38" font-size="9" fill="#555">W18</text>
+<line x1="1050.0" y1="42" x2="1050.0" y2="796" stroke="#dddddd"/>
+<rect x="0" y="56" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="70" fill="#a32020">A01 Develop the project charter</text>
+<rect x="330.0" y="60" width="24.0" height="12" fill="#c0392b"/>
+<text x="8" y="90" fill="#a32020">A02 Collect requirements from stakeholders</text>
+<rect x="354.0" y="80" width="44.0" height="12" fill="#c0392b"/>
+<rect x="0" y="96" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="110" fill="#a32020">SM1 Charter approved</text>
+<polygon points="354.0,99.0 361.0,106.0 354.0,113.0 347.0,106.0" fill="#111"/>
+<text x="8" y="130" fill="#a32020">A03 Write the scope statement, WBS and WBS diction...</text>
+<rect x="398.0" y="120" width="33.4" height="12" fill="#c0392b"/>
+<rect x="0" y="136" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="150" fill="#222">A04 Write the requirements document</text>
+<rect x="398.0" y="140" width="25.4" height="12" fill="#2e6da4"/>
+<rect x="423.4" y="144" width="8.0" height="4" fill="#bbbbbb"/>
+<text x="8" y="170" fill="#222">A06 Write the quality plan</text>
+<rect x="423.4" y="160" width="24.0" height="12" fill="#2e6da4"/>
+<rect x="447.4" y="164" width="66.6" height="4" fill="#bbbbbb"/>
+<rect x="0" y="176" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="190" fill="#222">A05 Build the schedule and budget baseline</text>
+<rect x="431.4" y="180" width="41.4" height="12" fill="#2e6da4"/>
+<rect x="472.7" y="184" width="41.3" height="4" fill="#bbbbbb"/>
+<text x="8" y="210" fill="#a32020">A07 Design the user interface</text>
+<rect x="447.4" y="200" width="66.6" height="12" fill="#c0392b"/>
+<rect x="0" y="216" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="230" fill="#222">A08 Design the architecture, database and access r...</text>
+<rect x="447.4" y="220" width="49.4" height="12" fill="#2e6da4"/>
+<rect x="496.7" y="224" width="17.3" height="4" fill="#bbbbbb"/>
+<text x="8" y="250" fill="#222">A09 Set up the development environment</text>
+<rect x="447.4" y="240" width="25.4" height="12" fill="#2e6da4"/>
+<rect x="472.7" y="244" width="41.3" height="4" fill="#bbbbbb"/>
+<rect x="0" y="256" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="270" fill="#a32020">SM2 Requirements and scope approved</text>
+<polygon points="447.36,259.0 454.36,266.0 447.36,273.0 440.36,266.0" fill="#111"/>
+<text x="8" y="290" fill="#a32020">A10 Build login and role access</text>
+<rect x="514.0" y="280" width="50.6" height="12" fill="#c0392b"/>
+<rect x="0" y="296" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="310" fill="#222">A13 Build the AI task extraction service</text>
+<rect x="514.0" y="300" width="85.4" height="12" fill="#2e6da4"/>
+<rect x="599.4" y="304" width="40.0" height="4" fill="#bbbbbb"/>
+<text x="8" y="330" fill="#a32020">SM3 Design complete</text>
+<polygon points="514.0,319.0 521.0,326.0 514.0,333.0 507.0,326.0" fill="#111"/>
+<rect x="0" y="336" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="350" fill="#a32020">A11 Build the company, project and department stru...</text>
+<rect x="564.6" y="340" width="41.4" height="12" fill="#c0392b"/>
+<text x="8" y="370" fill="#a32020">A12 Build the transcript input page</text>
+<rect x="606.0" y="360" width="33.4" height="12" fill="#c0392b"/>
+<rect x="0" y="376" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="390" fill="#222">A17 Build the material register</text>
+<rect x="606.0" y="380" width="33.4" height="12" fill="#2e6da4"/>
+<rect x="639.4" y="384" width="124.0" height="4" fill="#bbbbbb"/>
+<text x="8" y="410" fill="#222">A18 Build the worker register and assignment</text>
+<rect x="606.0" y="400" width="33.4" height="12" fill="#2e6da4"/>
+<rect x="639.4" y="404" width="157.4" height="4" fill="#bbbbbb"/>
+<rect x="0" y="416" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="430" fill="#a32020">SM4 Platform ready</text>
+<polygon points="606.0,419.0 613.0,426.0 606.0,433.0 599.0,426.0" fill="#111"/>
+<text x="8" y="450" fill="#a32020">A14 Build the task review and edit screen</text>
+<rect x="639.4" y="440" width="41.4" height="12" fill="#c0392b"/>
+<rect x="0" y="456" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="470" fill="#222">A19 Build budget tracking</text>
+<rect x="639.4" y="460" width="33.4" height="12" fill="#2e6da4"/>
+<rect x="672.7" y="464" width="124.0" height="4" fill="#bbbbbb"/>
+<text x="8" y="490" fill="#a32020">A15 Build task assignment and sub-tasks</text>
+<rect x="680.7" y="480" width="49.4" height="12" fill="#c0392b"/>
+<rect x="0" y="496" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="510" fill="#a32020">A16 Build deadline and progress tracking</text>
+<rect x="730.1" y="500" width="66.6" height="12" fill="#c0392b"/>
+<text x="8" y="530" fill="#a32020">A20 Build report draft generation</text>
+<rect x="796.7" y="520" width="50.6" height="12" fill="#c0392b"/>
+<rect x="0" y="536" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="550" fill="#222">A22 Build the dashboard</text>
+<rect x="796.7" y="540" width="41.4" height="12" fill="#2e6da4"/>
+<rect x="838.1" y="544" width="34.6" height="4" fill="#bbbbbb"/>
+<text x="8" y="570" fill="#a32020">A21 Build the review and approval chain</text>
+<rect x="831.4" y="560" width="41.4" height="12" fill="#c0392b"/>
+<rect x="0" y="576" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="590" fill="#a32020">A23 Run functional and integration tests</text>
+<rect x="872.7" y="580" width="50.6" height="12" fill="#c0392b"/>
+<text x="8" y="610" fill="#222">A24 Run usability and security tests</text>
+<rect x="872.7" y="600" width="33.4" height="12" fill="#2e6da4"/>
+<rect x="906.1" y="604" width="17.3" height="4" fill="#bbbbbb"/>
+<rect x="0" y="616" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="630" fill="#a32020">SM5 Build complete</text>
+<polygon points="872.72,619.0 879.72,626.0 872.72,633.0 865.72,626.0" fill="#111"/>
+<text x="8" y="650" fill="#222">A27 Write the user manual</text>
+<rect x="911.4" y="640" width="48.0" height="12" fill="#2e6da4"/>
+<rect x="959.4" y="644" width="24.0" height="4" fill="#bbbbbb"/>
+<rect x="0" y="656" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="670" fill="#a32020">A25 Fix defects and retest</text>
+<rect x="923.4" y="660" width="36.0" height="12" fill="#c0392b"/>
+<text x="8" y="690" fill="#a32020">A26 Deploy the system to hosting</text>
+<rect x="959.4" y="680" width="24.0" height="12" fill="#c0392b"/>
+<rect x="0" y="696" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="710" fill="#a32020">A30 Prepare the final report and presentation</text>
+<rect x="974.0" y="700" width="49.4" height="12" fill="#c0392b"/>
+<text x="8" y="730" fill="#a32020">A28 Train site and office users</text>
+<rect x="983.4" y="720" width="24.0" height="12" fill="#c0392b"/>
+<rect x="0" y="736" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="750" fill="#a32020">SM6 System deployed</text>
+<polygon points="983.36,739.0 990.36,746.0 983.36,753.0 976.36,746.0" fill="#111"/>
+<text x="8" y="770" fill="#a32020">A29 Hand over the system and obtain sponsor accept...</text>
+<rect x="1007.4" y="760" width="16.0" height="12" fill="#c0392b"/>
+<rect x="0" y="776" width="1063" height="20" fill="#f7f7f7"/>
+<text x="8" y="790" fill="#a32020">SM7 Project closed</text>
+<polygon points="1023.36,779.0 1030.3600000000001,786.0 1023.36,793.0 1016.36,786.0" fill="#111"/>
+<rect x="10" y="805" width="14" height="9" fill="#c0392b"/><text x="30" y="814">Critical activity</text>
+<rect x="130" y="805" width="14" height="9" fill="#2e6da4"/><text x="150" y="814">Non-critical activity</text>
+<rect x="270" y="807" width="14" height="5" fill="#bbbbbb"/><text x="290" y="814">Total float</text>
+<polygon points="372,805 379,810 372,815 365,810" fill="#111"/><text x="386" y="814">Milestone</text>
+</svg>

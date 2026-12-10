@@ -20,7 +20,7 @@ AGENTS.md above holds all project rules. Follow it fully. The points below only 
 ## Behavior
 
 - Do not generate a milestone until the user asks.
-- Write generated milestones only into `Generated Milestones/` as .md.
+- Write generated milestones only into `Generated Milestones/` (the .md files, the MS Project XML and the SVGs). Change numbers in `Generated Milestones/source/model.py` or the templates in `source/tpl/`, then run `source/build.py`. Never hand-edit the generated files.
 - Cost, resources, budget and quality follow PMBOK basics (user decision), labeled as such. Everything else follows the course files.
 - Do not commit or push unless asked.
 - The user's memory notes for this project are in the Claude memory folder for this directory. Keep them in step with this file.
