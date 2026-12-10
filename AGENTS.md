@@ -56,7 +56,7 @@ The course content is what we follow. Do not go beyond it.
 | `MilestoneInstructions/` | The instructions. Read `project milestones.md`. Never edit. |
 | `Course Content/` | Course PDFs and their .md versions. Read only. |
 | `Current Milestones/` | The team's earlier drafts (M1 WBS, M2 time schedule, M3 quality and report) and their .md versions. Read only. They are source material, not the final answer. |
-| `Generated Milestones/` | The only place to write generated milestones. Holds the three milestone .md files, the MS Project XML and the Gantt and network SVGs. `source/` has the model (`model.py`), the generator (`build.py`) and the text templates (`tpl/`). |
+| `Generated Milestones/` | The only place to write generated milestones. Holds the three milestone .md files, the MS Project XML and the Gantt and network SVGs. Each milestone also has a PDF, and `Study Guide/` holds the course study guide (HTML and PDF). `python "Generated Milestones/Study Guide/make_pdfs.py"` rebuilds all PDFs after `build.py`. `source/` has the model (`model.py`), the generator (`build.py`) and the text templates (`tpl/`). |
 | `graphify-out/` | The consistency graph (`graph.json`) and `build_graph.py`, which rebuilds it. |
 
 Do not change files in any other folder. The only things you may create outside `Generated Milestones/` are .md conversions of source files and the graph.

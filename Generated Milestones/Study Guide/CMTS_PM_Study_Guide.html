@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Management in plain words: a study guide with the CMTS project</title>
+<style>
+@page { size: A4; margin: 15mm 16mm 16mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.2pt; line-height: 1.42; color: #1d2733; margin: 0; }
+h1 { font-size: 25pt; margin: 0 0 4pt; color: #12355b; line-height: 1.15; }
+h2 { font-size: 15pt; color: #12355b; margin: 0 0 6pt; padding-bottom: 3pt; border-bottom: 2px solid #12355b; break-after: avoid; }
+h3 { font-size: 11.2pt; color: #1f5f8b; margin: 11pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 17pt; }
+li { margin-bottom: 2pt; }
+section { break-before: auto; margin-top: 16pt; }
+section.flow { break-before: auto; margin-top: 14pt; }
+.sub { color: #51606f; font-size: 11.5pt; margin-bottom: 14pt; }
+.cover { padding-top: 30mm; break-after: page; }
+.cover .meta { margin-top: 18pt; font-size: 10pt; color: #40505f; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 9pt; break-inside: avoid; }
+th { background: #12355b; color: #fff; text-align: left; padding: 3.5pt 6pt; font-weight: 600; }
+td { border-bottom: 1px solid #d5dde5; padding: 3pt 6pt; vertical-align: top; }
+tr:nth-child(even) td { background: #f5f8fb; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.box { border-left: 4px solid; padding: 5pt 9pt 3pt; margin: 6pt 0 8pt; break-inside: avoid; border-radius: 0 3px 3px 0; }
+.box .tag { display: block; font-size: 7.8pt; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 2pt; }
+.def { background: #eef4fb; border-color: #1f5f8b; } .def .tag { color: #1f5f8b; }
+.here { background: #eef8f1; border-color: #2b8a57; } .here .tag { color: #2b8a57; }
+.warn { background: #fdf5e8; border-color: #c7821a; } .warn .tag { color: #a96800; }
+.box p:last-child, .box ul:last-child { margin-bottom: 3pt; }
+.chain { display: flex; gap: 0; margin: 6pt 0 9pt; break-inside: avoid; }
+.chain div { flex: 1; background: #12355b; color: #fff; padding: 5pt 6pt; font-size: 8.6pt; text-align: center; clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 8% 50%); margin-right: -6px; }
+.chain div:first-child { clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%); }
+.chain div:nth-child(even) { background: #1f5f8b; }
+.grid { display: grid; grid-template-columns: 22mm 1fr 1fr; gap: 3pt; margin: 6pt 0 10pt; font-size: 8.8pt; break-inside: avoid; }
+.grid div { padding: 5pt 7pt; }
+.grid .h { background: #12355b; color: #fff; text-align: center; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.grid .c { background: #eef4fb; border: 1px solid #c4d3e2; }
+.grid .c b { color: #12355b; }
+.mono { font-family: Consolas, "Courier New", monospace; background: #f1f4f7; padding: 0 3pt; border-radius: 2px; font-size: 9.2pt; }
+.formula { font-family: Consolas, "Courier New", monospace; background: #f1f4f7; padding: 5pt 9pt; margin: 4pt 0 8pt; font-size: 10pt; border-radius: 3px; }
+.tree { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; line-height: 1.35; background: #f5f8fb; padding: 6pt 9pt; border-radius: 3px; margin: 4pt 0 8pt; white-space: pre; break-inside: avoid; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+.small { font-size: 8.8pt; color: #51606f; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+<h1>Project Management in plain words</h1>
+<div class="sub">A short study guide to the course, with the place where each idea appears in our three milestones</div>
+<p>Project: Construction Meeting-to-Task System (CMTS)</p>
+<p>Course: Project Management, term 5</p>
+<div class="meta">
+<p>Team: Mohamud Abdi Hassan, Mohamed Mustafa Fathi, MohamedElghali Elrasheed, Nour El Deen Mahmoud said</p>
+<p>The course definitions are quoted from the course files and are not reworded. Everything else is a plain explanation.</p>
+</div>
+
+<h3 style="margin-top:30pt">How to use this guide</h3>
+<p>Every topic has the same three parts. The blue box is what the course says, word for word. The text under it explains the idea in simple terms. The green box shows where the idea appears in our milestones, with the section number, so you can open the milestone and see it for real.</p>
+<p>The course covers scope, time, integration, stakeholders, value and the process groups. It has nothing on cost, resources, budget or quality. For those four, the milestones follow PMBOK basics, and this guide marks them the same way.</p>
+<p>The milestones are called M1 (scope), M2 (time and cost) and M3 (quality and final submission).</p>
+</div>
+
+<section>
+<h2>0. The map of the course</h2>
+<table>
+<tr><th>Topic</th><th>Where the course teaches it</th><th>Where it appears in our work</th></tr>
+<tr><td>What a project is, constraints, value, objectives, stakeholders</td><td>Week 1 and Week 2 slides</td><td>M1: charter, objectives. M1 stakeholder table.</td></tr>
+<tr><td>Scope: scope statement, WBS, scope baseline</td><td>Scope tutorial</td><td>M1: scope statement, WBS, deliverables</td></tr>
+<tr><td>Process groups, integration, the charter, change control</td><td>Process groups and integration tutorial</td><td>M1 charter and scope change control. M3 final report.</td></tr>
+<tr><td>Time: activities, dependencies, PERT, critical path, Gantt</td><td>Week 8 time tutorial</td><td>M2 sections 1 to 5, and the Microsoft Project XML</td></tr>
+<tr><td>Resources, cost, budget</td><td>Not in the course. PMBOK basics.</td><td>M2 sections 6 to 8</td></tr>
+<tr><td>Quality</td><td>Not in the course. PMBOK basics.</td><td>M3 sections 1 to 4</td></tr>
+<tr><td>Final report and presentation</td><td>Process groups tutorial, Part B (presentation format)</td><td>M3 sections 5 and 6</td></tr>
+</table>
+
+<h3>The milestones are one chain</h3>
+<p>M1 says what we build. M2 takes each piece of that and asks when and at what cost. M3 takes the same pieces and asks how good they must be, then ties everything together. Nothing is invented in a later milestone: every activity comes from a work package, and every quality target comes from an acceptance criterion.</p>
+
+<div class="box here"><span class="tag">Follow one piece of work through all three milestones</span>
+<div class="chain" style="margin-top:4pt">
+<div>M1 WBS: work package 4.2 AI task extraction service</div>
+<div>M2: activity A13, expected 10.67 days</div>
+<div>M2: 85.4 hours of role R4</div>
+<div>M2: cost $2,510.08</div>
+<div>M3: metric QM4, at least 70%</div>
+<div>M1: criterion AC4</div>
+</div>
+<p>Work package 4.2 is a noun, a thing we deliver. A13 is the verb phrase "Build the AI task extraction service", the work that produces it. The three duration estimates become 10.67 days. Those days become hours for the person who does the work, and hours times the hourly rate become money. M3 then says how we check the result (the AI must propose at least 70% of the tasks on the test set), and that check is the acceptance criterion AC4 written in M1.</p>
+</div>
+</section>
+
+<section>
+<h2>1. What a project is</h2>
+<div class="box def"><span class="tag">Course definition</span>
+<p>A project is a temporary endeavour undertaken to create a unique product, service, or result.</p>
+<p>Project management is the application of knowledge, skills, tools, and techniques to project activities to meet the project requirements.</p>
+</div>
+<p>Two tests tell you whether something is a project. It has a definite start and end (temporary), and the result is different from anything made before (unique). Temporary does not mean short. Operations are the opposite: ongoing, repeating work that keeps an organisation running. Building a new store is a project. Serving customers in it every day is operations.</p>
+<p>The course adds three related words. A program is related projects managed together for benefits they cannot give alone. A portfolio is all projects, programs and operations balanced to meet strategy. The difference is purpose, not size. Our work is one project, so none of these apply.</p>
+<p>Progressive elaboration means detail is added as understanding grows. Early plans are broad and sharpen over time. The course warns that this is not scope creep: elaboration adds detail to agreed scope, while scope creep adds new scope without control.</p>
+
+<div class="box here"><span class="tag">In our project</span>
+<ul>
+<li>Temporary: the plan runs from 4 January 2027 to 4 May 2027, which is 86.67 working days (M1 charter).</li>
+<li>Unique: a system that reads a meeting transcript and turns it into tracked tasks. The team has not built one before.</li>
+<li>Operations: once the system is handed over, a company using it every day is operations. Our project ends at handover and acceptance by the sponsor.</li>
+<li>Progressive elaboration: M1 stays broad (25 work packages). M2 adds detail by turning each into activities with durations. The scope does not change when this happens.</li>
+</ul>
+</div>
+
+<h3>Project constraints and trade-offs</h3>
+<div class="box def"><span class="tag">Course definition</span>
+<p>It means balancing competing constraints: scope, schedule, cost, quality, resources, risk. Changing one usually affects the others. (Week 2 adds a seventh: stakeholder expectations.)</p>
+</div>
+<table>
+<tr><th>If you</th><th>something else usually moves</th></tr>
+<tr><td>Shorten the schedule</td><td>Cost goes up (overtime, more people), or scope and quality go down</td></tr>
+<tr><td>Add scope</td><td>Schedule goes up, cost goes up, or risk goes up</td></tr>
+<tr><td>Cut the budget</td><td>Scope goes down, quality goes down, or schedule goes up</td></tr>
+<tr><td>Lose a key resource</td><td>Schedule goes up, risk goes up</td></tr>
+<tr><td>Raise quality standards</td><td>Cost goes up, schedule goes up</td></tr>
+</table>
+<p>The job is to find the best balance for this project, not to maximise every constraint. The course rule for a request such as "finish one month earlier with no extra money": the project manager analyses the impact and presents options, and the sponsor decides.</p>
+<div class="box here"><span class="tag">In our project</span>
+<p>The M1 charter gives each constraint a number: scope is the eight features, schedule is 4 January to 4 May 2027, cost is $40,071.99, quality is the ten acceptance criteria, resources are four people and one AI service. The charter also works one trade-off. Moving the review and approval chain (work package 7.2) to a later release would bring the end date forward by about three working days, and the sponsor would choose. The same example is slide 4 of the presentation.</p>
+</div>
+</section>
+
+<section>
+<h2>2. Value, objectives and success</h2>
+<div class="box def"><span class="tag">Course definition</span>
+<p>Value is the worth, importance, or usefulness of something. Delivering value is the reason a project exists.</p>
+<p>The project produces an output; using it causes an outcome; the outcome yields a benefit.</p>
+<p>Output: the deliverable the project produces. Outcome: the change that results from using the output. Benefit: the measurable gain or value from the outcome.</p>
+</div>
+<div class="chain">
+<div>Strategy</div><div>Project objective</div><div>Output: what we build</div><div>Outcome: what changes</div><div>Benefit: why it was worth it</div>
+</div>
+<p>Students most often list the system itself as a benefit. It is an output. Keep asking "and what changes because of that?" and then "why is that worth it?" until you reach a measurable gain.</p>
+
+<div class="box here"><span class="tag">In our project (M1 section 3)</span>
+<table style="margin-top:0">
+<tr><th>Level</th><th>CMTS</th></tr>
+<tr><td>Output</td><td>The deployed system with eight features, the user manual and trained users</td></tr>
+<tr><td>Outcome</td><td>Decisions from a meeting become tasks with an owner and a deadline the same day. Managers see task status without calling anyone.</td></tr>
+<tr><td>Benefit</td><td>Less time spent writing reports and chasing status, fewer overdue tasks, clearer accountability</td></tr>
+</table>
+</div>
+
+<h3>SMART objectives</h3>
+<div class="box def"><span class="tag">Course definition</span>
+<p>An objective states what the project must achieve. Make it SMART: Specific, Measurable, Achievable, Relevant, Time-bound.</p>
+</div>
+<p>"Improve event management" is a wish. It has no measure and no deadline. A good objective answers what, how will we know, is it realistic, does it support the goals, and by when.</p>
+<div class="box here"><span class="tag">In our project: objective O3 taken apart</span>
+<table style="margin-top:0">
+<tr><td style="width:24%">Specific</td><td>The AI proposes tasks from a meeting transcript, and every proposal shows its source sentence.</td></tr>
+<tr><td>Measurable</td><td>At least 70% of the tasks on the test set of ten transcripts.</td></tr>
+<tr><td>Achievable</td><td>A person confirms every task before it is saved, so the AI does not have to be perfect. A missing task is added by hand.</td></tr>
+<tr><td>Relevant</td><td>Reliable tasks support the company goal of finishing projects on time and within budget.</td></tr>
+<tr><td>Time-bound</td><td>7 April 2027 (milestone SM5, build complete).</td></tr>
+</table>
+<p>The four objectives are O1 deliver all ten acceptance criteria by 4 May 2027, O2 stay within $40,071.99, O3 make the AI useful, O4 make it usable (18 of 20 usability attempts completed unaided, satisfaction at least 4 out of 5).</p>
+</div>
+
+<h3>Success is more than finishing</h3>
+<div class="box def"><span class="tag">Course definition</span>
+<p>Success criteria: the agreed measures used to judge whether the project succeeded. Acceptance criteria: conditions a deliverable must meet to be accepted.</p>
+<p>Completion is necessary; it is not sufficient.</p>
+</div>
+<p>A project can finish on time and on budget and still fail if nobody uses the result. The course groups success measures into four kinds: delivery, outcome, benefit and stakeholder measures, and says to agree them before you start and to measure at more than one point in time.</p>
+<div class="box here"><span class="tag">In our project (M1 section 3)</span>
+<p>Delivery measures are checked at acceptance: all ten criteria pass, the finish date and budget are met, no critical or high defect is open. Outcome and benefit measures are checked after the project, in a pilot (80% of meeting action items saved as tasks within a day, report time cut in half). Stakeholder measures are the sponsor's acceptance and a satisfaction rating of at least 4 out of 5. Because the benefits appear after the project closes, the pilot sets the starting values.</p>
+</div>
+</section>
+
+<section>
+<h2>3. Stakeholders</h2>
+<div class="box def"><span class="tag">Course definition</span>
+<p>A stakeholder is any individual, group, or organisation that may affect, be affected by, or perceive itself to be affected by a decision, activity, or outcome of a project.</p>
+</div>
+<p>The last part matters. A group that only believes it is affected is still a stakeholder, because it can still help or hurt the project. The course sorts stakeholders as internal or external (inside or outside the organisation) and primary or secondary (directly or indirectly affected). It then prioritises them on the power and interest grid.</p>
+<div class="grid">
+<div></div><div class="h">Low interest</div><div class="h">High interest</div>
+<div class="h">High power</div>
+<div class="c"><b>Keep satisfied</b><br>Company administrator, upper management who read approved reports, AI service provider</div>
+<div class="c"><b>Manage closely</b><br>Sponsor, project team, company managers, department heads</div>
+<div class="h">Low power</div>
+<div class="c"><b>Monitor</b><br>Hosting provider, owners of the construction projects</div>
+<div class="c"><b>Keep informed</b><br>Site engineers, foremen and storekeepers, subcontractors</div>
+</div>
+<div class="box here"><span class="tag">In our project (M1 charter, key stakeholders)</span>
+<p>The grid above is the M1 table, drawn as a grid. Each stakeholder is also tagged internal or external and primary or secondary. Engagement matters most for site staff: they have low power but high interest, and they may prefer paper and chat. M1 puts them in the design review and the usability test, and trains them before handover. Slide 3 of the presentation shows this grid.</p>
+</div>
+
+<h2 style="margin-top:18pt">4. The five process groups</h2>
+<div class="box def"><span class="tag">Course definition</span>
+<p>A process group is a logical grouping of project management processes. Every project uses all five.</p>
+</div>
+<table>
+<tr><th>Group</th><th>Purpose</th><th>Typical key outputs</th></tr>
+<tr><td>Initiating</td><td>Define and authorise the project or phase</td><td>Project charter, stakeholder register</td></tr>
+<tr><td>Planning</td><td>Define scope, objectives and the course of action</td><td>Project management plan, baselines</td></tr>
+<tr><td>Executing</td><td>Do the work defined in the plan</td><td>Deliverables, work performance data</td></tr>
+<tr><td>Monitoring and controlling</td><td>Track, review and regulate progress; manage changes</td><td>Performance reports, approved changes</td></tr>
+<tr><td>Closing</td><td>Formally complete the project or phase</td><td>Final transition, lessons learned, archives</td></tr>
+</table>
+<p>These are not phases. Phases (requirements, design, build, launch) divide the product work over time. Process groups describe management activity and repeat inside each phase. They overlap, and monitoring and controlling runs from start to finish. Executing usually takes the most effort and money.</p>
+<div class="box here"><span class="tag">In our project (M3 final report)</span>
+<p>Initiating is A01 and SM1 (the charter). Planning is A02 to A06 and SM2 (requirements, scope baseline, schedule and budget baselines, quality plan). Executing is the design and build activities, deployment, the manual and training. Monitoring and controlling is the testing activities A23 and A24, together with milestone reviews, change control and the SPI check that run through the whole project. Closing is A29, A30 and SM7 (sponsor acceptance, final report, presentation, lessons learned).</p>
+</div>
+</section>
+
+<section>
+<h2>5. Integration, the charter and change control</h2>
+<div class="box def"><span class="tag">Course definition</span>
+<p>Project integration management includes the processes to identify, define, combine, unify, and coordinate the various processes and activities within the process groups.</p>
+<p>The project charter is a document issued by the sponsor that formally authorises the project and gives the project manager authority to use organisational resources.</p>
+</div>
+<p>Integration is the glue. It has one process in every process group, and the project manager owns it and cannot delegate it. It is where trade-offs between constraints are made. The charter is its first process. The project manager may draft the charter, but the sponsor issues and signs it. Without it, nobody is sure who may approve the budget or assign people.</p>
+<p>The course lists the typical charter contents: title, sponsor and project manager; purpose and business justification; measurable objectives and success criteria; high-level requirements and scope; summary milestones and budget; key stakeholders; assumptions, constraints and high-level risks; approval signatures. It also says to keep the charter high-level, because detail belongs in the plan.</p>
+<div class="box here"><span class="tag">In our project (M1 section 1)</span>
+<p>The M1 charter has exactly those parts, in that order, with a signature block. The sponsor is the course instructor. The project manager is "the team member who holds role R1", and the team still has to name that person. The charter keeps objectives and scope at headline level on purpose. Section 2 (scope statement) and section 3 (objectives) add the detail.</p>
+</div>
+
+<h3>Integrated change control</h3>
+<div class="box def"><span class="tag">Course definition</span>
+<p>Any change to scope, schedule, cost or a baseline goes through one controlled path.</p>
+</div>
+<div class="chain">
+<div>Change request</div><div>Impact analysis: scope, time, cost, quality, risk</div><div>Decision by the change control board (CCB)</div><div>Update plans and baselines</div><div>Communicate and implement</div>
+</div>
+<p>Even small changes follow the path, with a light form. Many small, undocumented changes cause scope creep. The course also separates three look-alikes. Scope creep is uncontrolled growth of scope without approved changes. Gold plating is the team adding extras the customer did not ask for. Progressive elaboration is adding detail to agreed scope.</p>
+<div class="box here"><span class="tag">In our project (M1 section 2, M3 section 5)</span>
+<p>The CCB is the sponsor and the project manager. M1 states the five steps for the scope baseline, and M3 repeats them for any change to schedule, cost or baseline. A failed test or missed milestone that needs more time or money is handled as a change request too. Quality assurance activity QA6 keeps the change log.</p>
+</div>
+
+<h3>Project selection (in the course, not in our milestones)</h3>
+<p>The course also teaches how an organisation chooses between project ideas. The instruction sheet does not list it for any milestone, so we do not use it, but you need it for exams.</p>
+<div class="two">
+<div>
+<div class="formula">NPV = (benefit x discount factor) - initial cost<br>Simple ROI = (total benefits - cost) / cost<br>Payback = years until cumulative benefits = cost</div>
+<p class="small">Choose a positive NPV, and the higher one. A shorter payback is better. Payback shows speed of recovery, not total value.</p>
+</div>
+<div>
+<p class="small">Weighted scoring: score = sum of (weight x score). Worked example from the course: 0.4(9) + 0.3(8) + 0.2(6) + 0.1(7) = 3.6 + 2.4 + 1.2 + 0.7 = 7.9. Non-financial methods are weighted scoring, strategic alignment and the balanced scorecard.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>6. Scope: scope statement, WBS and deliverables</h2>
+<div class="box def"><span class="tag">Course definition</span>
+<p>Project scope management includes the processes required to ensure that the project includes all the work required, and only the work required, to complete the project successfully.</p>
+</div>
+<p>The course separates two things. Product scope is the features and functions of the product, measured against the requirements. Project scope is the work needed to deliver that product, measured against the management plan. "Students can join a waitlist" is product scope. "Train facilities staff before launch" is project scope.</p>
+
+<h3>The scope statement</h3>
+<p>The course lists its typical contents: the product scope description, project deliverables, acceptance criteria, exclusions (what is out of scope), and assumptions and constraints. The charter is high-level. The scope statement is detailed and is elaborated from it. Every line must be checkable. The course turns "the system should be fast" into "pages load in under 2 seconds with 500 concurrent users", and "payments may be added" into an exclusion: "online payments are out of scope for release 1".</p>
+<div class="box here"><span class="tag">In our project (M1 section 2)</span>
+<p>The statement has a product scope description, a project scope paragraph, ten acceptance criteria (AC1 to AC10), six exclusions, and the assumptions and constraints from the charter. AC10 is the "fast" example done properly: pages load in under 3 seconds for the 95th percentile with 50 users online. The exclusions include speech-to-text, a native mobile app, integrations, an Arabic interface, model training and real company data.</p>
+</div>
+
+<h3>The work breakdown structure (WBS)</h3>
+<div class="box def"><span class="tag">Course definition</span>
+<p>A WBS is a deliverable-oriented hierarchical decomposition of the total scope of work to be carried out by the project team.</p>
+<p>Work package: the lowest level of the WBS; can be estimated, scheduled and assigned. 100% rule: the WBS includes all the work (and only the work); each level sums to the level above. WBS dictionary: detail for each element: description, owner, acceptance criteria, estimates. Scope baseline: approved scope statement + WBS + WBS dictionary.</p>
+</div>
+<p>The point students miss is that a WBS shows deliverables, which are nouns. Activities, which are verbs, come later when you build the schedule. "Design the database" is not a WBS element. "Database design" is. The course checks a WBS for four faults: verbs instead of nouns, overlapping elements, work that is not project work, and missing work such as project management or training (a break of the 100% rule).</p>
+<div class="box here"><span class="tag">In our project (M1 section 4)</span>
+<p>Level 1 has eight deliverables, level 2 has 25 work packages, and every element is a noun. A piece of the tree and one dictionary row:</p>
+<div class="tree">CMTS
+ 1.0 Project management documents        5.0 Task assignment and tracking
+ 2.0 Requirements and design             6.0 Materials, workers and budget tracking
+ 3.0 Platform foundation                 7.0 Reports and dashboard
+ 4.0 Meeting input and AI task           8.0 Testing, deployment and training
+     extraction
+      4.1 Transcript input page
+      4.2 AI task extraction service
+      4.3 Task review and edit screen</div>
+<table style="margin-top:0">
+<tr><th>Code</th><th>Work package</th><th>Description</th><th>Owner</th><th>Acceptance</th></tr>
+<tr><td>4.2</td><td>AI task extraction service</td><td>Service that sends the transcript to the AI model and returns proposed tasks with owner or department, deadline, priority and source sentence</td><td>R4</td><td>AC4 passes on the ten-transcript test set</td></tr>
+</table>
+<p>The 100% rule holds because project management documents (1.0) and testing, deployment and training (8.0) are in the tree next to the product features. The scope baseline is the scope statement, the WBS and the dictionary together.</p>
+</div>
+
+<h3>Deliverables and acceptance</h3>
+<p>A deliverable is a verifiable output. The course gives an order to remember: Control Quality asks whether it is correct, then Validate Scope asks whether the customer accepts it. Quality is about correctness, and validation is about acceptance. Validation happens whenever a deliverable is ready, not only at the end.</p>
+<div class="box here"><span class="tag">In our project (M1 section 5)</span>
+<p>Each level 1 element is one deliverable, D1 to D8. A deliverable is accepted when its acceptance criteria pass. D4 (meeting input and AI task extraction) needs AC3, AC4 and AC5. D8 needs no open critical or high defect and the sponsor's signature (AC10). The course also teaches a requirements traceability matrix. The instruction sheet does not list it, so the milestones do not include one.</p>
+</div>
+</section>
+
+<section>
+<h2>7. Time: from work packages to a schedule</h2>
+<div class="box def"><span class="tag">Course definition</span>
+<p>Project schedule management includes the processes required to manage the timely completion of the project.</p>
+<p>A work package (from the WBS) is a deliverable, a noun. An activity is the work needed to produce it, a verb. Activities are what we schedule. A milestone is a significant point or event. It has zero duration.</p>
+</div>
+<p>The course has six processes: plan schedule management, define activities, sequence activities, estimate activity durations, develop schedule, control schedule. M2 covers the four in the middle. Define activities gives the activity list (M2 section 1). Sequence gives the dependencies and the network (section 2). Estimate gives the durations (section 3). Develop schedule gives the Gantt chart and critical path (sections 4 and 5).</p>
+<div class="box here"><span class="tag">In our project (M2 section 1)</span>
+<p>The 25 work packages become 30 activities (A01 to A30) and 7 milestones (SM1 to SM7). Work package 4.2 becomes A13, "Build the AI task extraction service". The seven milestones are charter approved, requirements and scope approved, design complete, platform ready, build complete, system deployed and project closed. Each is reached when the activities before it are done.</p>
+</div>
+
+<h3>Dependencies</h3>
+<div class="box def"><span class="tag">Course definition</span>
+<table style="margin:0">
+<tr><td style="width:12%">FS</td><td>B can't start until A finishes (most common)</td></tr>
+<tr><td>SS</td><td>B can't start until A starts</td></tr>
+<tr><td>FF</td><td>B can't finish until A finishes</td></tr>
+<tr><td>SF</td><td>B can't finish until A starts (rare)</td></tr>
+</table>
+<p style="margin-top:4pt">Mandatory (hard logic): required by nature or contract. Discretionary (soft logic): the team's preferred order, which can be changed. External: depends on something outside the project. A lead means the successor starts early (overlap). A lag is a required wait before the successor starts.</p>
+</div>
+<p>A concrete way to remember a lag: concrete must cure for 7 days before the floor is laid. That is a lag of 7 days on an FS link. A lead is the opposite, such as starting testing 3 days before coding ends.</p>
+<div class="box here"><span class="tag">In our project (M2 section 2)</span>
+<p>There are 58 links: 55 FS, 1 SS and 2 FF. By kind, 51 are mandatory, 4 discretionary and 3 external. Three examples:</p>
+<ul>
+<li>A03 to SM2 and A04 to SM2 have a lag of 2 working days. The sponsor needs two days to review the scope statement and requirements, and the sponsor is outside the team, so these links are external.</li>
+<li>A21 starts 2 working days before A20 finishes (FS with a lead of 2). The approval screens can be started while the last report functions are finished.</li>
+<li>A27 (user manual) starts when A20 starts (SS) and cannot finish before A25 finishes (FF). A30 (final report) cannot finish before A29 finishes (FF).</li>
+</ul>
+</div>
+
+<h3>Duration estimates and PERT</h3>
+<div class="box def"><span class="tag">Course definition</span>
+<div class="formula">PERT = (O + 4M + P) / 6<br>SD = (P - O) / 6</div>
+<p>O is the optimistic, M the most likely and P the pessimistic estimate. Duration is not effort: effort is person-days of work, duration is calendar time. 10 person-days by 2 people can take 5 days.</p>
+</div>
+<p>Why three numbers? Because one number hides the uncertainty. The weighted average gives the expected duration, and the standard deviation shows how wide the doubt is. In the course example, venue booking has O = 4, M = 7, P = 16, so PERT = (4 + 28 + 16) / 6 = 8 days and SD = (16 - 4) / 6 = 2 days. There is about a 68% chance of finishing in 8 plus or minus 2 days.</p>
+<div class="box here"><span class="tag">In our project (M2 section 3)</span>
+<p>A13 has O = 8, M = 10, P = 16. PERT = (8 + 4 x 10 + 16) / 6 = 10.67 days, SD = (16 - 8) / 6 = 1.33 days. It has the widest range of all activities, because nobody knows how well the AI performs until it meets real transcripts. The effort and duration difference is visible in A02: it lasts 5.50 days, but R1 works full time and R2 half time, so the effort is 66 hours. The 30 expected durations add up to 152.04 days, but the project is 86.67 days, because activities run in parallel.</p>
+</div>
+</section>
+
+<section>
+<h2>8. Critical path, float and the Gantt chart</h2>
+<div class="box def"><span class="tag">Course definition</span>
+<p>Critical path: the longest path through the network; it sets the shortest possible project duration. Total float (slack): how long an activity can be delayed without delaying the project. Critical activities have zero float.</p>
+<p>Forward pass (earliest dates): ES of first activity = 0; EF = ES + duration; ES = largest EF of predecessors. Backward pass (latest dates): LF of last activity = project end; LS = LF - duration; LF = smallest LS of successors.</p>
+<div class="formula" style="margin-bottom:2pt">Float = LS - ES = LF - EF</div>
+</div>
+<p>Draw each activity as a box (an activity-on-node network) and join the boxes with arrows. Go forward to find the earliest each activity can happen, then backward to find the latest it can happen without delaying the end. If the two are equal, there is no room, and the activity is critical. The critical path is not the riskiest work. It is simply the longest chain, so any delay on it delays the whole project.</p>
+<p>The course example has eight activities A to H. The four paths are ABDFH = 23, ABEFH = 22, ACDFH = 25 and ACGH = 15. The longest, ACDFH, is critical, so the project takes 25 days. Activity E has 3 days of float: a 2-day delay on E is absorbed and the launch date does not change.</p>
+<table>
+<tr><th>Activity</th><th class="n">Duration</th><th class="n">ES</th><th class="n">EF</th><th class="n">LS</th><th class="n">LF</th><th class="n">Float</th></tr>
+<tr><td>C UI design</td><td class="n">6</td><td class="n">5</td><td class="n">11</td><td class="n">5</td><td class="n">11</td><td class="n">0</td></tr>
+<tr><td>B Database design</td><td class="n">4</td><td class="n">5</td><td class="n">9</td><td class="n">7</td><td class="n">11</td><td class="n">2</td></tr>
+<tr><td>D Build registration</td><td class="n">8</td><td class="n">11</td><td class="n">19</td><td class="n">11</td><td class="n">19</td><td class="n">0</td></tr>
+</table>
+<p class="small">D starts at day 11, the larger of B's EF (9) and C's EF (11). B's LF is 11, the smaller of D's LS (11) and E's LS (12). Three rows of the course table are shown.</p>
+
+<div class="box here"><span class="tag">In our project (M2 sections 2, 4 and 5)</span>
+<p>The same method on 30 activities and 7 milestones gives a project of 86.67 working days, finishing on Tuesday 4 May 2027. Eighteen of the 30 activities are critical. A07 (design the user interface) is critical: ES 14.67, EF 23.00, LS 14.67, LF 23.00, float 0. A13 has 5.00 days of float, so a delay of up to five days there does not move the end date.</p>
+<p>The smallest float on a non-critical activity is A04 at 1.00 day. The reason is visible in the numbers. A03 and A04 both feed milestone SM2. A03 finishes at 12.67 and A04 at 11.67, so A04 can slip by one day before it becomes the later of the two. The schedule has little slack, and M2 says so.</p>
+<p>The Gantt chart (an SVG in the milestone folder) shows each activity as a bar on a working-day scale: red bars are critical, blue are not, and the grey tail is the total float. The same schedule is saved as a Microsoft Project XML file (30 activities, 7 milestones, 4 resources, 38 assignments, 58 links). The team should open it once in Microsoft Project and check that the finish date is 4 May 2027.</p>
+</div>
+
+<h3>Compression and control</h3>
+<div class="box def"><span class="tag">Course definition</span>
+<p>Crashing: add resources (people, overtime) to critical activities. Main drawback: increases cost. Fast tracking: do activities in parallel that were planned in sequence. Main drawback: increases risk and rework. SPI = EV / PV; below 1 means behind schedule.</p>
+</div>
+<p>Compress only the critical activities, because shortening a non-critical one does not change the end date. Crash the cheapest per day first, and check afterwards whether another path became critical. SPI compares the value of work done (EV) with the value of work planned by that date (PV).</p>
+<div class="box here"><span class="tag">In our project</span>
+<p>The schedule is not compressed. The SPI formula is used in M3 as quality metric QM12: at each of the seven milestones the project manager divides EV by PV, using the PV values in M2 section 8 (for example $5,233.44 at SM2). A value under 0.9 triggers a check of the delayed activities.</p>
+</div>
+</section>
+
+<section>
+<h2>9. Resources, cost and budget (PMBOK basics)</h2>
+<div class="box warn"><span class="tag">Not in the course</span>
+<p>The course files have no content on resource estimation, cost breakdown or the project budget. The instruction sheet still requires them, so M2 sections 6 to 8 use basic PMBOK ideas and say so. The course does teach bottom-up estimating for durations: "estimate parts, then add". The cost work uses the same idea.</p>
+</div>
+<p>Resource estimation asks who and what the work needs. Cost breakdown asks what each piece costs. The budget asks how much money to ask for, including a cushion. The reasoning is a staircase, and each step is one line of arithmetic.</p>
+<table>
+<tr><th>Step</th><th>Rule</th><th class="n">CMTS amount</th></tr>
+<tr><td>Labor</td><td>Hours of each role x hourly rate (R1 $30, R2 $24, R3 $28, R4 $28), added over 30 activities</td><td class="n">$34,379.36</td></tr>
+<tr><td>Non-labor</td><td>Hosting and domain ($145), AI service use ($120), refreshments for the usability test ($50)</td><td class="n">$315.00</td></tr>
+<tr><td>Base cost</td><td>Labor plus non-labor</td><td class="n">$34,694.36</td></tr>
+<tr><td>Contingency reserve</td><td>10% of base cost, for risks the team can already name</td><td class="n">$3,469.44</td></tr>
+<tr><td>Cost baseline</td><td>Base cost plus contingency</td><td class="n">$38,163.80</td></tr>
+<tr><td>Management reserve</td><td>5% of the cost baseline, for unknown problems, controlled by the sponsor</td><td class="n">$1,908.19</td></tr>
+<tr><td>Project budget</td><td>Cost baseline plus management reserve</td><td class="n">$40,071.99</td></tr>
+</table>
+<div class="box here"><span class="tag">In our project: the cost of A13 worked by hand (M2 sections 6 and 7)</span>
+<p>The expected duration is 10.67 days. At 8 hours a day that is 85.36 hours (shown as 85.4) for R4. At $28 an hour the labor is $2,390.08. Add the $120 of AI service use and the activity costs $2,510.08, which is the figure shown for work package 4.2.</p>
+<p>The whole cost is then grouped by the WBS, because the WBS is how the scope is organised. Deliverable 8.0 (testing, deployment and training) is the largest share at 20.3%, and 6.0 (materials, workers and budget tracking) is the smallest at 8.1%. Hours come from the durations, so a change in an estimate in M2 section 3 changes the hours, the costs and the budget together. R3 is the busiest role at an average load of 59%, and no role is assigned more than 100% of its time at any point.</p>
+<p>Reserves are not spread across the schedule, because they are spent only if a risk happens. The planned value at each milestone is the cumulative planned cost of the work scheduled up to that day.</p>
+</div>
+<p class="small">The hourly rates, the 10% and 5% reserves and the assignment of R1 to R4 to named team members are planning assumptions. The sponsor confirms them when approving the baseline.</p>
+</section>
+
+<section>
+<h2>10. Quality (PMBOK basics)</h2>
+<div class="box warn"><span class="tag">Not in the course</span>
+<p>Quality is the other topic missing from the course files, so M3 sections 1 to 4 follow PMBOK basics. The course does give the link to scope: Control Quality (is it correct?) comes before Validate Scope (is it accepted?).</p>
+</div>
+<table>
+<tr><th>Term</th><th>Plain meaning</th><th>In M3</th></tr>
+<tr><td>Quality objective</td><td>The standard the deliverables must meet</td><td>QO1 to QO8, each linked to acceptance criteria or to an objective</td></tr>
+<tr><td>Quality metric</td><td>How an objective is measured, with a target, a method, a time and an owner</td><td>QM1 to QM13</td></tr>
+<tr><td>Quality assurance</td><td>Prevents defects by checking the way the work is done</td><td>QA1 to QA8: reviews, coding standard and code review, change control, audits, lessons learned</td></tr>
+<tr><td>Quality control</td><td>Finds defects in the product by testing it against the requirements</td><td>QC1 to QC8: unit, functional, AI test set, performance, security, usability, regression, acceptance</td></tr>
+</table>
+<p>Think of assurance as the recipe and the kitchen rules, and control as tasting the dish. Both are needed, and they answer different questions: are we working the right way, and does the product work?</p>
+<div class="box here"><span class="tag">In our project: one objective followed down (M3)</span>
+<p>QO3 says the AI proposes most of the tasks a person would list, shows where each came from, and never saves a task without a person's confirmation. Its metrics are QM4 (at least 70% of the tasks on the test set) and QM5 (100% of proposals show a source sentence). The test that checks them is QC3, run at activities A14 and A23. The acceptance criteria behind them are AC4 and AC5 in M1. That is the chain from objective to metric to test to criterion.</p>
+</div>
+<h3>Defects and the rule for accepting the project</h3>
+<table>
+<tr><th>Severity</th><th>Meaning</th><th>Decision</th></tr>
+<tr><td>Critical</td><td>Data loss, a security hole or the system is down</td><td>Must be fixed before acceptance</td></tr>
+<tr><td>High</td><td>A main function fails and there is no workaround</td><td>Must be fixed before acceptance</td></tr>
+<tr><td>Medium</td><td>A function fails but a workaround exists</td><td>Fixed if time allows, otherwise written in the handover notes</td></tr>
+<tr><td>Low</td><td>A cosmetic or minor problem</td><td>Added to the backlog</td></tr>
+</table>
+<p>The project can be accepted when no critical or high defect is open, all test cases for the acceptance criteria pass and the sponsor signs. The signing step, QC8 on activity A29, is the Validate Scope step from the scope tutorial.</p>
+</section>
+
+<section>
+<h2>11. The final report and the presentation</h2>
+<div class="box def"><span class="tag">Course definition</span>
+<p>Presentation format: 10 minutes per team, then 5 minutes Q&amp;A. Every member presents a part. Maximum 10 slides. Submit slides before the session.</p>
+<p>Suggested structure: 1. Problem and project objectives. 2. Stakeholders and power/interest grid. 3. Constraints and key trade-offs. 4. Outputs, outcomes, benefits. 5. Success criteria. 6. Plan across the five process groups.</p>
+</div>
+<p>The course has no template for a final report. It does say that Close Project or Phase is the integration process in the closing group, and that its output is the final transition and the final report. The idea of integration is that scope, time, cost and quality must tell one consistent story.</p>
+<div class="box here"><span class="tag">In our project (M3 sections 5 and 6)</span>
+<p>The final integrated report has a project summary table (8 deliverables, 25 work packages, 30 activities, 86.67 days, $40,071.99), then a scope, schedule, cost and quality summary, the plan across the five process groups and the change control path. Its central table joins each deliverable D1 to D8 to its activities, finish day, cost, acceptance criteria and quality objectives. The costs in that table add up to the base cost of $34,694.36, which is the check that nothing was lost.</p>
+<p>The presentation has 10 slides in the course order, and adds slides on schedule, budget, quality and integration, because the last milestone covers them. Slides 1 to 3 go to Mohamud, 4 and 5 to Mohamed Mustafa, 6 to 8 to MohamedElghali and 9 and 10 to Nour El Deen, which satisfies "every member presents". The split is a suggestion the team can change.</p>
+</div>
+<h3>What the course rubric rewards</h3>
+<table>
+<tr><th>Criterion</th><th class="n">Marks</th><th>What a strong team shows</th></tr>
+<tr><td>Problem and objectives</td><td class="n">3</td><td>A clear problem and SMART objectives</td></tr>
+<tr><td>Stakeholder analysis</td><td class="n">3</td><td>Non-obvious stakeholders and a justified grid</td></tr>
+<tr><td>Constraints and trade-offs</td><td class="n">3</td><td>Realistic limits and one trade-off explained</td></tr>
+<tr><td>Value chain</td><td class="n">4</td><td>Outputs, outcomes and benefits kept distinct</td></tr>
+<tr><td>Process-group plan</td><td class="n">3</td><td>Correct, specific activities per group</td></tr>
+<tr><td>Delivery and Q&amp;A</td><td class="n">4</td><td>Clear, on time, everyone presents, good answers</td></tr>
+</table>
+<p>The Q&amp;A is where the course tests whether you understood your own plan. The questions it suggests are: how will you measure that benefit, who decides if scope changes, what happens if the deadline moves forward, and which stakeholder is most likely to resist. M3 has a prepared answer to each, taken from the same numbers as above.</p>
+</section>
+
+<section>
+<h2>12. Cheat sheet</h2>
+<div class="two">
+<div>
+<h3 style="margin-top:0">Formulas</h3>
+<table>
+<tr><td>PERT</td><td class="mono">(O + 4M + P) / 6</td></tr>
+<tr><td>Standard deviation</td><td class="mono">(P - O) / 6</td></tr>
+<tr><td>Forward pass</td><td class="mono">EF = ES + duration</td></tr>
+<tr><td>Backward pass</td><td class="mono">LS = LF - duration</td></tr>
+<tr><td>Float</td><td class="mono">LS - ES = LF - EF</td></tr>
+<tr><td>Schedule performance</td><td class="mono">SPI = EV / PV</td></tr>
+<tr><td>NPV</td><td class="mono">benefit x factor - cost</td></tr>
+<tr><td>Simple ROI</td><td class="mono">(benefits - cost) / cost</td></tr>
+<tr><td>Labor cost</td><td class="mono">hours x rate</td></tr>
+<tr><td>Cost baseline</td><td class="mono">base cost + contingency</td></tr>
+<tr><td>Project budget</td><td class="mono">baseline + management reserve</td></tr>
+</table>
+</div>
+<div>
+<h3 style="margin-top:0">Ways to tell similar terms apart</h3>
+<table>
+<tr><td>Output, outcome, benefit</td><td>Built, changed, worth it</td></tr>
+<tr><td>Work package, activity</td><td>Noun, verb</td></tr>
+<tr><td>Milestone</td><td>Zero duration</td></tr>
+<tr><td>Lead, lag</td><td>Overlap, wait</td></tr>
+<tr><td>Crashing, fast tracking</td><td>Adds cost, adds risk</td></tr>
+<tr><td>Duration, effort</td><td>Calendar time, person time</td></tr>
+<tr><td>Control Quality, Validate Scope</td><td>Is it correct, is it accepted</td></tr>
+<tr><td>Quality assurance, quality control</td><td>Prevent, find</td></tr>
+<tr><td>Contingency, management reserve</td><td>Known risks, unknown problems</td></tr>
+<tr><td>Charter, scope statement</td><td>High-level, detailed</td></tr>
+<tr><td>Process group, phase</td><td>Management activity, product work over time</td></tr>
+</table>
+</div>
+</div>
+
+<h3>Our project in numbers</h3>
+<table>
+<tr><th>Scope (M1)</th><th>Time (M2)</th><th>Cost (M2)</th><th>Quality (M3)</th></tr>
+<tr><td>8 deliverables<br>25 work packages<br>10 acceptance criteria<br>4 objectives</td><td>30 activities<br>7 milestones<br>58 links<br>86.67 working days<br>4 Jan to 4 May 2027<br>18 critical activities</td><td>1,256.3 hours<br>Base cost $34,694.36<br>Baseline $38,163.80<br>Budget $40,071.99</td><td>8 objectives<br>13 metrics<br>8 assurance activities<br>8 tests</td></tr>
+</table>
+
+<h3>Mistakes the course warns about</h3>
+<ul>
+<li>Calling a project "complete" when it is not "successful": completion is necessary, not sufficient.</li>
+<li>Listing the system as a benefit. It is an output.</li>
+<li>Writing a WBS as a list of tasks. It lists deliverables.</li>
+<li>Thinking the critical path is the riskiest work. It is the longest path.</li>
+<li>Compressing a non-critical activity. It saves nothing.</li>
+<li>Letting small changes skip change control. They cause scope creep and gold plating.</li>
+<li>Thinking the PM issues the charter. The sponsor issues it.</li>
+<li>Treating process groups as one-after-another phases. They overlap and repeat.</li>
+</ul>
+<p class="small">Open items for the team: name who holds roles R1 to R4 (and so who is project manager), confirm the hourly rates and reserves, open the XML in Microsoft Project, and decide the presenter split.</p>
+</section>
+
+</body>
+</html>
