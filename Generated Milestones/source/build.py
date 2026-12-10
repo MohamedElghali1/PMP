@@ -297,41 +297,131 @@ for m in mss:
     rows.append((m, A[m]["name"], d2(off), money(pv), f"{pv/base*100:.0f}%"))
 V["T_PV"] = table(["ID", "Milestone", "Working day", "Planned value (PV)", "Share of base cost"], rows, "llrrr")
 
-# ---------- SVG: Gantt ----------
+# ---------- SVG: Gantt (Microsoft Project layout) ----------
+def gantt_rows():
+    """Same order as the Microsoft Project file: 8 deliverable summaries with their activities, then the milestone summary."""
+    rows = []
+    for n in sorted(L1):
+        ia = sorted([i for i in acts_sorted if A[i]["wp"].split(".")[0] == n], key=lambda x: (A[x]["ES"], x))
+        rows.append(dict(kind="sum", key=f"{n}.0", name=f"{n}.0 {L1[n]}", es=min(A[i]["ES"] for i in ia), ef=max(A[i]["EF"] for i in ia), crit=False))
+        for i in ia:
+            rows.append(dict(kind="act", key=i, name=f"{i} {A[i]['name']}", es=A[i]["ES"], ef=A[i]["EF"], crit=A[i]["crit"]))
+    rows.append(dict(kind="sum", key="9.0", name="9.0 Schedule milestones", es=A[mss[0]]["EF"], ef=T, crit=False))
+    for m in mss:
+        rows.append(dict(kind="ms", key=m, name=f"{m} {A[m]['name']}", es=A[m]["EF"], ef=A[m]["EF"], crit=A[m]["crit"]))
+    for k, r in enumerate(rows, 1): r["row"] = k
+    return rows
+
+def mdy(d): return f"{d.month}/{d.day}/{d.strftime('%y')}"
+def wdmdy(d): return f"{d.strftime('%a')} {mdy(d)}"
+
 def gantt_svg():
-    order = sorted(topo, key=lambda x: (A[x]["ES"], x))
-    rowh, left, scale, top = 20, 330, 8.0, 56
-    W = int(left + T / 100 * scale + 40); H = top + rowh * len(order) + 40
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Arial, sans-serif" font-size="11">',
-         f'<rect width="{W}" height="{H}" fill="white"/>',
-         f'<text x="10" y="20" font-size="14" font-weight="bold">CMTS schedule: Gantt chart (working days, start {START.strftime("%d %B %Y").lstrip("0")})</text>']
-    nweeks_ = int(T // 500) + 1
+    rows = gantt_rows()
+    rid = {r["key"]: r["row"] for r in rows}
+    rowh, hdr = 16, 44
+    cols = [("ID", 26), ("Task Name", 292), ("Duration", 64), ("Start", 70), ("Finish", 70), ("Predecessors", 104)]
+    xs = [0]
+    for _, w in cols: xs.append(xs[-1] + w)
+    left = xs[-1]
+    pxw = 34.0; scale = pxw / 5
+    nweeks_ = int((T - 1) // 500) + 1
+    W = int(left + nweeks_ * pxw + 60); H = hdr + rowh * len(rows) + 30
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Arial, sans-serif" font-size="9">',
+         f'<defs><marker id="ga" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#333"/></marker></defs>',
+         f'<rect width="{W}" height="{H}" fill="white"/>']
+    # header
+    s.append(f'<rect x="0" y="0" width="{W}" height="{hdr}" fill="#f0f0f0"/>')
+    s.append(f'<line x1="0" y1="{hdr}" x2="{W}" y2="{hdr}" stroke="#777"/>')
+    for k, (nm, w) in enumerate(cols):
+        s.append(f'<text x="{xs[k] + (w/2 if k != 1 else 8)}" y="{hdr/2+4}" font-weight="bold" text-anchor="{"middle" if k != 1 else "start"}">{nm}</text>')
+        s.append(f'<line x1="{xs[k+1]}" y1="0" x2="{xs[k+1]}" y2="{hdr + rowh*len(rows)}" stroke="#bbb"/>')
+    # month header: month starts at the first working day on or after the 1st
+    months = []
+    for n in range(0, int(T // 100) + 2):
+        d = workday(n)
+        if not months or (d.year, d.month) != months[-1][0]: months.append(((d.year, d.month), n))
+    for k, (ym, n0) in enumerate(months):
+        n1 = months[k+1][1] if k + 1 < len(months) else nweeks_ * 5
+        x0 = left + n0 * pxw / 5; x1 = left + min(n1, nweeks_ * 5) * pxw / 5
+        s.append(f'<line x1="{x0:.1f}" y1="0" x2="{x0:.1f}" y2="{hdr/2}" stroke="#999"/>')
+        s.append(f'<text x="{(x0+x1)/2:.1f}" y="{hdr/4+4}" text-anchor="middle">{dt.date(ym[0], ym[1], 1).strftime("%B %Y")}</text>')
+    s.append(f'<line x1="{left}" y1="{hdr/2}" x2="{W}" y2="{hdr/2}" stroke="#bbb"/>')
     for w in range(nweeks_ + 1):
-        x = left + w * 5 * scale
-        s.append(f'<line x1="{x}" y1="{top-14}" x2="{x}" y2="{top + rowh*len(order)}" stroke="#dddddd"/>')
+        x = left + w * pxw
+        s.append(f'<line x1="{x}" y1="{hdr/2}" x2="{x}" y2="{hdr + rowh*len(rows)}" stroke="#d6d6d6"/>')
         if w < nweeks_:
-            s.append(f'<text x="{x+2}" y="{top-18}" font-size="9" fill="#555">W{w+1}</text>')
-    for k, i in enumerate(order):
-        a = A[i]; y = top + k * rowh
-        if k % 2 == 0:
-            s.append(f'<rect x="0" y="{y}" width="{W}" height="{rowh}" fill="#f7f7f7"/>')
-        label = f'{i} {a["name"]}'
-        if len(label) > 52: label = label[:50] + "..."
-        s.append(f'<text x="8" y="{y+14}" fill="{"#a32020" if a["crit"] else "#222"}">{escape(label)}</text>')
-        x0 = left + a["ES"] / 100 * scale; w_ = a["d"] / 100 * scale
-        if a["ms"]:
-            cx = left + a["EF"] / 100 * scale; cy = y + rowh / 2
-            s.append(f'<polygon points="{cx},{cy-7} {cx+7},{cy} {cx},{cy+7} {cx-7},{cy}" fill="#111"/>')
+            s.append(f'<text x="{x+pxw/2}" y="{hdr-7}" text-anchor="middle">W{w+1}</text>')
+    # rows
+    ymid = lambda r: hdr + (r["row"] - 1) * rowh + rowh / 2
+    for r in rows:
+        y = hdr + (r["row"] - 1) * rowh
+        s.append(f'<line x1="0" y1="{y+rowh}" x2="{W}" y2="{y+rowh}" stroke="#e4e4e4"/>')
+        bold = ' font-weight="bold"' if r["kind"] == "sum" else ""
+        indent = 6 if r["kind"] == "sum" else 18
+        nm = r["name"] if len(r["name"]) <= 58 else r["name"][:56] + "..."
+        s.append(f'<text x="{xs[0]+13}" y="{y+11}" text-anchor="middle">{r["row"]}</text>')
+        s.append(f'<text x="{xs[1]+indent}" y="{y+11}"{bold}>{escape(nm)}</text>')
+        dur = (r["ef"] - r["es"]) / 100
+        dtxt = "0 days" if r["kind"] == "ms" else f"{dur:.2f} days".replace(".00 days", " days")
+        s.append(f'<text x="{xs[3]-6}" y="{y+11}" text-anchor="end"{bold}>{dtxt}</text>')
+        st = clock(r["es"], False)[0] if r["kind"] != "ms" else clock(r["ef"], True)[0]
+        fi = clock(r["ef"], True)[0]
+        s.append(f'<text x="{xs[3]+5}" y="{y+11}"{bold}>{wdmdy(st)}</text>')
+        s.append(f'<text x="{xs[4]+5}" y="{y+11}"{bold}>{wdmdy(fi)}</text>')
+        if r["kind"] != "sum":
+            ps = []
+            for (p, t, lag, cat) in A[r["key"]]["preds"]:
+                tx = "" if t == "FS" else t
+                lg = "" if lag == 0 else (f"{lag:+d} d" if lag == int(lag) else f"{lag:+g} d")
+                if t == "FS" and lag: tx = "FS"
+                ps.append(f"{rid[p]}{tx}{lg}")
+            s.append(f'<text x="{xs[5]+5}" y="{y+11}">{",".join(ps)}</text>')
+    # bars
+    X = lambda off: left + off / 100 * scale
+    for r in rows:
+        yc = ymid(r)
+        if r["kind"] == "sum":
+            x0, x1 = X(r["es"]), X(r["ef"])
+            s.append(f'<rect x="{x0:.1f}" y="{yc-5}" width="{x1-x0:.1f}" height="5" fill="#000"/>')
+            s.append(f'<polygon points="{x0:.1f},{yc} {x0+5:.1f},{yc} {x0:.1f},{yc+5}" fill="#000"/>')
+            s.append(f'<polygon points="{x1:.1f},{yc} {x1-5:.1f},{yc} {x1:.1f},{yc+5}" fill="#000"/>')
+        elif r["kind"] == "ms":
+            cx = X(r["ef"])
+            s.append(f'<polygon points="{cx:.1f},{yc-6} {cx+6:.1f},{yc} {cx:.1f},{yc+6} {cx-6:.1f},{yc}" fill="#000"/>')
+            s.append(f'<text x="{cx+9:.1f}" y="{yc+3}">{mdy(clock(r["ef"], True)[0])}</text>')
         else:
-            col = "#c0392b" if a["crit"] else "#2e6da4"
-            s.append(f'<rect x="{x0:.1f}" y="{y+4}" width="{w_:.1f}" height="{rowh-8}" fill="{col}"/>')
-            if a["float"] > 0:
-                s.append(f'<rect x="{x0+w_:.1f}" y="{y+8}" width="{a["float"]/100*scale:.1f}" height="{rowh-16}" fill="#bbbbbb"/>')
-    ly = top + rowh * len(order) + 18
-    s.append(f'<rect x="10" y="{ly-9}" width="14" height="9" fill="#c0392b"/><text x="30" y="{ly}">Critical activity</text>')
-    s.append(f'<rect x="130" y="{ly-9}" width="14" height="9" fill="#2e6da4"/><text x="150" y="{ly}">Non-critical activity</text>')
-    s.append(f'<rect x="270" y="{ly-7}" width="14" height="5" fill="#bbbbbb"/><text x="290" y="{ly}">Total float</text>')
-    s.append(f'<polygon points="372,{ly-9} 379,{ly-4} 372,{ly+1} 365,{ly-4}" fill="#111"/><text x="386" y="{ly}">Milestone</text>')
+            x0, x1 = X(r["es"]), X(r["ef"])
+            fill = "#000" if r["crit"] else "#fff"
+            s.append(f'<rect x="{x0:.1f}" y="{yc-4.5}" width="{x1-x0:.1f}" height="9" fill="{fill}" stroke="#000" stroke-width="1"/>')
+    # links
+    rmap = {r["key"]: r for r in rows}
+    def ends(r):
+        if r["kind"] == "ms": return X(r["ef"]) - 6, X(r["ef"]) + 6
+        return X(r["es"]), X(r["ef"])
+    for r in rows:
+        if r["kind"] == "sum": continue
+        for (p, t, lag, cat) in A[r["key"]]["preds"]:
+            q = rmap[p]
+            ps_, pe_ = ends(q); ss_, se_ = ends(r)
+            yp, ys = ymid(q), ymid(r)
+            ym = yp + rowh / 2 if ys > yp else yp - rowh / 2
+            if t == "FS":
+                if ss_ >= pe_ + 9:
+                    pts = [(pe_, yp), (pe_ + 5, yp), (pe_ + 5, ys), (ss_, ys)]
+                else:
+                    pts = [(pe_, yp), (pe_ + 5, yp), (pe_ + 5, ym), (ss_ - 6, ym), (ss_ - 6, ys), (ss_, ys)]
+            elif t == "SS":
+                pts = [(ps_, yp), (min(ps_, ss_) - 6, yp), (min(ps_, ss_) - 6, ys), (ss_, ys)]
+            else:  # FF
+                xr = max(pe_, se_) + 6
+                pts = [(pe_, yp), (xr, yp), (xr, ys), (se_, ys)]
+            s.append('<polyline points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in pts) + '" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ga)"/>')
+    ly = hdr + rowh * len(rows) + 18
+    s.append(f'<rect x="8" y="{ly-9}" width="22" height="9" fill="#000" stroke="#000"/><text x="36" y="{ly-1}">Critical activity</text>')
+    s.append(f'<rect x="120" y="{ly-9}" width="22" height="9" fill="#fff" stroke="#000"/><text x="148" y="{ly-1}">Non-critical activity</text>')
+    s.append(f'<rect x="262" y="{ly-6}" width="22" height="5" fill="#000"/><text x="290" y="{ly-1}">Deliverable summary</text>')
+    s.append(f'<polygon points="410,{ly-9} 416,{ly-4} 410,{ly+1} 404,{ly-4}" fill="#000"/><text x="422" y="{ly-1}">Milestone</text>')
+    s.append(f'<text x="490" y="{ly-1}">Arrows are the dependencies (FS unless marked SS or FF). Dates assume a Monday 4 January 2027 start with no holidays.</text>')
     s.append("</svg>")
     return "\n".join(s)
 (OUT / "Milestone_2_Gantt_Chart.svg").write_text(gantt_svg(), encoding="utf-8")
