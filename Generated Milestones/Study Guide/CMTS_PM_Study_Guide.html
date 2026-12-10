@@ -331,12 +331,12 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 
 <h3>Duration estimates and PERT</h3>
 <div class="box def"><span class="tag">Course definition</span>
-<div class="formula">PERT = (O + 4M + P) / 6<br>SD = (P - O) / 6</div>
+<div class="formula">PERT = (O + 4M + P) / 6<br>SD = (P - O) / 6<br>Variance = SD x SD</div>
 <p>O is the optimistic, M the most likely and P the pessimistic estimate. Duration is not effort: effort is person-days of work, duration is calendar time. 10 person-days by 2 people can take 5 days.</p>
 </div>
 <p>Why three numbers? Because one number hides the uncertainty. The weighted average gives the expected duration, and the standard deviation shows how wide the doubt is. In the course example, venue booking has O = 4, M = 7, P = 16, so PERT = (4 + 28 + 16) / 6 = 8 days and SD = (16 - 4) / 6 = 2 days. There is about a 68% chance of finishing in 8 plus or minus 2 days.</p>
 <div class="box here"><span class="tag">In our project (M2 section 3)</span>
-<p>A13 has O = 8, M = 10, P = 16. PERT = (8 + 4 x 10 + 16) / 6 = 64 / 6, which rounds to 11 days, and SD = (16 - 8) / 6 = 8 / 6, which rounds to 1 day. It has the widest range of all activities, because nobody knows how well the AI performs until it meets real transcripts. The effort and duration difference is visible in A02: it lasts 6 days, but R1 works full time and R2 half time, so the effort is 72 hours. The 30 expected durations add up to 149 days, but the project is 85 days, because activities run in parallel.</p>
+<p>A13 has O = 8, M = 10, P = 16. PERT = (8 + 4 x 10 + 16) / 6 = 64 / 6, which rounds to 11 days, and SD = (16 - 8) / 6 = 8 / 6, which rounds to 1 day. The variance is (8 / 6) x (8 / 6) = 64 / 36, which rounds to 2. All durations, SDs and variances in M2 are whole numbers, so 0 means less than half. It has the widest range of all activities, because nobody knows how well the AI performs until it meets real transcripts. The effort and duration difference is visible in A02: it lasts 6 days, but R1 works full time and R2 half time, so the effort is 72 hours. The 30 expected durations add up to 149 days, but the project is 85 days, because activities run in parallel.</p>
 </div>
 </section>
 
@@ -360,7 +360,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <div class="box here"><span class="tag">In our project (M2 sections 2, 4 and 5)</span>
 <p>The same method on 30 activities and 7 milestones gives a project of 85 working days, finishing on Friday 30 April 2027. Seventeen of the 30 activities are critical. A07 (design the user interface) is critical: ES 15, EF 23, LS 15, LF 23, float 0. A13 has 4 days of float, so a delay of up to four days there does not move the end date.</p>
 <p>The smallest float on a non-critical activity is A04 at 1 day. The reason is visible in the numbers. A03 and A04 both feed milestone SM2. A03 finishes at 13 and A04 at 12, so A04 can slip by one day before it becomes the later of the two. The schedule has little slack, and M2 says so.</p>
-<p>The Gantt chart (an SVG in the milestone folder) shows each activity as a bar on a working-day scale: black bars are critical and white bars are not, as in Microsoft Project. The same schedule is saved as a Microsoft Project XML file (30 activities, 7 milestones, 4 resources, 38 assignments, 57 links). The team should open it once in Microsoft Project and check that the finish date is 30 April 2027.</p>
+<p>The network diagram (SVG files in the milestone folder, four parts) is drawn as in the course exercise: one box per activity with its ID, duration and name, and FS arrows. It has no ES or EF, because those are in the M2 section 5 table. Thick boxes and arrows are the critical path, and there is only one. The Gantt chart (an SVG in the milestone folder) shows each activity as a bar on a working-day scale: black bars are critical and white bars are not, as in Microsoft Project. The same schedule is saved as a Microsoft Project XML file (30 activities, 7 milestones, 4 resources, 38 assignments, 57 links). The team should open it once in Microsoft Project and check that the finish date is 30 April 2027.</p>
 </div>
 
 <h3>Compression and control</h3>
@@ -389,10 +389,10 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <tr><td>Management reserve</td><td>5% of the cost baseline, for unknown problems, controlled by the sponsor</td><td class="n">$1,878</td></tr>
 <tr><td>Project budget</td><td>Cost baseline plus management reserve</td><td class="n">$39,440</td></tr>
 </table>
-<div class="box here"><span class="tag">In our project: the cost of A13 worked by hand (M2 sections 6 and 7)</span>
+<div class="box here"><span class="tag">In our project: the cost of A13 worked by hand (M2 sections 6 to 8)</span>
 <p>The expected duration is 11 days. At 8 hours a day that is 88 hours for R4. At $28 an hour the labor is $2,464. Add the $120 of AI service use and the activity costs $2,584, which is the figure shown for sub-deliverable 4.2. Cost is shown down to level 2, because an activity is estimated for all of its work packages together.</p>
 <p>The whole cost is then grouped by the WBS, because the WBS is how the scope is organised. Deliverable 8.0 (testing, deployment and training) is the largest share at 21%, and 6.0 (materials, workers and budget tracking) is the smallest at 8%. Hours come from the durations, so a change in an estimate in M2 section 3 changes the hours, the costs and the budget together. R3 is the busiest role at an average load of 58%, and no role is assigned more than 100% of its time at any point.</p>
-<p>Reserves are not spread across the schedule, because they are spent only if a risk happens. The planned value at each milestone is the cumulative planned cost of the work scheduled up to that day.</p>
+<p>Reserves are not spread across the schedule, because they are spent only if a risk happens. M2 section 8 spreads the base cost over the working days in four-week periods (26% by week 4, 53% by week 8, 95% by week 16). The planned value at each milestone is the cumulative planned cost of the work scheduled up to that day: $720 at SM1, $5,328 at SM2, $14,793 at SM4 and $34,147 at SM7.</p>
 </div>
 <p class="small">The hourly rates, the 10% and 5% reserves and the assignment of R1 to R4 to named team members are planning assumptions. The sponsor confirms them when approving the baseline.</p>
 </section>
