@@ -23,8 +23,6 @@
 <text x="976.2" y="15.0" text-anchor="middle">March 2027</text>
 <line x1="1054.4" y1="0" x2="1054.4" y2="22.0" stroke="#000" stroke-width="0.5"/>
 <text x="1129.2" y="15.0" text-anchor="middle">April 2027</text>
-<line x1="1204.0" y1="0" x2="1204.0" y2="22.0" stroke="#000" stroke-width="0.5"/>
-<text x="1204.0" y="15.0" text-anchor="middle">May 2027</text>
 <line x1="626" y1="22.0" x2="1264" y2="22.0" stroke="#000" stroke-width="0.5"/>
 <line x1="626.0" y1="22.0" x2="626.0" y2="780" stroke="#000" stroke-width="0.4" stroke-dasharray="1 3"/>
 <text x="643.0" y="37" text-anchor="middle">W1</text>
@@ -323,7 +321,7 @@
 <text x="13" y="663" text-anchor="middle">39</text>
 <text x="32" y="663" font-weight="bold">Schedule milestones</text>
 <text x="376" y="663" text-anchor="end" font-weight="bold">82 days</text>
-<text x="387" y="663" font-weight="bold">Thu 1/7/27</text>
+<text x="387" y="663" font-weight="bold">Wed 1/6/27</text>
 <text x="457" y="663" font-weight="bold">Fri 4/30/27</text>
 <line x1="0" y1="684" x2="1264" y2="684" stroke="#000" stroke-width="0.3" stroke-dasharray="1 3"/>
 <text x="13" y="679" text-anchor="middle">40</text>

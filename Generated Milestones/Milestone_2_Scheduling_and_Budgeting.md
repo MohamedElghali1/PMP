@@ -6,9 +6,9 @@ Project Management, term 5. Topic: time and cost management.
 
 Team: Mohamud Abdi Hassan (241007967), Mohamed Mustafa Fathi (241014370), MohamedElghali Elrasheed (241012821), Nour El Deen Mahmoud said (241005501)
 
-The schedule follows the course time management tutorial (activities, dependencies, PERT, CPM, Gantt). Resource estimation, cost breakdown and the project budget follow PMBOK basics. Everything in this document comes from the WBS in Milestone 1.
+The scheduled work traces to the approved Milestone 1 WBS. This milestone uses the [Week 8 Time Management tutorial](../Course%20Content/week8_time_tutorial.pdf) for the schedule and the [Week 8 Cost Management tutorial](../Course%20Content/week8_cost_tutorial.pdf) for estimating, reserves and earned value.
 
-Time is counted in working days. The calendar is Monday to Friday, eight hours a day, with no holidays, and Day 0 is 4 January 2027. Durations are the expected PERT values rounded to the nearest whole working day, and the schedule, the critical path and the costs all use these same numbers. The schedule is also saved as a Microsoft Project file, `Milestone_2_Schedule_MSProject.xml`, with 30 activities, 7 milestones, 4 resources, 38 assignments and 57 links.
+Time is counted in working days. The calendar is Monday to Friday, eight hours a day, with no holidays, and Day 0 is 4 January 2027. Durations are the expected PERT values rounded to the nearest whole working day, and the schedule, the critical path and the costs all use these same numbers. The schedule is also saved as a Microsoft Project file, `Milestone_2_Schedule_MSProject.xml`, with 30 activities, 7 milestones, 4 resources, 38 assignments and 57 links. Native Microsoft Project import remains unverified.
 
 ## 1. Activity list
 
@@ -59,16 +59,29 @@ The milestones are points in time with no work of their own. Each one is reached
 | SM6 | System deployed | A26 | 4.1.1, 4.1.2 |
 | SM7 | Project closed | A29, A30 | 4.1.1, 4.1.2, 5.1.2 |
 
+The same activity may produce several outputs. A02 gathers interview evidence for the requirements baseline and A04 writes it up. A25 covers corrections and retesting in one estimate. A29 covers the demonstration and quality-evidence review, sponsor validation and signed acceptance, and then handover acknowledgment. Its planned two days assume sponsor availability. As documented in Milestone 1, D1's scheduled work finishes with A30 on day 83 (28 Apr 2027), when the integrated report and slides are prepared. Signed acceptance and closure evidence are due at SM7 on day 85 (30 Apr 2027).
+
+| WBS | Responsibility | Existing estimate or basis | Planning limitation |
+|---|---|---|---|
+| 2.2.3 | Initial risks and responses | A01 includes documenting the charter's summary risks. A05 covers the schedule and cost baseline and is the candidate for detailed risk planning. | Effort for the risk register, owners and response plan within A05 is unconfirmed. |
+| 3.8.1 | Assurance evidence | A06 covers quality and initial test planning. A29 includes the handover quality-evidence review. | QA1 to QA5 trace requirements and design reviews, peer review and unit-test evidence to activities. The effort for these reviews and checks beyond the work identified here remains unconfirmed. Sponsor and user availability is a scheduling assumption. |
+| 4.1.1 | Status reporting | A05 prepares the baselines and A30 prepares the final integrated report. | QA7 and QM12 define recurring status and SPI checks. SM1 to SM7 are zero-duration gates, and recurring reporting labor has no identified estimate. |
+| 4.1.2 | Risk reviews and corrective actions | Milestone reviews identify when risks are checked. | Recurring review and follow-through labor is unconfirmed. Estimate any risk-triggered response when authorized. |
+| 4.1.3 | Change decision record | QA6 and the change process define the responsibility. | Routine impact assessments and change decisions have no identified effort estimate. |
+| 5.1.2 | Closure archive and lessons | A29 covers acceptance and handover records. A30 covers the final report, and QA8 links lessons to A29 and A30. | Effort for the full archive, lessons record and closure confirmation is unconfirmed. |
+| 5.2.2 | Team presentation and slides | A30 covers slide preparation. | Live delivery timing follows the course schedule. Confirm the session date and team delivery effort separately. |
+
+Shared activity estimates are charged once. A WBS link or review gate alone provides no labor allowance.
+
 ## 2. Activity dependencies
 
 The project has 57 logical links: 55 finish-to-start (FS), 1 start-to-start (SS) and 1 finish-to-finish (FF). By kind, 50 are mandatory (required by the nature of the work), 4 are discretionary (the team's preferred order) and 3 are external (they wait on the sponsor).
 
-Three links carry a lead or a lag:
+A01 is scheduled to obtain sponsor sign-off at SM1 without a separate wait. A03 and A04 each have a two-working-day sponsor review lag into SM2. These review windows overlap. Confirm that the sponsor can review both documents in the available window. A05 and A06 can draft from the completed inputs before SM2. The plan assumes that the approved scope is reconciled and both plans are ready before A10. SM3 and SM4 are the design and platform readiness gates.
 
-- A03 to SM2 and A04 to SM2 have a lag of 2 working days. The sponsor needs two days to review the scope statement and the requirements document before they count as approved. This is an external dependency.
-- A21 starts 2 working days before A20 finishes (FS with a lead of 2). The review and approval screens can be started while the last report functions are being finished.
+A17–A19 can develop their registers, ledger and task links after SM4 if the A08 architecture provides an agreed task identifier and interface. The plan assumes test fixtures can stand in for live task assignment during development. A23 verifies the integrated links after the build. The interface, fixture and test readiness are planning assumptions to confirm.
 
-Two links are not FS. A27 (user manual) can start when A20 starts (SS) and cannot finish before A25 finishes (FF).
+A21 has a two-working-day lead into its start (A20 → A21, FS −2 days). The overlap assumes the draft-report format and interface are stable while the rest of A20 finishes. A27 can start after A20 starts (SS, zero lag) and cannot finish before A25 finishes (FF, zero lag). The FF link drives the manual's early placement, days 71–77. Confirm how same-day fixes are reflected in the issued manual before training.
 
 | Activity | Predecessor | Type | Lead or lag | Kind |
 |---|---|---|---|---|
@@ -130,7 +143,7 @@ Two links are not FS. A27 (user manual) can start when A20 starts (SS) and canno
 | SM7 | A29 | FS | none | Mandatory |
 | SM7 | A30 | FS | none | Mandatory |
 
-The network diagram has 4 parts, two on each page, because the chain is long. Each box shows the ID, the duration in working days and the name of the activity or milestone. A line is a finish-to-start link unless it carries a label (SS, FF, or a lag or lead). A label such as "from A14, SM4" marks links that come from another part, and "to A15" marks links that go to another part. Boxes with a thick border and thick lines are on the critical path. The start and finish values for each box are in the critical path table in section 5.
+The network uses 4 activity-on-node parts, two per page. Boxes give the ID, name and duration in working days. Unlabeled links are FS with zero lag. Labels marked "from" and "to" connect the parts. Thick lines and bold continuation labels trace driving links on the critical path. The CPM calculations are in section 5.
 
 ![Network diagram, part 1](Milestone_2_Network_Diagram_Part1.svg)
 
@@ -146,44 +159,44 @@ Each activity has three estimates in working days: optimistic (O), most likely (
 
 `Variance = SD x SD`
 
-For A13 (the AI task extraction service), O = 8, M = 10 and P = 16, so the expected duration is (8 + 4 x 10 + 16) / 6 = 64 / 6, which rounds to 11 days and the SD is (16 - 8) / 6 = 8 / 6, which rounds to 1 day, and the variance is (8 / 6) x (8 / 6) = 64 / 36, which rounds to 2. SD and variance are rounded to whole numbers, so 0 means less than half a day or less than half a day squared. The AI service is the activity with the widest range, since its quality cannot be known before the team tests it on the sample transcripts.
+A13 has the widest range because extraction quality depends on tests with the sample transcripts. Its 8/10/16 estimates give 10.67 expected and 11 scheduled working days. Its SD is 1.33 days and variance is 1.78 days², calculated from the exact SD of 8/6. Expected duration, SD and variance are displayed to two decimals. The scheduled duration is the approved whole-day value used for CPM, resources and cost.
 
-Duration is calendar time and effort is person-hours. A02 lasts 6 days, but R1 works on it full time and R2 half time, so its effort is 72 hours.
+Duration is elapsed working time. Effort is measured in person-hours. A02 lasts 6 days, but R1 works on it full time and R2 half time, so its effort is 72 hours.
 
-| ID | Optimistic (O) | Most likely (M) | Pessimistic (P) | Expected (PERT) | SD | Variance |
-|---|---:|---:|---:|---:|---:|---:|
-| A01 | 2 | 3 | 4 | 3 | 0 | 0 |
-| A02 | 4 | 5 | 9 | 6 | 1 | 1 |
-| A03 | 3 | 4 | 6 | 4 | 0 | 0 |
-| A04 | 2 | 3 | 5 | 3 | 0 | 0 |
-| A05 | 4 | 5 | 7 | 5 | 0 | 0 |
-| A06 | 2 | 3 | 4 | 3 | 0 | 0 |
-| A07 | 6 | 8 | 12 | 8 | 1 | 1 |
-| A08 | 5 | 6 | 8 | 6 | 0 | 0 |
-| A09 | 2 | 3 | 5 | 3 | 0 | 0 |
-| A10 | 5 | 6 | 9 | 6 | 1 | 0 |
-| A11 | 4 | 5 | 7 | 5 | 0 | 0 |
-| A12 | 3 | 4 | 6 | 4 | 0 | 0 |
-| A13 | 8 | 10 | 16 | 11 | 1 | 2 |
-| A14 | 4 | 5 | 7 | 5 | 0 | 0 |
-| A15 | 5 | 6 | 8 | 6 | 0 | 0 |
-| A16 | 6 | 8 | 12 | 8 | 1 | 1 |
-| A17 | 3 | 4 | 6 | 4 | 0 | 0 |
-| A18 | 3 | 4 | 6 | 4 | 0 | 0 |
-| A19 | 3 | 4 | 6 | 4 | 0 | 0 |
-| A20 | 5 | 6 | 9 | 6 | 1 | 0 |
-| A21 | 4 | 5 | 7 | 5 | 0 | 0 |
-| A22 | 4 | 5 | 7 | 5 | 0 | 0 |
-| A23 | 5 | 6 | 9 | 6 | 1 | 0 |
-| A24 | 3 | 4 | 6 | 4 | 0 | 0 |
-| A25 | 3 | 4 | 8 | 5 | 1 | 1 |
-| A26 | 2 | 3 | 4 | 3 | 0 | 0 |
-| A27 | 4 | 6 | 8 | 6 | 1 | 0 |
-| A28 | 2 | 3 | 4 | 3 | 0 | 0 |
-| A29 | 1 | 2 | 3 | 2 | 0 | 0 |
-| A30 | 5 | 6 | 8 | 6 | 0 | 0 |
+| ID | Optimistic (O) | Most likely (M) | Pessimistic (P) | Expected (PERT) | Scheduled | SD (days) | Variance (days²) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A01 | 2 | 3 | 4 | 3.00 | 3 | 0.33 | 0.11 |
+| A02 | 4 | 5 | 9 | 5.50 | 6 | 0.83 | 0.69 |
+| A03 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0.25 |
+| A04 | 2 | 3 | 5 | 3.17 | 3 | 0.50 | 0.25 |
+| A05 | 4 | 5 | 7 | 5.17 | 5 | 0.50 | 0.25 |
+| A06 | 2 | 3 | 4 | 3.00 | 3 | 0.33 | 0.11 |
+| A07 | 6 | 8 | 12 | 8.33 | 8 | 1.00 | 1.00 |
+| A08 | 5 | 6 | 8 | 6.17 | 6 | 0.50 | 0.25 |
+| A09 | 2 | 3 | 5 | 3.17 | 3 | 0.50 | 0.25 |
+| A10 | 5 | 6 | 9 | 6.33 | 6 | 0.67 | 0.44 |
+| A11 | 4 | 5 | 7 | 5.17 | 5 | 0.50 | 0.25 |
+| A12 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0.25 |
+| A13 | 8 | 10 | 16 | 10.67 | 11 | 1.33 | 1.78 |
+| A14 | 4 | 5 | 7 | 5.17 | 5 | 0.50 | 0.25 |
+| A15 | 5 | 6 | 8 | 6.17 | 6 | 0.50 | 0.25 |
+| A16 | 6 | 8 | 12 | 8.33 | 8 | 1.00 | 1.00 |
+| A17 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0.25 |
+| A18 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0.25 |
+| A19 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0.25 |
+| A20 | 5 | 6 | 9 | 6.33 | 6 | 0.67 | 0.44 |
+| A21 | 4 | 5 | 7 | 5.17 | 5 | 0.50 | 0.25 |
+| A22 | 4 | 5 | 7 | 5.17 | 5 | 0.50 | 0.25 |
+| A23 | 5 | 6 | 9 | 6.33 | 6 | 0.67 | 0.44 |
+| A24 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0.25 |
+| A25 | 3 | 4 | 8 | 4.50 | 5 | 0.83 | 0.69 |
+| A26 | 2 | 3 | 4 | 3.00 | 3 | 0.33 | 0.11 |
+| A27 | 4 | 6 | 8 | 6.00 | 6 | 0.67 | 0.44 |
+| A28 | 2 | 3 | 4 | 3.00 | 3 | 0.33 | 0.11 |
+| A29 | 1 | 2 | 3 | 2.00 | 2 | 0.33 | 0.11 |
+| A30 | 5 | 6 | 8 | 6.17 | 6 | 0.50 | 0.25 |
 
-The expected durations of the 30 activities add up to 149 days. The project is shorter than that (85 days) because activities run in parallel.
+The exact PERT estimates total 152.00 working days. The scheduled durations total 149 working days. Parallel work and the approved dependencies give a project duration of 85 working days.
 
 ## 4. Gantt chart
 
@@ -237,9 +250,9 @@ The project starts on 4 January 2027 and finishes on Friday 30 April 2027, which
 
 The critical path is the longest path through the network, and it sets the shortest possible project duration. The calculation uses the course method.
 
-Forward pass (earliest dates): the first activity has ES = 0, `EF = ES + duration`, and ES is the largest EF of the predecessors, adjusted for any lag, lead or link type.
+In the forward pass, the project starts at day 0 and EF equals ES plus duration. Determine ES from the largest start bound across predecessor relationships. An FS link uses the predecessor finish, an SS link uses the predecessor start, and an FF link uses the predecessor finish minus the successor duration. Apply the signed lag to each bound.
 
-Backward pass (latest dates): the last activity has LF equal to the project end, `LS = LF - duration`, and LF is the smallest LS of the successors, adjusted in the same way.
+In the backward pass, start with the project finish and apply the tightest bound from each successor relationship to determine LS. LF equals LS plus duration.
 
 Total float is `LS - ES`. Critical activities have zero float.
 
@@ -285,7 +298,7 @@ Total float is `LS - ES`. Critical activities have zero float.
 
 The critical path is A01, SM1, A02, A03, SM2, A07, SM3, A10, A11, SM4, A12, A14, A15, A16, A20, A21, SM5, A23, A25, A26, SM6, A28, A29 and SM7. The project duration is 85 working days, so the finish date is Friday 30 April 2027. Of the 30 activities, 17 are critical.
 
-A delay of one day on any critical activity moves the end date by one day. The 13 non-critical activities have float, and the smallest is 1 day (A04), so even they need watching.
+Under the current logic, a one-working-day delay to a driving event on the critical path moves project completion one working day later. The 13 non-critical activities have float, and the smallest is 1 day (A04), so even they need watching.
 
 | ID | Activity | Total float (days) |
 |---|---|---:|
@@ -303,13 +316,11 @@ A delay of one day on any critical activity moves the end date by one day. The 1
 | A19 | Build budget tracking | 15 |
 | A18 | Build the worker register and assignment | 19 |
 
-A27 can slip by up to 3 days without moving the end date, because the FF link to A25 sets when it must finish.
+A27 has 3 working days of total float. The FF link to A25 sets its earliest allowed finish. A28 and the remaining network constrain its latest finish.
 
 ## 6. Resource estimation
 
-This section follows PMBOK basics. The course files do not cover resource estimation.
-
-The project needs four people, one for each role, plus four non-labor items. The team names which member holds which role. The hourly rates are planning assumptions for a team of this size, and the sponsor confirms them when approving the baseline. Hours come from the duration of each activity (8 hours a day) multiplied by the share of time the role spends on it.
+The four team members are available full-time, giving 2,720 available hours over the schedule. CMTS is charged only for assigned project hours at the approved planning rates. Assigned effort is duration in working days multiplied by eight hours and the role’s assignment percentage. The assigned effort of 1,236 hours represents 45.44% of available capacity. Unassigned capacity is excluded from project labor cost and provides no estimate for the open responsibilities in section 1.
 
 | Role | Title | Rate per hour | Hours | Labor cost | Average load over the project |
 |---|---|---:|---:|---:|---:|
@@ -319,7 +330,7 @@ The project needs four people, one for each role, plus four non-labor items. The
 | R4 | AI and integration developer | $28 | 268 | $7,504 | 39% |
 |  | Total |  | 1,236 | $33,832 |  |
 
-At no point in the early schedule is a role assigned more than 100% of its time, so the schedule needs no resource levelling. R3 is the busiest role.
+Summing assignment units for each role on each scheduled working day gives a maximum of 100%. R3 has the highest average utilization. This check covers the scheduled activities. Additional or moved work requires a new capacity check.
 
 The total effort is 1,236 hours.
 
@@ -367,7 +378,17 @@ Non-labor resources:
 
 ## 7. Cost breakdown
 
-This section follows PMBOK basics, using bottom-up estimating. The cost of an activity is its labor (hours multiplied by the hourly rate of each assigned role) plus its non-labor cost. The base cost of the project is $34,147: $33,832 labor and $315 non-labor.
+The Week 8 Cost Management tutorial distinguishes direct and indirect costs from fixed and variable costs. CMTS uses activity-level bottom-up estimates with WBS traceability. Each activity’s cost combines assigned hours at the role rates and applicable non-labor items. Base cost is $34,147, including $33,832 labor and $315 non-labor.
+
+| Cost item | Direct or indirect | Fixed or variable for the plan |
+|---|---|---|
+| Assigned team labor | Direct | Variable with assigned project hours. |
+| Hosting | Direct | Fixed for the assumed five months at $25 per month. Confirm the billing term, since added months vary the total. |
+| Domain and SSL | Direct | Fixed at $20 for the assumed purchase term. |
+| AI service usage | Direct | Variable with usage if billed per use. The $120 allowance is a planning assumption without confirmed volumes or pricing. |
+| Usability testing refreshments | Direct | Variable by participant at the assumed $10 for each of five participants. |
+
+The approved estimate assigns no indirect costs.
 
 Cost by deliverable family. Each activity is charged to one family.
 
@@ -418,12 +439,21 @@ Cost by activity, with all linked work packages shown. Shared amounts for A25 an
 | A29 | 4.2.6, 5.1.1, 5.1.2 | $464 |  | $464 |
 | A30 | 5.1.2, 5.2.1, 5.2.2 | $1,296 |  | $1,296 |
 
+### Three-point cost uncertainty
+
+These examples use the existing O/M/P durations as effort proxies at unchanged assignment units and rates. A13 uses R4 at $224 per working day with the $120 AI allowance held constant. A25 uses R2, R3 and R4 at 50% each, totaling $320 per working day. The expected scenario cost uses `(O + 4M + P) / 6`. These are shared activity-level scenarios linked to the listed packages. Each approved activity estimate remains in the budget once.
+
+| Activity | WBS link | Optimistic | Most likely | Pessimistic | Expected | Approved cost |
+|---|---|---:|---:|---:|---:|---:|
+| A13 | 3.4.2 | $1,912 | $2,360 | $3,704 | $2,509.33 | $2,584 |
+| A25 | 3.8.2, 4.2.5 | $960 | $1,280 | $2,560 | $1,440.00 | $1,600 |
+
 ## 8. Project budget
 
-This section follows PMBOK basics. The budget starts from the base cost and adds two reserves.
+The approved budget follows the reserve structure in the Week 8 Cost Management tutorial.
 
-- The contingency reserve is 10% of the base cost. It covers the risks listed in the charter that the team can already name.
-- The management reserve is 5% of the cost baseline. It covers unknown problems, and the sponsor controls it.
+- The contingency reserve is 10% of the base cost, rounded to the nearest dollar. It remains undistributed until a response to an identified risk is authorized under the risk plan.
+- The management reserve is 5% of the cost baseline, rounded to the nearest dollar. The sponsor controls it for unforeseen work through change control.
 
 The cost baseline is the base cost plus the contingency reserve. The project budget is the cost baseline plus the management reserve.
 
@@ -437,7 +467,7 @@ The cost baseline is the base cost plus the contingency reserve. The project bud
 | Management reserve (5% of cost baseline) | $1,878 |
 | Project budget | $39,440 |
 
-The planned cost of the activities is spread over the working days of each activity, as in the table below. Reserves are not spread, because they are spent only when a risk happens.
+The current time-phased profile distributes the $34,147 activity budget over scheduled working days. Adding the $3,415 undistributed contingency yields the approved $37,562 cost baseline, or budget at completion (BAC). The $1,878 management reserve sits outside BAC and brings total funding to $39,440. The profile below covers distributed work and leaves contingency unphased. When a risk response is authorized, transfer its approved budget from contingency to the affected work and schedule that amount against the response dates, keeping BAC unchanged. This activity profile is an academic planning model. The XML applies end accrual to fixed non-labor costs and contains no saved time-phased cost baseline.
 
 | Period | Planned cost | Cumulative | Cumulative share |
 |---|---:|---:|---:|
@@ -447,7 +477,7 @@ The planned cost of the activities is spread over the working days of each activ
 | Weeks 13 to 16 | $8,794 | $32,387 | 95% |
 | Weeks 17 to 17 | $1,760 | $34,147 | 100% |
 
-The planned value (PV) at each milestone is the planned cost of the work scheduled up to that day. Milestone 3 uses these values to measure schedule performance.
+Milestone PV is the distributed budget for the work scheduled to that date. EV must use the same distributed work budgets when calculating `SPI = EV / PV`. Unallocated contingency earns no value. At SM7, if all distributed work were complete and the contingency had not been allocated, EV and PV would both be $34,147. This example is an interpretation of the baseline figures. Align Milestone 3 QM12 with this measurement basis at its next review.
 
 | ID | Milestone | Working day | Planned value (PV) | Share of base cost |
 |---|---|---:|---:|---:|

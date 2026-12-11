@@ -1,20 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="542" viewBox="0 0 1440 542" font-family="Arial, sans-serif" font-size="11"><defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#000"/></marker></defs><rect width="1440" height="542" fill="white"/><text x="10" y="16" font-size="14" font-weight="bold">Network diagram, part 3 of 4 (activity on node, durations in working days)</text>
-<polyline points="206.0,112.0 260.0,112.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
-<polyline points="436.0,112.0 490.0,154.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
-<polyline points="666.0,154.0 720.0,146.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
+<polyline data-from="A15" data-to="A16" data-type="FS" data-lag="0" points="206.0,112.0 260.0,112.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
+<polyline data-from="A16" data-to="A20" data-type="FS" data-lag="0" points="436.0,112.0 490.0,154.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
+<polyline data-from="A20" data-to="A21" data-type="FS" data-lag="-2" points="666.0,154.0 720.0,146.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
 <rect x="672.1" y="141.0" width="41.8" height="12" fill="#fff"/><text x="693.0" y="150.0" font-size="10" text-anchor="middle">FS -2 d</text>
-<polyline points="436.0,112.0 490.0,70.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="666.0,154.0 808.0,108.0 950.0,112.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="896.0,146.0 950.0,112.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
-<polyline points="666.0,70.0 808.0,91.0 950.0,112.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="1126.0,112.0 1180.0,70.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
-<polyline points="1126.0,112.0 1180.0,154.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
+<polyline data-from="A16" data-to="A22" data-type="FS" data-lag="0" points="436.0,112.0 490.0,70.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
+<polyline data-from="A20" data-to="SM5" data-type="FS" data-lag="0" points="666.0,138.0 706.0,106.0 910.0,106.0 950.0,112.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
+<polyline data-from="A21" data-to="SM5" data-type="FS" data-lag="0" points="896.0,146.0 950.0,112.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
+<polyline data-from="A22" data-to="SM5" data-type="FS" data-lag="0" points="666.0,70.0 808.0,91.0 950.0,112.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
+<polyline data-from="SM5" data-to="A23" data-type="FS" data-lag="0" points="1126.0,112.0 1180.0,70.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
+<polyline data-from="SM5" data-to="A24" data-type="FS" data-lag="0" points="1126.0,112.0 1180.0,154.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
 <rect x="30" y="82.0" width="176" height="60" rx="5" fill="#fff" stroke="#000" stroke-width="3.2"/>
 <text x="118.0" y="98.0" text-anchor="middle" font-weight="bold" font-size="12">A15  6 d</text>
 <text x="118.0" y="113.0" text-anchor="middle" font-size="11">Build task assignment and</text>
 <text x="118.0" y="126.0" text-anchor="middle" font-size="11">sub-tasks</text>
-<line x1="6" y1="112.0" x2="30" y2="112.0" stroke="#000" marker-end="url(#ar)"/>
-<text x="4" y="77.0" font-size="9">from A14, SM4</text>
+<line data-links="A14:A15" data-type="FS" data-lag="0" x1="6" y1="104.0" x2="30" y2="104.0" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
+<text x="6" y="77.0" font-size="9" text-anchor="start" font-weight="bold">from A14</text>
+<line data-links="SM4:A15" data-type="FS" data-lag="0" x1="6" y1="120.0" x2="30" y2="120.0" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
+<text x="6" y="66.0" font-size="9" text-anchor="start" font-weight="normal">from SM4</text>
 <rect x="260" y="82.0" width="176" height="60" rx="5" fill="#fff" stroke="#000" stroke-width="3.2"/>
 <text x="348.0" y="98.0" text-anchor="middle" font-weight="bold" font-size="12">A16  8 d</text>
 <text x="348.0" y="113.0" text-anchor="middle" font-size="11">Build deadline and</text>
@@ -22,16 +24,16 @@
 <rect x="490" y="40.0" width="176" height="60" rx="5" fill="#fff" stroke="#000" stroke-width="1"/>
 <text x="578.0" y="56.0" text-anchor="middle" font-weight="bold" font-size="12">A22  5 d</text>
 <text x="578.0" y="71.0" text-anchor="middle" font-size="11">Build the dashboard</text>
-<line x1="466" y1="70.0" x2="490" y2="70.0" stroke="#000" marker-end="url(#ar)"/>
-<text x="464" y="35.0" font-size="9">from A17, A18, A19</text>
+<line data-links="A17:A22 A18:A22 A19:A22" data-type="FS" data-lag="0" x1="466" y1="70.0" x2="490" y2="70.0" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
+<text x="466" y="35.0" font-size="9" text-anchor="start" font-weight="normal">from A17, A18, A19</text>
 <rect x="490" y="124.0" width="176" height="60" rx="5" fill="#fff" stroke="#000" stroke-width="3.2"/>
 <text x="578.0" y="140.0" text-anchor="middle" font-weight="bold" font-size="12">A20  6 d</text>
 <text x="578.0" y="155.0" text-anchor="middle" font-size="11">Build report draft</text>
 <text x="578.0" y="168.0" text-anchor="middle" font-size="11">generation</text>
-<line x1="466" y1="154.0" x2="490" y2="154.0" stroke="#000" marker-end="url(#ar)"/>
-<text x="464" y="119.0" font-size="9">from A17, A18, A19</text>
-<line x1="666" y1="154.0" x2="690" y2="154.0" stroke="#000" marker-end="url(#ar)"/>
-<text x="690" y="195.0" font-size="9" text-anchor="end">to A27</text>
+<line data-links="A17:A20 A18:A20 A19:A20" data-type="FS" data-lag="0" x1="466" y1="154.0" x2="490" y2="154.0" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
+<text x="466" y="119.0" font-size="9" text-anchor="start" font-weight="normal">from A17, A18, A19</text>
+<line data-links="A20:A27" data-type="SS" data-lag="0" x1="666" y1="168.0" x2="690" y2="168.0" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
+<text x="690" y="195.0" font-size="9" text-anchor="end" font-weight="normal">to A27 (SS 0 d)</text>
 <rect x="720" y="116.0" width="176" height="60" rx="5" fill="#fff" stroke="#000" stroke-width="3.2"/>
 <text x="808.0" y="132.0" text-anchor="middle" font-weight="bold" font-size="12">A21  5 d</text>
 <text x="808.0" y="147.0" text-anchor="middle" font-size="11">Build the review and</text>
@@ -43,35 +45,37 @@
 <text x="1268.0" y="56.0" text-anchor="middle" font-weight="bold" font-size="12">A23  6 d</text>
 <text x="1268.0" y="71.0" text-anchor="middle" font-size="11">Run functional and</text>
 <text x="1268.0" y="84.0" text-anchor="middle" font-size="11">integration tests</text>
-<line x1="1356" y1="70.0" x2="1380" y2="70.0" stroke="#000" marker-end="url(#ar)"/>
-<text x="1380" y="111.0" font-size="9" text-anchor="end">to A25</text>
+<line data-links="A23:A25" data-type="FS" data-lag="0" x1="1356" y1="70.0" x2="1380" y2="70.0" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
+<text x="1380" y="111.0" font-size="9" text-anchor="end" font-weight="bold">to A25</text>
 <rect x="1180" y="124.0" width="176" height="60" rx="5" fill="#fff" stroke="#000" stroke-width="1"/>
 <text x="1268.0" y="140.0" text-anchor="middle" font-weight="bold" font-size="12">A24  4 d</text>
 <text x="1268.0" y="155.0" text-anchor="middle" font-size="11">Run usability and security</text>
 <text x="1268.0" y="168.0" text-anchor="middle" font-size="11">tests</text>
-<line x1="1356" y1="154.0" x2="1380" y2="154.0" stroke="#000" marker-end="url(#ar)"/>
-<text x="1380" y="195.0" font-size="9" text-anchor="end">to A25</text>
+<line data-links="A24:A25" data-type="FS" data-lag="0" x1="1356" y1="154.0" x2="1380" y2="154.0" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
+<text x="1380" y="195.0" font-size="9" text-anchor="end" font-weight="normal">to A25</text>
 <text x="10" y="240.0" font-size="14" font-weight="bold">Network diagram, part 4 of 4 (activity on node, durations in working days)</text>
-<polyline points="206.0,378.0 260.0,462.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
-<polyline points="436.0,462.0 490.0,412.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
-<polyline points="206.0,378.0 260.0,294.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
+<polyline data-from="A25" data-to="A26" data-type="FS" data-lag="0" points="206.0,378.0 260.0,462.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
+<polyline data-from="A26" data-to="SM6" data-type="FS" data-lag="0" points="436.0,462.0 490.0,412.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
+<polyline data-from="A25" data-to="A27" data-type="FF" data-lag="0" points="206.0,378.0 260.0,294.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
 <rect x="225.6" y="327.0" width="14.8" height="12" fill="#fff"/><text x="233.0" y="336.0" font-size="10" text-anchor="middle">FF</text>
-<polyline points="666.0,412.0 720.0,395.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
-<polyline points="436.0,294.0 578.0,344.5 720.0,395.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="896.0,395.0 950.0,395.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
-<polyline points="206.0,378.0 260.0,378.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
-<polyline points="1126.0,395.0 1180.0,378.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
-<polyline points="436.0,378.0 578.0,374.0 808.0,357.0 1038.0,357.0 1180.0,378.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
+<polyline data-from="SM6" data-to="A28" data-type="FS" data-lag="0" points="666.0,412.0 720.0,395.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
+<polyline data-from="A27" data-to="A28" data-type="FS" data-lag="0" points="436.0,294.0 578.0,344.5 720.0,395.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
+<polyline data-from="A28" data-to="A29" data-type="FS" data-lag="0" points="896.0,395.0 950.0,395.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
+<polyline data-from="A25" data-to="A30" data-type="FS" data-lag="0" points="206.0,378.0 260.0,378.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
+<polyline data-from="A29" data-to="SM7" data-type="FS" data-lag="0" points="1126.0,395.0 1180.0,378.0" fill="none" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
+<polyline data-from="A30" data-to="SM7" data-type="FS" data-lag="0" points="436.0,378.0 706.0,357.0 1140.0,357.0 1180.0,378.0" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
 <rect x="30" y="348.0" width="176" height="60" rx="5" fill="#fff" stroke="#000" stroke-width="3.2"/>
 <text x="118.0" y="364.0" text-anchor="middle" font-weight="bold" font-size="12">A25  5 d</text>
 <text x="118.0" y="379.0" text-anchor="middle" font-size="11">Fix defects and retest</text>
-<line x1="6" y1="378.0" x2="30" y2="378.0" stroke="#000" marker-end="url(#ar)"/>
-<text x="4" y="343.0" font-size="9">from A23, A24</text>
+<line data-links="A23:A25" data-type="FS" data-lag="0" x1="6" y1="370.0" x2="30" y2="370.0" stroke="#000" stroke-width="2.6" marker-end="url(#ar)"/>
+<text x="6" y="343.0" font-size="9" text-anchor="start" font-weight="bold">from A23</text>
+<line data-links="A24:A25" data-type="FS" data-lag="0" x1="6" y1="386.0" x2="30" y2="386.0" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
+<text x="6" y="332.0" font-size="9" text-anchor="start" font-weight="normal">from A24</text>
 <rect x="260" y="264.0" width="176" height="60" rx="5" fill="#fff" stroke="#000" stroke-width="1"/>
 <text x="348.0" y="280.0" text-anchor="middle" font-weight="bold" font-size="12">A27  6 d</text>
 <text x="348.0" y="295.0" text-anchor="middle" font-size="11">Write the user manual</text>
-<line x1="236" y1="294.0" x2="260" y2="294.0" stroke="#000" marker-end="url(#ar)"/>
-<text x="234" y="259.0" font-size="9">from A20</text>
+<line data-links="A20:A27" data-type="SS" data-lag="0" x1="236" y1="308.0" x2="260" y2="308.0" stroke="#000" stroke-width="1" marker-end="url(#ar)"/>
+<text x="236" y="259.0" font-size="9" text-anchor="start" font-weight="normal">from A20 (SS 0 d)</text>
 <rect x="260" y="348.0" width="176" height="60" rx="5" fill="#fff" stroke="#000" stroke-width="1"/>
 <text x="348.0" y="364.0" text-anchor="middle" font-weight="bold" font-size="12">A30  6 d</text>
 <text x="348.0" y="379.0" text-anchor="middle" font-size="11">Prepare the final report</text>

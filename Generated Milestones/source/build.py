@@ -156,13 +156,18 @@ V["N_LINKS"] = str(sum(len(A[i]["preds"]) for i in topo))
 
 # ---------- durations ----------
 rows = []
+pert_numerators = []
 for i in acts_sorted:
     o, m, p = A[i]["est"]
+    numerator = o + 4*m + p
+    pert_numerators.append(numerator)
     sd = (p - o) / 6
-    rows.append((i, o, m, p, d2(A[i]["d"]), f"{sd:.0f}", f"{sd*sd:.0f}"))
-V["T_DURATIONS"] = table(["ID", "Optimistic (O)", "Most likely (M)", "Pessimistic (P)", "Expected (PERT)", "SD", "Variance"], rows, "lrrrrrr")
-ex = A["A13"]; o, m, p = ex["est"]
-V["EX_A13"] = f"(8 + 4 x 10 + 16) / 6 = {o+4*m+p} / 6, which rounds to {int((o+4*m+p)/6+0.5)}"
+    rows.append((i, o, m, p, f"{numerator / 6:.2f}", d2(A[i]["d"]), f"{sd:.2f}", f"{sd*sd:.2f}"))
+V["T_DURATIONS"] = table(["ID", "Optimistic (O)", "Most likely (M)", "Pessimistic (P)",
+                          "Expected (PERT)", "Scheduled", "SD (days)", "Variance (days²)"], rows, "lrrrrrrr")
+o, m, p = A["A13"]["est"]
+V["EX_A13"] = f"{(o + 4*m + p) / 6:.2f} expected and {d2(A['A13']['d'])} scheduled"
+V["SUM_PERT"] = f"{sum(pert_numerators) / 6:.2f}"
 V["SUM_DUR"] = d2(sum(A[i]["d"] for i in acts))
 
 # ---------- CPM ----------
@@ -208,7 +213,12 @@ for i in acts_sorted:
     hs = ", ".join(f"{r} {a['hours'][r]:.0f}" for r in a["res"])
     rows.append((i, a["name"], rs, hs, f"{sum(a['hours'].values()):.0f}"))
 V["T_ASSIGN"] = table(["ID", "Activity", "Assigned (units)", "Hours by role", "Total hours"], rows, "llllr")
-V["PEAK"] = "100%"
+available_hours = len(RES) * T / 100 * HPD
+V["AVAILABLE_HOURS"] = f"{available_hours:,.0f}"
+V["TEAM_UTILIZATION"] = f"{hours_total / available_hours:.2%}"
+peak = max(sum(A[i]["res"].get(r, 0) for i in acts if A[i]["ES"] <= day < A[i]["EF"])
+           for r in RES for day in range(0, T, 100))
+V["PEAK"] = f"{peak:.0%}"
 
 NL = {"A09": "Hosting for development and production (5 months at $25) and domain with SSL certificate ($20)",
       "A13": "AI model service usage during development and testing",
@@ -239,6 +249,15 @@ for i in acts_sorted:
     rows.append((i, ", ".join(package_links(i)), money(a["labor"]),
                  money(a["nonlabor"]) if a["nonlabor"] else "", money(a["cost"])))
 V["T_COST_ACT"] = table(["ID", "Linked work packages", "Labor", "Non-labor", "Cost"], rows, "llrrr")
+
+rows = []
+for i, wp in (("A13", "3.4.2"), ("A25", "3.8.2, 4.2.5")):
+    a = A[i]
+    daily_rate = HPD * sum(units * RES[r][1] for r, units in a["res"].items())
+    o, m, p = (days * daily_rate + a["nonlabor"] for days in a["est"])
+    rows.append((i, wp, money(o), money(m), money(p), f"${(o + 4*m + p) / 6:,.2f}", money(a["cost"])))
+V["T_COST_SCENARIOS"] = table(["Activity", "WBS link", "Optimistic", "Most likely", "Pessimistic",
+                               "Expected", "Approved cost"], rows, "llrrrrr")
 
 rows = [("Labor", money(labor)), ("Non-labor", money(nonlab)), ("Base cost (activity estimates)", money(base)),
         ("Contingency reserve (10% of base cost)", money(cont)), ("Cost baseline", money(baseline)),
@@ -346,7 +365,7 @@ def gantt_svg():
         s.append(f'<line x1="{xs[k+1]}" y1="0" x2="{xs[k+1]}" y2="{hdr + rowh*len(rows)}" stroke="#000" stroke-width="0.5"/>')
     # month header: month starts at the first working day on or after the 1st
     months = []
-    for n in range(0, int(T // 100) + 2):
+    for n in range((T + 99) // 100):
         d = workday(n)
         if not months or (d.year, d.month) != months[-1][0]: months.append(((d.year, d.month), n))
     for k, (ym, n0) in enumerate(months):
@@ -373,7 +392,7 @@ def gantt_svg():
         dur = (r["ef"] - r["es"]) / 100
         dtxt = "0 days" if r["kind"] == "ms" else f"{dur:.0f} days"
         s.append(f'<text x="{xs[3]-6}" y="{y+11}" text-anchor="end"{bold}>{dtxt}</text>')
-        st = clock(r["es"], False)[0] if r["kind"] != "ms" else clock(r["ef"], True)[0]
+        st = clock(r["es"], r["kind"] == "ms" or r["key"] == "milestones")[0]
         fi = clock(r["ef"], True)[0]
         s.append(f'<text x="{xs[3]+5}" y="{y+11}"{bold}>{wdmdy(st)}</text>')
         s.append(f'<text x="{xs[4]+5}" y="{y+11}"{bold}>{wdmdy(fi)}</text>')
@@ -512,26 +531,73 @@ def network_svgs():
         maxh = max(pos[n][1] + pos[n][2] for n in pos) - y0 - 40
         s = [f'<text x="10" y="{y0+16}" font-size="14" font-weight="bold">Network diagram, part {part} of {n_parts} (activity on node, durations in working days)</text>']
         out_stub = defaultdict(list); in_stub = defaultdict(list)
+        def critical_link(p, i, t, lag):
+            return A[p]["crit"] and A[i]["crit"] and drives(p, i, t, lag)
+
         for i in topo:
             for (p, t, lag, cat) in A[i]["preds"]:
-                if lo <= layer[i] < hi and not (lo <= layer[p] < hi): in_stub[i].append(p)
-                if lo <= layer[p] < hi and not (lo <= layer[i] < hi): out_stub[p].append(i)
+                if lo <= layer[i] < hi and not (lo <= layer[p] < hi):
+                    in_stub[i].append((p, t, lag, critical_link(p, i, t, lag)))
+                if lo <= layer[p] < hi and not (lo <= layer[i] < hi):
+                    out_stub[p].append((i, t, lag, critical_link(p, i, t, lag)))
+
+        # Use the adjacent gaps for links whose direct route crosses another box.
+        bypass = {
+            ("SM4", "A19"): ("A17", "A17", 16, True),
+            ("A20", "SM5"): ("A21", "A21", -10, False),
+            ("A30", "SM7"): ("A28", "A29", -8, False),
+        }
         for (p, i, t, lag, chain) in edges:
-            crit = A[p]["crit"] and A[i]["crit"] and drives(p, i, t, lag)
+            crit = critical_link(p, i, t, lag)
             pts = []
             for k, n in enumerate(chain):
                 x, y, h = pos[n]
                 if k == 0: pts.append((x + bw, y + h / 2))
                 elif k == len(chain) - 1: pts.append((x, y + h / 2))
                 else: pts.append((x + bw / 2, y + h / 2))
+            if (p, i) in bypass:
+                first, last, offset, below = bypass[p, i]
+                left, first_y, first_h = pos[("n", first)]
+                right, last_y, _ = pos[("n", last)]
+                lane_y = (first_y + first_h if below else min(first_y, last_y)) + offset
+                start = pts[0]
+                if p == "A20":
+                    start = (start[0], pos[("n", p)][1] + 14)
+                pts = [start, (left - 14, lane_y), (right + bw + 14, lane_y), pts[-1]]
             sw = 2.6 if crit else 1
-            s.append('<polyline points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in pts) + f'" fill="none" stroke="#000" stroke-width="{sw}" marker-end="url(#ar)"/>')
+            s.append(f'<polyline data-from="{p}" data-to="{i}" data-type="{t}" data-lag="{lag}" points="'
+                     + " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+                     + f'" fill="none" stroke="#000" stroke-width="{sw}" marker-end="url(#ar)"/>')
             if t != "FS" or lag:
                 lab = t + (f" {lag:+d} d" if lag else "")
                 (xa, ya), (xb, yb) = pts[-2], pts[-1]
                 xm, ym = (xa + xb) / 2, (ya + yb) / 2
                 lw = len(lab) * 5.4
                 s.append(f'<rect x="{xm-lw/2-2:.1f}" y="{ym-9:.1f}" width="{lw+4:.1f}" height="12" fill="#fff"/><text x="{xm:.1f}" y="{ym:.1f}" font-size="10" text-anchor="middle">{lab}</text>')
+
+        def continuation(id, x, y, h, links, incoming):
+            groups = defaultdict(list)
+            for other, kind, lag, critical in links:
+                groups[not critical, kind, lag].append(other)
+            direction = "from" if incoming else "to"
+            x1, x2 = (x - 24, x) if incoming else (x + bw, x + bw + 24)
+            for index, (ordinary, kind, lag) in enumerate(sorted(groups)):
+                other_ids = sorted(groups[ordinary, kind, lag])
+                pairs = " ".join(f"{other}:{id}" if incoming else f"{id}:{other}" for other in other_ids)
+                ym = y + h / 2 + (index * 16 - 8 if len(groups) > 1 else (14 if kind == "SS" else 0))
+                weight = 1 if ordinary else 2.6
+                label = f"{direction} {', '.join(other_ids)}"
+                if kind != "FS" or lag:
+                    label += f" ({kind} {lag:+d} d)" if lag else f" ({kind} 0 d)"
+                label_y = y - 5 - 11 * index if incoming else y + h + 11 + 11 * index
+                anchor = "start" if incoming else "end"
+                font_weight = "normal" if ordinary else "bold"
+                s.append(f'<line data-links="{pairs}" data-type="{kind}" data-lag="{lag}" '
+                         f'x1="{x1}" y1="{ym}" x2="{x2}" y2="{ym}" stroke="#000" '
+                         f'stroke-width="{weight}" marker-end="url(#ar)"/>')
+                s.append(f'<text x="{x1 if incoming else x2}" y="{label_y}" font-size="9" '
+                         f'text-anchor="{anchor}" font-weight="{font_weight}">{escape(label)}</text>')
+
         for n, (x, y, h) in pos.items():
             if n[0] != "n": continue
             i = n[1]; a = A[i]
@@ -541,14 +607,8 @@ def network_svgs():
             s.append(f'<text x="{x+bw/2}" y="{y+16}" text-anchor="middle" font-weight="bold" font-size="12">{head}</text>')
             for k, ln in enumerate(wrap(a["name"])[:3]):
                 s.append(f'<text x="{x+bw/2}" y="{y+31+k*13}" text-anchor="middle" font-size="11">{escape(ln)}</text>')
-            if in_stub[i]:
-                ym = y + h / 2
-                s.append(f'<line x1="{x-24}" y1="{ym}" x2="{x}" y2="{ym}" stroke="#000" marker-end="url(#ar)"/>')
-                s.append(f'<text x="{x-26}" y="{y-5}" font-size="9">from {escape(", ".join(sorted(set(in_stub[i]))))}</text>')
-            if out_stub[i]:
-                ym = y + h / 2
-                s.append(f'<line x1="{x+bw}" y1="{ym}" x2="{x+bw+24}" y2="{ym}" stroke="#000" marker-end="url(#ar)"/>')
-                s.append(f'<text x="{x+bw+24}" y="{y+h+11}" font-size="9" text-anchor="end">to {escape(", ".join(sorted(set(out_stub[i]))))}</text>')
+            continuation(i, x, y, h, in_stub[i], incoming=True)
+            continuation(i, x, y, h, out_stub[i], incoming=False)
         return "\n".join(s), 40 + maxh + 40
     figs = []
     for k in range(0, n_parts, 2):
@@ -603,8 +663,8 @@ def build_xml():
                 f"<OutlineNumber>{outline}</OutlineNumber><OutlineLevel>{level}</OutlineLevel><Priority>500</Priority>"
                 f"<Start>{start}</Start><Finish>{finish}</Finish><Duration>{dur}</Duration><DurationFormat>7</DurationFormat><Work>{work}</Work>"
                 f"<EffortDriven>0</EffortDriven><Estimated>0</Estimated><Milestone>{1 if ms else 0}</Milestone><Summary>{1 if summary else 0}</Summary>"
-                f"<Critical>{1 if crit else 0}</Critical><ConstraintType>0</ConstraintType><FixedCost>{fixed:.2f}</FixedCost><FixedCostAccrual>3</FixedCostAccrual>"
-                f"<Cost>{cost:.2f}</Cost>"
+                f"<Critical>{1 if crit else 0}</Critical><FixedCost>{fixed:.2f}</FixedCost><FixedCostAccrual>3</FixedCostAccrual>"
+                f"<Cost>{cost:.2f}</Cost><ConstraintType>0</ConstraintType>"
                 + (f"<Notes>{escape(notes)}</Notes>" if notes else "") + extra + "</Task>")
     def links(i):
         tmap = {"FF": 0, "FS": 1, "SF": 2, "SS": 3}
