@@ -1,6 +1,12 @@
 """Render the approved WBS as one vector composition."""
+import subprocess
 from html import escape
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from textwrap import wrap
+from xml.etree import ElementTree as ET
+
+from PIL import Image
 
 from model import (
     DELIVERABLE_GROUPS, PROCESS_GROUPS, WBS_ROOT, WORK_PACKAGES,
@@ -22,6 +28,9 @@ HEADER_HEIGHT = 43
 PADDING = 12
 COLUMN_GAP = 13
 GROUP_GAP = 14
+SVG_DPI = 96
+PNG_DPI = 384
+EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 
 
 def label(x, y, content, size, fill="#202d3b", weight=400, anchor="start"):
@@ -148,7 +157,41 @@ def whole_tree():
     ])
 
 
+def export_png(svg, destination):
+    root = ET.fromstring(svg)
+    scale = PNG_DPI // SVG_DPI
+    width = int(root.attrib["width"]) * scale
+    height = int(root.attrib["height"]) * scale
+    with TemporaryDirectory() as temp:
+        work = Path(temp)
+        page = work / "wbs.html"
+        screenshot = work / "wbs.png"
+        page.write_text(
+            '<!doctype html><meta charset="utf-8">'
+            '<style>body{margin:0;background:white}'
+            f'svg{{display:block;width:{width}px;height:{height}px}}</style>'
+            + svg,
+            encoding="utf-8",
+        )
+        subprocess.run(
+            [EDGE, "--headless=new", "--disable-gpu", "--no-first-run",
+             "--no-default-browser-check", "--disable-background-networking",
+             "--hide-scrollbars", "--force-device-scale-factor=1",
+             f'--user-data-dir={work / "profile"}',
+             f"--window-size={width},{height}", f"--screenshot={screenshot}", page.as_uri()],
+            check=True, capture_output=True, timeout=60,
+        )
+        with Image.open(screenshot) as image:
+            if image.size != (width, height):
+                raise ValueError(f"WBS rasterization returned {image.size}, expected {(width, height)}")
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            image.convert("RGB").save(destination, dpi=(PNG_DPI, PNG_DPI), optimize=True)
+
+
 def build_wbs_figure(directory):
-    filename = "Milestone_1_WBS_Tree.svg"
-    (directory / filename).write_text(whole_tree(), encoding="utf-8")
+    stem = "Milestone_1_WBS_Tree"
+    filename = f"{stem}.svg"
+    svg = whole_tree()
+    export_png(svg, directory.parent / "WBS PNG" / f"{stem}.png")
+    (directory / filename).write_text(svg, encoding="utf-8")
     return f"![Complete CMTS work breakdown structure]({filename})"
