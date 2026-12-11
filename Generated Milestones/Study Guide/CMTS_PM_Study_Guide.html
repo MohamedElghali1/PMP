@@ -30,7 +30,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 .warn { background: #fdf5e8; border-color: #c7821a; } .warn .tag { color: #a96800; }
 .box p:last-child, .box ul:last-child { margin-bottom: 3pt; }
 .chain { display: flex; gap: 0; margin: 6pt 0 9pt; break-inside: avoid; }
-.chain div { flex: 1; background: #12355b; color: #fff; padding: 5pt 6pt; font-size: 8.6pt; text-align: center; clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 8% 50%); margin-right: -6px; }
+.chain div { flex: 1; min-width: 0; background: #12355b; color: #fff; padding: 5pt 9pt; font-size: 8.6pt; text-align: center; clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 8% 50%); margin-right: -6px; }
 .chain div:first-child { clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%); }
 .chain div:nth-child(even) { background: #1f5f8b; }
 .grid { display: grid; grid-template-columns: 22mm 1fr 1fr; gap: 3pt; margin: 6pt 0 10pt; font-size: 8.8pt; break-inside: avoid; }
@@ -43,24 +43,42 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 .tree { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; line-height: 1.35; background: #f5f8fb; padding: 6pt 9pt; border-radius: 3px; margin: 4pt 0 8pt; white-space: pre; break-inside: avoid; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
 .small { font-size: 8.8pt; color: #51606f; }
+
+@page { @bottom-right { content: counter(page); font: 8pt "Segoe UI", sans-serif; color: #51606f; } }
+table:has(thead) { break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+.emv td:first-child { white-space: nowrap; }
+p { orphans: 3; widows: 3; }
+.formula { break-inside: avoid; }
+.plate { margin: 7pt 0 9pt; break-inside: avoid; }
+.plate svg, .plate img { display: block; width: 100%; height: auto; }
+.plate.matrix img { max-width: 148mm; }
+figcaption { margin-top: 3pt; font-size: 8.8pt; color: #51606f; }
+.cover nav { margin-top: 16pt; }
+.cover nav a { color: #1f5f8b; }
 </style>
 </head>
 <body>
 
 <div class="cover">
 <h1>Project Management in plain words</h1>
-<div class="sub">A short study guide to the course, with the place where each idea appears in our three milestones</div>
+<div class="sub">A course and project discussion guide with worked examples from CMTS</div>
 <p>Project: Construction Meeting-to-Task System (CMTS)</p>
 <p>Course: Project Management, term 5</p>
 <div class="meta">
 <p>Team: Mohamud Abdi Hassan, Mohamed Mustafa Fathi, MohamedElghali Elrasheed, Nour El Deen Mahmoud said</p>
-<p>The course definitions are quoted from the course files and are not reworded. Everything else is a plain explanation.</p>
+<p>Blue boxes summarize course concepts. Green boxes connect them to the approved milestones.</p>
 </div>
 
 <h3 style="margin-top:30pt">How to use this guide</h3>
-<p>Every topic has the same three parts. The blue box is what the course says, word for word. The text under it explains the idea in simple terms. The green box shows where the idea appears in our milestones, with the section number, so you can open the milestone and see it for real.</p>
-<p>The course covers scope, time, integration, stakeholders, value and the process groups. Cost has a Week 8 Cost Management tutorial (direct and indirect costs, fixed and variable costs, reserves and earned value) that M2 sections 7 and 8 use. The course files have nothing on resource estimation or quality. For those, the milestones follow PMBOK basics, and this guide marks them the same way.</p>
-<p>The milestones are called M1 (scope), M2 (time and cost) and M3 (quality and final submission).</p>
+<p>Read a course concept, then follow the CMTS example back to the milestone. Try the practice questions aloud with a teammate and explain where each input came from. Examples labeled exam, teaching or hypothetical use separate practice data.</p>
+<p>The guide follows the Week 1 and 2 slides, the Scope and Process Groups and Integration tutorials, and the Time, Cost and Risk Management tutorials. Resource estimation and detailed quality planning follow the PMBOK basics used in the milestones.</p>
+<p>M1 is the approved scope milestone, M2 is schedule and budget, and M3 is quality, risk and final submission.</p>
+<nav aria-label="Study guide topics">
+<p><a href="#selection">Selection</a> · <a href="#pert">PERT</a> · <a href="#schedule">Critical path</a> · <a href="#resources">Resources</a> · <a href="#cost">Cost and budget</a> · <a href="#evm">Earned value</a></p>
+<p><a href="#quality">Quality</a> · <a href="#risk">Risk</a> · <a href="#discussion">Discussion</a> · <a href="#formulas">Formula reference</a> · <a href="#practice">Practice</a></p>
+</nav>
 </div>
 
 <section>
@@ -72,19 +90,20 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <tr><td>Process groups, integration, the charter, change control</td><td>Process groups and integration tutorial</td><td>M1 charter and scope change control. M3 final report.</td></tr>
 <tr><td>Time: activities, dependencies, PERT, critical path, Gantt</td><td>Week 8 time tutorial</td><td>M2 sections 1 to 5, and the Microsoft Project XML</td></tr>
 <tr><td>Resources</td><td>Not in the course. PMBOK basics.</td><td>M2 section 6</td></tr>
-<tr><td>Cost, reserves, budget</td><td>Week 8 Cost Management tutorial</td><td>M2 sections 7 and 8</td></tr>
+<tr><td>Cost, reserves, budget and earned value</td><td>Week 8 Cost Management tutorial</td><td>M2 sections 7 and 8</td></tr>
 <tr><td>Quality</td><td>Not in the course. PMBOK basics.</td><td>M3 sections 1 to 4</td></tr>
-<tr><td>Final report and presentation</td><td>Process groups tutorial, Part B (presentation format)</td><td>M3 sections 5 and 6</td></tr>
+<tr><td>Risk identification, analysis, responses and monitoring</td><td>Project Risk Management tutorial (19 slides)</td><td>M3 section 5</td></tr>
+<tr><td>Final report and presentation</td><td>Process Groups and Integration tutorial (presentation format)</td><td>M3 sections 6 and 7</td></tr>
 </table>
 
 <h3>The milestones are one chain</h3>
-<p>M1 says what we build. M2 takes each piece of that and asks when and at what cost. M3 takes the same pieces and asks how good they must be, then ties everything together. Nothing is invented in a later milestone: every activity produces work packages from the WBS, and every quality target comes from an acceptance criterion.</p>
+<p>M1 says what we build. M2 takes each piece of that and asks when and at what cost. M3 specifies quality evidence, plans how to manage uncertainty and ties the pieces together. Activities trace to WBS work packages. Quality and schedule measures link to agreed criteria, objectives or project controls.</p>
 
 <div class="box here"><span class="tag">Follow one piece of work through all three milestones</span>
 <div class="chain" style="margin-top:4pt">
 <div>M1 WBS: 3.4.2 AI task extraction service and 4.2.1 functional, integration and AI test evidence</div>
-<div>M2: activity A13, expected 11 days</div>
-<div>M2: 85.4 hours of role R4</div>
+<div>M2: activity A13, scheduled 11 days</div>
+<div>M2: 88 hours of role R4</div>
 <div>M2: cost $2,584</div>
 <div>M3: metric QM4, at least 70%</div>
 <div>M1: criterion AC4</div>
@@ -95,11 +114,11 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 
 <section>
 <h2>1. What a project is</h2>
-<div class="box def"><span class="tag">Course definition</span>
+<div class="box def"><span class="tag">Course concept</span>
 <p>A project is a temporary endeavour undertaken to create a unique product, service, or result.</p>
 <p>Project management is the application of knowledge, skills, tools, and techniques to project activities to meet the project requirements.</p>
 </div>
-<p>Two tests tell you whether something is a project. It has a definite start and end (temporary), and the result is different from anything made before (unique). Temporary does not mean short. Operations are the opposite: ongoing, repeating work that keeps an organisation running. Building a new store is a project. Serving customers in it every day is operations.</p>
+<p>Two tests tell you whether something is a project. It has a definite start and end, and its result is distinct. A project can repeat familiar work to produce a distinct result, such as building another store for a new site. Serving customers there every day is ongoing operations.</p>
 <p>The course adds three related words. A program is related projects managed together for benefits they cannot give alone. A portfolio is all projects, programs and operations balanced to meet strategy. The difference is purpose, not size. Our work is one project, so none of these apply.</p>
 <p>Progressive elaboration means detail is added as understanding grows. Early plans are broad and sharpen over time. The course warns that this is not scope creep: elaboration adds detail to agreed scope, while scope creep adds new scope without control.</p>
 
@@ -113,7 +132,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 </div>
 
 <h3>Project constraints and trade-offs</h3>
-<div class="box def"><span class="tag">Course definition</span>
+<div class="box def"><span class="tag">Course concept</span>
 <p>It means balancing competing constraints: scope, schedule, cost, quality, resources, risk. Changing one usually affects the others. (Week 2 adds a seventh: stakeholder expectations.)</p>
 </div>
 <table>
@@ -132,7 +151,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 
 <section>
 <h2>2. Value, objectives and success</h2>
-<div class="box def"><span class="tag">Course definition</span>
+<div class="box def"><span class="tag">Course concept</span>
 <p>Value is the worth, importance, or usefulness of something. Delivering value is the reason a project exists.</p>
 <p>The project produces an output; using it causes an outcome; the outcome yields a benefit.</p>
 <p>Output: the deliverable the project produces. Outcome: the change that results from using the output. Benefit: the measurable gain or value from the outcome.</p>
@@ -152,7 +171,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 </div>
 
 <h3>SMART objectives</h3>
-<div class="box def"><span class="tag">Course definition</span>
+<div class="box def"><span class="tag">Course concept</span>
 <p>An objective states what the project must achieve. Make it SMART: Specific, Measurable, Achievable, Relevant, Time-bound.</p>
 </div>
 <p>"Improve event management" is a wish. It has no measure and no deadline. A good objective answers what, how will we know, is it realistic, does it support the goals, and by when.</p>
@@ -162,25 +181,25 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <tr><td>Measurable</td><td>At least 70% of the tasks on the test set of ten transcripts.</td></tr>
 <tr><td>Achievable</td><td>A person confirms every task before it is saved, so the AI does not have to be perfect. A missing task is added by hand.</td></tr>
 <tr><td>Relevant</td><td>Reliable tasks support the company goal of finishing projects on time and within budget.</td></tr>
-<tr><td>Time-bound</td><td>7 April 2027 (milestone SM5, build complete).</td></tr>
+<tr><td>Time-bound</td><td>5 April 2027 (milestone SM5, build complete).</td></tr>
 </table>
-<p>The four objectives are O1 deliver all ten acceptance criteria by 30 April 2027, O2 stay within $39,440, O3 make the AI useful, O4 make it usable (18 of 20 usability attempts completed unaided, satisfaction at least 4 out of 5).</p>
+<p>The four objectives are O1 deliver all ten acceptance criteria by 30 April 2027, O2 stay within $39,440 by 30 April, O3 make the AI useful by SM5 on 5 April and O4 make it usable by 9 April 2027 (18 of 20 usability attempts completed unaided and satisfaction at least 4 out of 5).</p>
 </div>
 
 <h3>Success is more than finishing</h3>
-<div class="box def"><span class="tag">Course definition</span>
+<div class="box def"><span class="tag">Course concept</span>
 <p>Success criteria: the agreed measures used to judge whether the project succeeded. Acceptance criteria: conditions a deliverable must meet to be accepted.</p>
 <p>Completion is necessary; it is not sufficient.</p>
 </div>
 <p>A project can finish on time and on budget and still fail if nobody uses the result. The course groups success measures into four kinds: delivery, outcome, benefit and stakeholder measures, and says to agree them before you start and to measure at more than one point in time.</p>
 <div class="box here"><span class="tag">In our project (M1 section 3)</span>
-<p>Delivery measures are checked at acceptance: all ten criteria pass, the finish date and budget are met, no critical or high defect is open. Outcome and benefit measures are checked after the project, in a pilot (80% of meeting action items saved as tasks within a day, report time cut in half). Stakeholder measures are the sponsor's acceptance and a satisfaction rating of at least 4 out of 5. Because the benefits appear after the project closes, the pilot sets the starting values.</p>
+<p>Delivery measures include all ten criteria passing, meeting the finish date and budget, and closing critical and high defects. In the post-project pilot, at least 80% of meeting action items should become tasks within one day, report time should fall by half, and the share of tasks finishing overdue should fall by 20% in the first quarter. The pilot establishes starting values for the comparisons. Stakeholder measures are sponsor acceptance and user satisfaction of at least 4 out of 5.</p>
 </div>
 </section>
 
 <section>
 <h2>3. Stakeholders</h2>
-<div class="box def"><span class="tag">Course definition</span>
+<div class="box def"><span class="tag">Course concept</span>
 <p>A stakeholder is any individual, group, or organisation that may affect, be affected by, or perceive itself to be affected by a decision, activity, or outcome of a project.</p>
 </div>
 <p>The last part matters. A group that only believes it is affected is still a stakeholder, because it can still help or hurt the project. The course sorts stakeholders as internal or external (inside or outside the organisation) and primary or secondary (directly or indirectly affected). It then prioritises them on the power and interest grid.</p>
@@ -198,7 +217,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 </div>
 
 <h2 style="margin-top:18pt">4. The five process groups</h2>
-<div class="box def"><span class="tag">Course definition</span>
+<div class="box def"><span class="tag">Course concept</span>
 <p>A process group is a logical grouping of project management processes. Every project uses all five.</p>
 </div>
 <table>
@@ -210,51 +229,58 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <tr><td>Closing</td><td>Formally complete the project or phase</td><td>Final transition, lessons learned, archives</td></tr>
 </table>
 <p>These are not phases. Phases (requirements, design, build, launch) divide the product work over time. Process groups describe management activity and repeat inside each phase. They overlap, and monitoring and controlling runs from start to finish. Executing usually takes the most effort and money.</p>
-<div class="box here"><span class="tag">In our project (M3 final report)</span>
-<p>Initiating is A01 and SM1 (the charter). Planning is A02 to A06 and SM2 (requirements, scope baseline, schedule and budget baselines, quality plan). Executing is the design and build activities, deployment, the manual and training. Monitoring and controlling is the testing activities A23 and A24, together with milestone reviews, change control and the SPI check that run through the whole project. Closing is A29, A30 and SM7 (sponsor acceptance, final report, presentation, lessons learned).</p>
+<div class="box here"><span class="tag">In our project (M3 section 6)</span>
+<p>Initiating is A01 and SM1 (the charter). Planning is A02 to A06 and SM2 (requirements, scope baseline, schedule and budget baselines, quality plan). Executing is the design and build activities, deployment, the manual and training. Monitoring and controlling includes product tests, risk reviews, corrective actions, change control and schedule performance checks across milestones. Closing is A29, A30 and SM7 (sponsor acceptance, final report, presentation, lessons learned).</p>
 </div>
 </section>
 
 <section>
 <h2>5. Integration, the charter and change control</h2>
-<div class="box def"><span class="tag">Course definition</span>
+<div class="box def"><span class="tag">Course concept</span>
 <p>Project integration management includes the processes to identify, define, combine, unify, and coordinate the various processes and activities within the process groups.</p>
 <p>The project charter is a document issued by the sponsor that formally authorises the project and gives the project manager authority to use organisational resources.</p>
 </div>
-<p>Integration is the glue. It has one process in every process group, and the project manager owns it and cannot delegate it. It is where trade-offs between constraints are made. The charter is its first process. The project manager may draft the charter, but the sponsor issues and signs it. Without it, nobody is sure who may approve the budget or assign people.</p>
+<p>Integration is the glue. Its processes span all five process groups. The project manager is accountable for coordinating them. It is where trade-offs between constraints are made. The charter is its first process. The project manager may draft the charter, but the sponsor issues and signs it. Without it, nobody is sure who may approve the budget or assign people.</p>
 <p>The course lists the typical charter contents: title, sponsor and project manager; purpose and business justification; measurable objectives and success criteria; high-level requirements and scope; summary milestones and budget; key stakeholders; assumptions, constraints and high-level risks; approval signatures. It also says to keep the charter high-level, because detail belongs in the plan.</p>
 <div class="box here"><span class="tag">In our project (M1 section 1)</span>
 <p>The M1 charter has exactly those parts, in that order, with a signature block. The sponsor is the course instructor. The project manager is "the team member who holds role R1", and the team still has to name that person. The charter keeps objectives and scope at headline level on purpose. Section 2 (scope statement) and section 3 (objectives) add the detail.</p>
 </div>
 
 <h3>Integrated change control</h3>
-<div class="box def"><span class="tag">Course definition</span>
+<div class="box def"><span class="tag">Course concept</span>
 <p>Any change to scope, schedule, cost or a baseline goes through one controlled path.</p>
 </div>
 <div class="chain">
 <div>Change request</div><div>Impact analysis: scope, time, cost, quality, risk</div><div>Decision by the change control board (CCB)</div><div>Update plans and baselines</div><div>Communicate and implement</div>
 </div>
 <p>Even small changes follow the path, with a light form. Many small, undocumented changes cause scope creep. The course also separates three look-alikes. Scope creep is uncontrolled growth of scope without approved changes. Gold plating is the team adding extras the customer did not ask for. Progressive elaboration is adding detail to agreed scope.</p>
-<div class="box here"><span class="tag">In our project (M1 section 2, M3 section 5)</span>
+<div class="box here"><span class="tag">In our project (M1 section 2, M3 section 6)</span>
 <p>The CCB is the sponsor and the project manager. M1 states the five steps for the scope baseline, and M3 repeats them for any change to schedule, cost or baseline. A failed test or missed milestone that needs more time or money is handled as a change request too. Quality assurance activity QA6 keeps the change log.</p>
 </div>
 
-<h3>Project selection (in the course, not in our milestones)</h3>
-<p>The course also teaches how an organisation chooses between project ideas. The instruction sheet does not list it for any milestone, so we do not use it, but you need it for exams.</p>
-<div class="two">
-<div>
-<div class="formula">NPV = (benefit x discount factor) - initial cost<br>Simple ROI = (total benefits - cost) / cost<br>Payback = years until cumulative benefits = cost</div>
-<p class="small">Choose a positive NPV, and the higher one. A shorter payback is better. Payback shows speed of recovery, not total value.</p>
-</div>
-<div>
-<p class="small">Weighted scoring: score = sum of (weight x score). Worked example from the course: 0.4(9) + 0.3(8) + 0.2(6) + 0.1(7) = 3.6 + 2.4 + 1.2 + 0.7 = 7.9. Non-financial methods are weighted scoring, strategic alignment and the balanced scorecard.</p>
-</div>
-</div>
+<h3 id="selection">Project selection</h3>
+<div class="box def"><span class="tag">Course concept · Integration tutorial, exercises C2 and C3</span>
+<p>Net present value (NPV) measures the value today of future net cash flows after the initial investment. Return on investment (ROI) measures the net gain relative to what was invested. Simple payback measures when cumulative undiscounted inflows recover the investment. Weighted scoring combines several decision criteria on a common score scale.</p></div>
+<p><strong>Exam example.</strong> The university event management system (UEMS) costs $100,000 up front and brings in $45,000 at the end of each of three years. The library app costs $60,000 and brings in $25,000 a year. The tutorial gives a 10% annual discount rate. CMTS has no approved financial selection calculation.</p>
+<div class="formula">Discount factor in year t = 1 / (1 + r)<sup>t</sup><br>NPV = sum of (net cash flow in year t × discount factor in year t) − initial cost</div>
+<p><b>r</b> is the annual discount rate as a decimal. <b>t</b> counts years after the investment at year 0. The discount factor is unitless. The net cash flow is the year's cash inflows minus outflows, in dollars. The initial cost and NPV are also in dollars. A dollar received later is worth less today at a positive rate.</p>
+<table><thead><tr><th>Year</th><th>Discount factor at 10%</th><th>UEMS present value</th><th>Library present value</th></tr></thead><tbody>
+<tr><td>1</td><td>1 ÷ 1.10 = 0.9091</td><td>$45,000 × factor ≈ $40,909</td><td>$25,000 × factor ≈ $22,727</td></tr>
+<tr><td>2</td><td>1 ÷ 1.10² = 0.8264</td><td>≈ $37,190</td><td>≈ $20,661</td></tr>
+<tr><td>3</td><td>1 ÷ 1.10³ = 0.7513</td><td>≈ $33,809</td><td>≈ $18,783</td></tr>
+<tr><td colspan="2">Sum, then subtract initial cost</td><td>$111,908 − $100,000 ≈ $11,908</td><td>$62,171 − $60,000 ≈ $2,171</td></tr>
+</tbody></table>
+<p>This is about $11.9k and $2.2k at the tutorial's precision. Positive NPV means the inflows exceed the investment at the chosen discount rate. Discount each year separately and subtract the year-zero cost once.</p>
+<div class="formula">Simple ROI (%) = (total undiscounted benefits − total cost) / total cost × 100<br>Simple payback (years) = full years before recovery + unrecovered cost / next year's inflow</div>
+<p>In ROI, both totals are dollars. UEMS returns ($135,000 − $100,000) ÷ $100,000 × 100 = 35%. The library app returns ($75,000 − $60,000) ÷ $60,000 × 100 = 25%. For fractional payback, assume cash arrives evenly within the recovery year. The unrecovered cost is the initial cost minus cumulative inflows at the end of the last full year. Dividing it by the next inflow in dollars per year gives a fraction of a year.</p>
+<p>Both projects need two full years. UEMS has $100,000 − 2 × $45,000 = $10,000 left to recover, so payback is 2 + $10,000 ÷ $45,000 ≈ 2.22 years. The library app has $60,000 − 2 × $25,000 = $10,000 left, giving 2 + $10,000 ÷ $25,000 = 2.40 years. Under strictly year-end receipts, both recover at the end of year 3. Follow the question's timing convention. Simple ROI and simple payback use undiscounted amounts. Payback leaves cash flows after recovery out of the comparison.</p>
+<div class="formula">Weighted score = sum of (criterion weight × option rating)</div>
+<p>Weights are fractions of importance and sum to 1. Ratings are points on the same scale, with a higher rating always preferred. In exercise C2, alignment, benefits, low cost and low risk have weights 0.40, 0.30, 0.20 and 0.10. The UEMS ratings 9, 8, 6 and 7 give 3.6 + 2.4 + 1.2 + 0.7 = <b>7.9 points out of 10</b>. The library and parking options score 7.0 and 5.4. Convert 40% to 0.40, and score cheapness or safety in the correct direction.</p>
 </section>
 
 <section>
 <h2>6. Scope: scope statement, WBS and deliverables</h2>
-<div class="box def"><span class="tag">Course definition</span>
+<div class="box def"><span class="tag">Course concept</span>
 <p>Project scope management includes the processes required to ensure that the project includes all the work required, and only the work required, to complete the project successfully.</p>
 </div>
 <p>The course separates two things. Product scope is the features and functions of the product, measured against the requirements. Project scope is the work needed to deliver that product, measured against the management plan. "Students can join a waitlist" is product scope. "Train facilities staff before launch" is project scope.</p>
@@ -262,18 +288,18 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <h3>The scope statement</h3>
 <p>The course lists its typical contents: the product scope description, project deliverables, acceptance criteria, exclusions (what is out of scope), and assumptions and constraints. The charter is high-level. The scope statement is detailed and is elaborated from it. Every line must be checkable. The course turns "the system should be fast" into "pages load in under 2 seconds with 500 concurrent users", and "payments may be added" into an exclusion: "online payments are out of scope for release 1".</p>
 <div class="box here"><span class="tag">In our project (M1 section 2)</span>
-<p>The statement has a product scope description, a project scope paragraph, ten acceptance criteria (AC1 to AC10), six exclusions, and the assumptions and constraints from the charter. AC10 is the "fast" example done properly: pages load in under 3 seconds for the 95th percentile with 50 users online. The exclusions include speech-to-text, a native mobile app, integrations, an Arabic interface, model training and real company data.</p>
+<p>The statement has a product scope description, a project scope paragraph, ten acceptance criteria (AC1 to AC10), six exclusions, and the assumptions and constraints from the charter. AC10 is the "fast" example done properly: pages load in under 3 seconds for the 95th percentile with 50 users online. The exclusions include speech-to-text, a native mobile app (the browser version has no offline mode), integrations, an Arabic interface, model training and real company data.</p>
 </div>
 
 <h3>The work breakdown structure (WBS)</h3>
-<div class="box def"><span class="tag">Course definition</span>
+<div class="box def"><span class="tag">Course concept</span>
 <p>A WBS is a deliverable-oriented hierarchical decomposition of the total scope of work to be carried out by the project team.</p>
 <p>Work package: the lowest level of the WBS; can be estimated, scheduled and assigned. 100% rule: the WBS includes all the work (and only the work); each level sums to the level above. WBS dictionary: detail for each element: description, owner, acceptance criteria, estimates. Scope baseline: approved scope statement + WBS + WBS dictionary.</p>
 </div>
 <p>The point students miss is that a WBS shows deliverables, which are nouns. Activities, which are verbs, come later when you build the schedule. "Design the database" is not a WBS element. "Database design" is. The course checks a WBS for four faults: verbs instead of nouns, overlapping elements, work that is not project work, and missing work such as project management or training (a break of the 100% rule).</p>
 <div class="box here"><span class="tag">In our project (M1 section 4)</span>
 <p>The CMTS WBS has five process groups at level 1, 17 deliverable groups at level 2 and 49 terminal work packages at level 3. The process groups organize scope and overlap over time. The numbering identifies each package and its parents.</p>
-<pre>CMTS
+<pre class="tree">CMTS
   3.0 Executing
     3.4 Transcript intake and task proposals
       3.4.1 Bilingual transcript intake
@@ -289,30 +315,30 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <h3>Deliverables and acceptance</h3>
 <p>A deliverable is a verifiable output. The course gives an order to remember: Control Quality asks whether it is correct, then Validate Scope asks whether the customer accepts it. Quality is about correctness, and validation is about acceptance. Validation happens whenever a deliverable is ready, not only at the end.</p>
 <div class="box here"><span class="tag">In our project (M1 section 5)</span>
-<p>D1 to D8 are reporting families that reference the Level 2 groups and work packages that contribute to them. A deliverable is accepted when its acceptance criteria pass. D4 (meeting input and AI task extraction) needs AC3, AC4 and AC5. D8 needs no open critical or high defect and the sponsor's signature (AC10). The course also teaches a requirements traceability matrix. The instruction sheet does not list it, so the milestones do not include one.</p>
+<p>D1 to D8 are reporting families that reference the Level 2 groups and work packages that contribute to them. Passing its criteria makes the deliverable eligible for formal acceptance. D4 (meeting input and AI task extraction) needs AC3, AC4 and AC5. D8 needs no open critical or high defect and the sponsor's signature (AC10). The course also teaches a requirements traceability matrix. The instruction sheet does not list it, so the milestones do not include one.</p>
 </div>
 </section>
 
 <section>
 <h2>7. Time: from work packages to a schedule</h2>
-<div class="box def"><span class="tag">Course definition</span>
+<div class="box def"><span class="tag">Course concept</span>
 <p>Project schedule management includes the processes required to manage the timely completion of the project.</p>
 <p>A work package (from the WBS) is a deliverable, a noun. An activity is the work needed to produce it, a verb. Activities are what we schedule. A milestone is a significant point or event. It has zero duration.</p>
 </div>
 <p>The course has six processes: plan schedule management, define activities, sequence activities, estimate activity durations, develop schedule, control schedule. M2 covers the four in the middle. Define activities gives the activity list (M2 section 1). Sequence gives the dependencies and the network (section 2). Estimate gives the durations (section 3). Develop schedule gives the Gantt chart and critical path (sections 4 and 5).</p>
 <div class="box here"><span class="tag">In our project (M2 section 1)</span>
-<p>The 49 packages trace to the 30 scheduled activities, seven milestones and the estimate references in the dictionary. A single activity can support several outputs. For example, A25 supports the corrected build (3.8.2) and its regression evidence (4.2.5). The seven milestones are charter approved, requirements and scope approved, design complete, platform ready, build complete, system deployed and project closed. Each is reached when the activities before it are done.</p>
+<p>The 49 packages trace to the 30 scheduled activities, seven milestones and the estimate references in the dictionary. A single activity can support several outputs. For example, A25 supports the corrected build (3.8.2) and its regression evidence (4.2.5). The seven milestones are charter approved, requirements and scope approved, design complete, platform ready, build complete, system deployed and project closed. Each gate uses its predecessor logic and any required review or acceptance conditions.</p>
 </div>
 
 <h3>Dependencies</h3>
-<div class="box def"><span class="tag">Course definition</span>
+<div class="box def"><span class="tag">Course concept</span>
 <table style="margin:0">
 <tr><td style="width:12%">FS</td><td>B can't start until A finishes (most common)</td></tr>
 <tr><td>SS</td><td>B can't start until A starts</td></tr>
 <tr><td>FF</td><td>B can't finish until A finishes</td></tr>
-<tr><td>SF</td><td>B can't finish until A starts (rare)</td></tr>
+<tr><td>SF</td><td>B can't finish until A starts (rare, no CMTS example)</td></tr>
 </table>
-<p style="margin-top:4pt">Mandatory (hard logic): required by nature or contract. Discretionary (soft logic): the team's preferred order, which can be changed. External: depends on something outside the project. A lead means the successor starts early (overlap). A lag is a required wait before the successor starts.</p>
+<p style="margin-top:4pt">Mandatory logic is required by the work or contract. Discretionary logic is a preferred sequence that can be reconsidered. An external link depends on something outside the team, such as a sponsor review. A lag is a positive wait on the linked events. A lead is a negative offset that allows overlap.</p>
 </div>
 <p>A concrete way to remember a lag: concrete must cure for 7 days before the floor is laid. That is a lag of 7 days on an FS link. A lead is the opposite, such as starting testing 3 days before coding ends.</p>
 <div class="box here"><span class="tag">In our project (M2 section 2)</span>
@@ -320,116 +346,352 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <ul>
 <li>A03 to SM2 and A04 to SM2 have a lag of 2 working days. The sponsor needs two days to review the scope statement and requirements, and the sponsor is outside the team, so these links are external.</li>
 <li>A21 starts 2 working days before A20 finishes (FS with a lead of 2). The approval screens can be started while the last report functions are finished.</li>
-<li>A27 (user manual) starts when A20 starts (SS) and cannot finish before A25 finishes (FF).</li>
+<li>A27 (user manual) cannot start before A20 starts (SS). SS sets a lower bound, so the activities can start on different days. A27 cannot finish before A25 finishes (FF).</li>
 </ul>
 </div>
 
-<h3>Duration estimates and PERT</h3>
-<div class="box def"><span class="tag">Course definition</span>
-<div class="formula">PERT = (O + 4M + P) / 6<br>SD = (P - O) / 6<br>Variance = SD x SD</div>
-<p>O is the optimistic, M the most likely and P the pessimistic estimate. Duration is not effort: effort is person-days of work, duration is calendar time. 10 person-days by 2 people can take 5 days.</p>
+<h3 id="pert">Duration estimates and PERT</h3>
+<div class="box def"><span class="tag">Course concept · Week 8 Time Management</span>
+<p>Use three estimates when duration is uncertain. <b>O</b> is optimistic, the favorable duration. <b>M</b> is most likely, under expected conditions. <b>P</b> is pessimistic, with unfavorable conditions. All three use working days. The Program Evaluation and Review Technique (PERT) gives the most likely estimate four times the weight of either extreme.</p>
+<div class="formula">PERT expected duration = (O + 4 × M + P) / 6<br>Standard Deviation (SD) = (P − O) / 6<br>Variance = SD²</div>
+<p>Expected duration and SD are in working days. SD estimates spread. Variance is spread expressed in working days squared. Keep full precision until the final display. These estimates describe an activity's timing uncertainty.</p></div>
+<p><strong>Exam example.</strong> The course's venue booking estimates are 4, 7 and 16 days. Expected duration = (4 + 4 × 7 + 16) ÷ 6 = 48 ÷ 6 = 8 working days. SD = (16 − 4) ÷ 6 = 2 working days, and variance = 2² = 4 working days squared. A probability interpretation of a one-SD interval depends on the distribution assumed in the question.</p>
+<div class="box here"><span class="tag">In our project · A13 (M2 §3)</span>
+<p>A13 builds the AI extraction service. Its optimistic, most likely and pessimistic inputs are 8, 10 and 16 working days. This is the widest estimate range in the plan. It reflects uncertainty in extraction quality on the team-authored samples.</p>
+<p><b>Expected duration.</b> (8 + 4 × 10 + 16) ÷ 6 = (8 + 40 + 16) ÷ 6 = 64 ÷ 6 = 10⅔ working days, displayed as <b>10.67</b>. The approved scheduled duration is <b>11 working days</b>.</p>
+<p><b>Standard deviation.</b> (16 − 8) ÷ 6 = 8 ÷ 6 = 4/3 working days, displayed as <b>1.33</b>.</p>
+<p><b>Variance.</b> (8/6)² = 64/36 = 16/9 working days squared, displayed as <b>1.78</b>. Starting with the displayed 1.33 would give 1.7689 and round to 1.77.</p>
 </div>
-<p>Why three numbers? Because one number hides the uncertainty. The weighted average gives the expected duration, and the standard deviation shows how wide the doubt is. In the course example, venue booking has O = 4, M = 7, P = 16, so PERT = (4 + 28 + 16) / 6 = 8 days and SD = (16 - 4) / 6 = 2 days. There is about a 68% chance of finishing in 8 plus or minus 2 days.</p>
-<div class="box here"><span class="tag">In our project (M2 section 3)</span>
-<p>A13 has O = 8, M = 10, P = 16. PERT = (8 + 4 x 10 + 16) / 6 = 64 / 6, which rounds to 11 days, and SD = (16 - 8) / 6 = 8 / 6 = 1.33 days. The variance is (8 / 6) x (8 / 6) = 64 / 36 = 1.78 days squared. M2 shows the expected duration, SD and variance to two decimals (10.67, 1.33 and 1.78 for A13). The scheduled duration is the whole-day value (11) that CPM, hours and cost use. The 30 exact PERT values add up to 152.00 days and the 30 scheduled durations to 149. It has the widest range of all activities, because nobody knows how well the AI performs until it meets real transcripts. The effort and duration difference is visible in A02: it lasts 6 days, but R1 works full time and R2 half time, so the effort is 72 hours. The 30 expected durations add up to 149 days, but the project is 85 days, because activities run in parallel.</p>
-</div>
+<p>The 30 exact PERT estimates add to <b>152.00 working days</b>. Rounding each estimate for scheduling gives <b>149 activity-days</b> in total. The network yields <b>85 working days</b> elapsed because parallel work overlaps and dependencies govern the finish. Duration tells how long something runs. Effort counts the labor supplied by people. M2 §6 bases effort and cost on 11 days for A13, and the resource example in §9 shows how A02's six days become 72 labor-hours.</p>
 </section>
 
-<section>
-<h2>8. Critical path, float and the Gantt chart</h2>
-<div class="box def"><span class="tag">Course definition</span>
-<p>Critical path: the longest path through the network; it sets the shortest possible project duration. Total float (slack): how long an activity can be delayed without delaying the project. Critical activities have zero float.</p>
-<p>Forward pass (earliest dates): ES of first activity = 0; EF = ES + duration; ES = largest EF of predecessors. Backward pass (latest dates): LF of last activity = project end; LS = LF - duration; LF = smallest LS of successors.</p>
-<div class="formula" style="margin-bottom:2pt">Float = LS - ES = LF - EF</div>
+<section class="chapter">
+<h2 id="schedule">8. Critical path, float and the Gantt chart</h2>
+<div class="box def"><span class="tag">Course concept · Week 8 Time Management</span>
+<p>The Critical Path Method (CPM) finds the longest driving chain in the network. With the given durations and logic, it sets the earliest possible completion. A working-day boundary marks time elapsed since day 0. For example, an activity starting at boundary 15 with an eight-day duration finishes at boundary 23.</p></div>
+<p><b>ES</b> is Early Start, the earliest feasible start. <b>EF</b> is Early Finish, the associated earliest finish. <b>LS</b> is Late Start, the latest start that preserves project completion. <b>LF</b> is Late Finish, the associated latest finish. These are working-day boundaries. <b>d</b> is the scheduled duration in working days. <b>L</b> is the signed link offset in working days, positive for a lag and negative for a lead. In the rules below, <b>A</b> is the predecessor and <b>B</b> the successor.</p>
+<div class="formula">EF = ES + d<br>LF = LS + d<br>TF = LS − ES = LF − EF</div>
+<p><b>TF</b> is Total Float, in working days, the delay an activity can absorb before it delays project completion under the same logic. A07 has EF = 15 + 8 = 23, LF = 15 + 8 = 23 and TF = 15 − 15 = 0 days. A13 has TF = 27 − 23 = 4 days, or 38 − 34 = 4 days. Float belongs to the network and using it can consume slack that other activities rely on.</p>
+<table><thead><tr><th>Link</th><th>Forward pass: candidate for ES of B</th><th>Backward pass: candidate upper bound for LS of A</th></tr></thead><tbody>
+<tr><td>Finish-to-start (FS)</td><td>EF of A + L</td><td>LS of B − L − duration of A</td></tr>
+<tr><td>Start-to-start (SS)</td><td>ES of A + L</td><td>LS of B − L</td></tr>
+<tr><td>Finish-to-finish (FF)</td><td>EF of A + L − duration of B</td><td>LF of B − L − duration of A</td></tr>
+<tr><td>Start-to-finish (SF)</td><td>ES of A + L − duration of B</td><td>LF of B − L</td></tr>
+</tbody></table>
+<p>Start forward at day 0. Take the <b>largest</b> applicable start bound because every predecessor condition must hold. Start backward at project finish day 85. Take the <b>smallest</b> upper bound because starting later than even one limit could violate its successor's latest timing. Check the link type before choosing the event: FS and SS constrain a successor start, while FF and SF constrain a successor finish.</p>
+<h3>Read the network with the CPM table</h3>
+<figure class="plate">
+<svg viewBox="0 0 675 146" role="img" aria-label="CMTS network extract: the two paths through A03 and A04 meet at SM2, then lead to A07 and SM3.">
+<defs><marker id="arrow" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="#1f5f8b"/></marker></defs>
+<g fill="#eef4fb" stroke="#1f5f8b" stroke-width="1.4"><rect x="5" y="55" width="86" height="40" rx="5"/><rect x="145" y="14" width="90" height="40" rx="5"/><rect x="145" y="97" width="90" height="40" rx="5"/><rect x="344" y="55" width="91" height="40" rx="5"/><rect x="473" y="55" width="80" height="40" rx="5"/><rect x="591" y="55" width="79" height="40" rx="5"/></g>
+<g fill="none" stroke="#1f5f8b" stroke-width="1.6" marker-end="url(#arrow)"><path d="M91 75 L145 34"/><path d="M91 75 L145 117"/><path d="M235 34 L344 75"/><path d="M235 117 L344 75"/><path d="M435 75 H473"/><path d="M553 75 H591"/></g>
+<g fill="#12355b" font-family="Segoe UI, Arial" font-size="13" text-anchor="middle"><text x="48" y="80">A02 · 6 days</text><text x="190" y="39">A03 · 4 days</text><text x="190" y="122">A04 · 3 days</text><text x="389" y="80">SM2 · day 15</text><text x="513" y="80">A07 · 8 days</text><text x="630" y="80">SM3 · day 23</text>
+<text x="288" y="33">FS +2 days</text><text x="288" y="125">FS +2 days</text></g></svg>
+<figcaption>Educational extract from M2 §§2 and 5. Unlabeled arrows are FS with zero offset. Some links, including A08 into SM3, are omitted for clarity. Milestones have zero duration.</figcaption>
+</figure>
+<table><thead><tr><th>Activity or gate</th><th>Duration</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>TF</th></tr></thead><tbody>
+<tr><td>A02 · Requirements gathering</td><td>6</td><td>3</td><td>9</td><td>3</td><td>9</td><td>0</td></tr>
+<tr><td>A03 · Scope and WBS</td><td>4</td><td>9</td><td>13</td><td>9</td><td>13</td><td>0</td></tr>
+<tr><td>A04 · Requirements document</td><td>3</td><td>9</td><td>12</td><td>10</td><td>13</td><td>1</td></tr>
+<tr><td>SM2 · Scope approved</td><td>0</td><td>15</td><td>15</td><td>15</td><td>15</td><td>0</td></tr>
+<tr><td>A07 · UI design</td><td>8</td><td>15</td><td>23</td><td>15</td><td>23</td><td>0</td></tr>
+<tr><td>A13 · AI extraction</td><td>11</td><td>23</td><td>34</td><td>27</td><td>38</td><td>4</td></tr>
+<tr><td>A20 · Report drafts</td><td>6</td><td>57</td><td>63</td><td>57</td><td>63</td><td>0</td></tr>
+<tr><td>A21 · Review and approval</td><td>5</td><td>61</td><td>66</td><td>61</td><td>66</td><td>0</td></tr>
+<tr><td>A25 · Fix and retest</td><td>5</td><td>72</td><td>77</td><td>72</td><td>77</td><td>0</td></tr>
+<tr><td>A27 · User manual</td><td>6</td><td>71</td><td>77</td><td>74</td><td>80</td><td>3</td></tr>
+<tr><td>A28 · User training</td><td>3</td><td>80</td><td>83</td><td>80</td><td>83</td><td>0</td></tr>
+</tbody></table>
+<div class="box here"><span class="tag">In our project · Work the bounds by hand (M2 §5)</span>
+<p><b>FS lag into SM2.</b> A03 finishes at 9 + 4 = 13, and A04 at 9 + 3 = 12. Each review adds 2 working days, giving bounds 15 and 14. SM2 is at day 15. Backward from SM2's latest day 15, A03 must finish by 15 − 2 = 13 and start by 13 − 4 = 9. For A04, the limit via SM2 is 15 − 2 − 3 = 10 and via A06 it is 20 − 3 = 17. Start by the tighter day 10, so its float is 10 − 9 = 1 day.</p>
+<p><b>FS lead into A21.</b> A20 finishes at day 63. The two-day lead makes A21's start bound 63 + (−2) = 61. Five days later it finishes at 66. In reverse, A21's latest start 61 gives A20 an upper start bound of 61 − (−2) − 6 = 57.</p>
+<p><b>SS and FF into A27.</b> A20's start gives a lower bound of 57. A25's finish gives 77 − 6 = 71. The larger bound puts the manual at days 71 to 77. A28's latest start at day 80 requires A27 to finish by 80 and start by 80 − 6 = 74, so it has 74 − 71 = 3 days of float. In reverse, the SS link allows A20 to start by A27's latest start 74. The FF link allows A25 to start by A27's latest finish 80 − 5 = 75. Other successors impose the tighter approved starts of 57 and 72.</p>
 </div>
-<p>Draw each activity as a box (an activity-on-node network) and join the boxes with arrows. Go forward to find the earliest each activity can happen, then backward to find the latest it can happen without delaying the end. If the two are equal, there is no room, and the activity is critical. The critical path is not the riskiest work. It is simply the longest chain, so any delay on it delays the whole project.</p>
-<p>The course example has eight activities A to H. The four paths are ABDFH = 23, ABEFH = 22, ACDFH = 25 and ACGH = 15. The longest, ACDFH, is critical, so the project takes 25 days. Activity E has 3 days of float: a 2-day delay on E is absorbed and the launch date does not change.</p>
-<table>
-<tr><th>Activity</th><th class="n">Duration</th><th class="n">ES</th><th class="n">EF</th><th class="n">LS</th><th class="n">LF</th><th class="n">Float</th></tr>
-<tr><td>C UI design</td><td class="n">6</td><td class="n">5</td><td class="n">11</td><td class="n">5</td><td class="n">11</td><td class="n">0</td></tr>
-<tr><td>B Database design</td><td class="n">4</td><td class="n">5</td><td class="n">9</td><td class="n">7</td><td class="n">11</td><td class="n">2</td></tr>
-<tr><td>D Build registration</td><td class="n">8</td><td class="n">11</td><td class="n">19</td><td class="n">11</td><td class="n">19</td><td class="n">0</td></tr>
-</table>
-<p class="small">D starts at day 11, the larger of B's EF (9) and C's EF (11). B's LF is 11, the smaller of D's LS (11) and E's LS (12). Three rows of the course table are shown.</p>
-
-<div class="box here"><span class="tag">In our project (M2 sections 2, 4 and 5)</span>
-<p>The same method on 30 activities and 7 milestones gives a project of 85 working days, finishing on Friday 30 April 2027. Seventeen of the 30 activities are critical. A07 (design the user interface) is critical: ES 15, EF 23, LS 15, LF 23, float 0. A13 has 4 days of float, so a delay of up to four days there does not move the end date.</p>
-<p>The smallest float on a non-critical activity is A04 at 1 day. The reason is visible in the numbers. A03 and A04 both feed milestone SM2. A03 finishes at 13 and A04 at 12, so A04 can slip by one day before it becomes the later of the two. The schedule has little slack, and M2 says so.</p>
-<p>The network diagram (SVG files in the milestone folder, four parts) is drawn as in the course exercise: one box per activity with its ID, duration and name, and FS arrows. It has no ES or EF, because those are in the M2 section 5 table. Thick boxes and arrows are the critical path, and there is only one. The Gantt chart (an SVG in the milestone folder) shows each activity as a bar on a working-day scale: black bars are critical and white bars are not, as in Microsoft Project. The same schedule is saved as a Microsoft Project XML file (30 activities, 7 milestones, 4 resources, 38 assignments, 57 links). The team should open it once in Microsoft Project and check that the finish date is 30 April 2027.</p>
-</div>
-
-<h3>Compression and control</h3>
-<div class="box def"><span class="tag">Course definition</span>
-<p>Crashing: add resources (people, overtime) to critical activities. Main drawback: increases cost. Fast tracking: do activities in parallel that were planned in sequence. Main drawback: increases risk and rework. SPI = EV / PV; below 1 means behind schedule.</p>
-</div>
-<p>Compress only the critical activities, because shortening a non-critical one does not change the end date. Crash the cheapest per day first, and check afterwards whether another path became critical. SPI compares the value of work done (EV) with the value of work planned by that date (PV).</p>
-<div class="box here"><span class="tag">In our project</span>
-<p>The schedule is not compressed. The SPI formula is used in M3 as quality metric QM12: at each of the seven milestones the project manager divides EV by PV, using the PV values in M2 section 8 (for example $5,328 at SM2). EV uses the same distributed work budgets, and unallocated contingency earns no value, so at SM7 both EV and PV are $34,147. A value under 90% triggers a check of the delayed activities.</p>
-</div>
+<h3>Why the project finishes on day 85</h3>
+<p>The approved driving chain below is the full critical path. The durations in the second column are working days. The two signed offsets are attached to the corresponding links.</p>
+<table><thead><tr><th>Driving segment</th><th>Elapsed working-day calculation</th></tr></thead><tbody>
+<tr><td>A01 → SM1 → A02 → A03 → SM2</td><td>0 + 3 + 0 + 6 + 4 + 2 (review lag) + 0 = 15</td></tr>
+<tr><td>SM2 → A07 → SM3 → A10 → A11 → SM4</td><td>15 + 8 + 0 + 6 + 5 + 0 = 34</td></tr>
+<tr><td>SM4 → A12 → A14 → A15 → A16 → A20</td><td>34 + 4 + 5 + 6 + 8 + 6 = 63</td></tr>
+<tr><td>A20 → A21 → SM5 → A23 → A25</td><td>63 − 2 (FS lead) + 5 + 0 + 6 + 5 = 77</td></tr>
+<tr><td>A25 → A26 → SM6 → A28 → A29 → SM7</td><td>77 + 3 + 0 + 3 + 2 + 0 = 85</td></tr>
+</tbody></table>
+<p>Shared gate names at segment boundaries carry the previous finish forward. All 17 driving activities have zero float. A13 finishes at 34 but A14 also waits for A12, which finishes at 38. Day 85 is Friday 30 April 2027. The 149 scheduled activity-days count every activity once, even while several run on the same working day. CPM measures elapsed time through dependencies, with the review wait and lead accounted for. Adding all durations or rounding the grand total of the PERT estimates cannot give the project finish.</p>
+<h3>Gantt chart, crashing and fast tracking</h3>
+<p>The network explains the order of work. The Gantt chart shows the same activities against the work calendar, using early starts and early finishes. CMTS uses a <b>programmatically generated</b> Gantt in Microsoft Project style (M2 §4). Black bars mark critical activities, white bars noncritical ones and diamonds milestones. The schedule XML contains 30 activities, 7 milestones, 4 resources, 38 assignments and 57 links. Native Microsoft Project import remains unverified.</p>
+<div class="box def"><span class="tag">Course concept · Compression</span>
+<p>Crashing adds resources or overtime to shorten a critical activity and usually increases cost. Fast tracking overlaps previously sequential work and raises rework risk. After shortening one path, recalculate CPM because another path can become critical. CMTS has a planned A20/A21 overlap, with the interface assumed stable. No further compression is in the approved plan.</p></div>
+<p><strong>Exam example.</strong> The crash cost per day is (crash cost − normal cost) ÷ (normal duration − crash duration). Costs are total activity dollars and durations are working days. If a critical activity costs $1,000 at five days and $1,600 at three days, the added cost is $600 to save two days, or $300 per day assuming a linear trade-off. A cheap noncritical change saves no project time while that path has float.</p>
 </section>
-
-<section>
-<h2>9. Resources, cost and budget</h2>
-<div class="box warn"><span class="tag">Source</span>
-<p>Resource estimation (M2 section 6) follows PMBOK basics, because the course files have nothing on it. Cost breakdown and the project budget (M2 sections 7 and 8) use the Week 8 Cost Management tutorial for direct and indirect costs, fixed and variable costs, reserves and earned value. Costs are estimated bottom-up, the same "estimate parts, then add" idea the course uses for durations.</p>
-</div>
-<p>Resource estimation asks who and what the work needs. Cost breakdown asks what each piece costs. The budget asks how much money to ask for, including a cushion. The reasoning is a staircase, and each step is one line of arithmetic.</p>
-<table>
-<tr><th>Step</th><th>Rule</th><th class="n">CMTS amount</th></tr>
-<tr><td>Labor</td><td>Hours of each role x hourly rate (R1 $30, R2 $24, R3 $28, R4 $28), added over 30 activities</td><td class="n">$33,832</td></tr>
-<tr><td>Non-labor</td><td>Hosting and domain ($145), AI service use ($120), refreshments for the usability test ($50)</td><td class="n">$315</td></tr>
-<tr><td>Base cost</td><td>Labor plus non-labor (all direct, no indirect costs)</td><td class="n">$34,147</td></tr>
-<tr><td>Contingency reserve</td><td>10% of base cost, for risks the team can already name</td><td class="n">$3,415</td></tr>
-<tr><td>Cost baseline (BAC)</td><td>Base cost plus contingency</td><td class="n">$37,562</td></tr>
-<tr><td>Management reserve</td><td>5% of the cost baseline, for unknown problems, controlled by the sponsor</td><td class="n">$1,878</td></tr>
-<tr><td>Project budget</td><td>Cost baseline plus management reserve</td><td class="n">$39,440</td></tr>
-</table>
-<div class="box here"><span class="tag">In our project: the cost of A13 worked by hand (M2 sections 6 to 8)</span>
-<p>The expected duration is 11 days. At 8 hours a day that is 88 hours for R4. At $28 an hour the labor is $2,464. Add the $120 of AI service use and the activity costs $2,584, which appears for A13 in Milestone 2. The cost includes the activity’s linked work and is counted once.</p>
-<p>Costs are reported once per activity and rolled up to D1–D8. D8 (testing, deployment and training) has the largest share at 21%, and D6 (materials, workers and budget tracking) has the smallest at 8%. Hours come from the durations, so a change in an estimate in M2 section 3 changes the hours, the costs and the budget together. The four people have 2,720 available hours, and the 1,236 assigned hours are 45.44% of that. R3 is the busiest role at an average load of 58%, and no role is assigned more than 100% of its time at any point.</p>
-<p>Non-labor costs are labelled fixed (hosting $125 and domain $20) or variable (AI service use $120, refreshments $50). M2 section 7 also gives a three-point cost for A13 (optimistic $1,912, most likely $2,360, pessimistic $3,704, expected $2,509.33 against the approved $2,584) and A25. These are scenarios only, and each approved estimate stays in the budget once. The contingency is not spread across the schedule: it stays undistributed until a risk response is authorized, and then its budget is moved to the affected work. The management reserve sits outside BAC. M2 section 8 spreads the base cost over the working days in four-week periods (26% by week 4, 53% by week 8, 95% by week 16). The planned value at each milestone is the cumulative planned cost of the work scheduled up to that day: $720 at SM1, $5,328 at SM2, $14,793 at SM4 and $34,147 at SM7.</p>
-</div>
-<p class="small">The hourly rates, the 10% and 5% reserves and the assignment of R1 to R4 to named team members are planning assumptions. The sponsor confirms them when approving the baseline.</p>
+<section class="chapter">
+<h2 id="resources">9. Resource management</h2>
+<div class="box def"><span class="tag">PMBOK basics · M2 §6</span>
+<p>Availability is when a person can work. Capacity is the total available time in that calendar. An assignment percentage is the share of a person's available day booked to an activity. Effort is the actual amount of labor planned, measured in person-hours or person-days. In CMTS, one person-day is eight person-hours.</p></div>
+<div class="formula">Assigned person-hours = scheduled working days × hours per working day × assignment fraction<br>Person-days = assigned person-hours / hours per working day</div>
+<p>For each activity and role, take the scheduled whole-day duration from M2 §3 and the assignment units and calendar from §6. Use 1.00 for 100% and 0.50 for 50%. The answer is labor-hours for one role. Sum the roles to get team effort for that activity.</p>
+<div class="box here"><span class="tag">In our project · A13 and A02</span>
+<p><b>A13.</b> R4 is assigned at 100% for 11 working days: 11 × 8 × 1.00 = 88 hours, or 88 ÷ 8 = 11 person-days. The PERT expectation of 10.67 days explains the schedule input, which is rounded to 11 before estimating effort.</p>
+<p><b>A02.</b> Requirements collection takes six working days. R1 at 100% supplies 6 × 8 × 1.00 = 48 hours. R2 at 50% supplies 6 × 8 × 0.50 = 24 hours. Together that is 48 + 24 = 72 hours, or 9 person-days, within six elapsed working days.</p></div>
+<div class="formula">Individual capacity = available working days × hours per working day<br>Team capacity = sum of individual capacities<br>Utilization (%) = assigned hours / available hours × 100</div>
+<p>A CMTS role has 85 × 8 = 680 hours of available capacity. Four roles give 680 × 4 = 2,720 hours. M2 totals each role's assignment hours across the same 30 activities. Adding 252 + 320 + 396 + 268 gives 1,236 person-hours. Team utilization is 1,236 ÷ 2,720 × 100 = <b>45.44%</b>. For R3, 396 ÷ 680 × 100 ≈ 58.24%, reported as 58% in the role table.</p>
+<p>For overallocation, add the fractions assigned to the same person on the same day. A total above 1.00 exceeds available capacity. For example, 0.50 + 0.75 = 1.25, or 125%, which would be two hours over an eight-hour day. M2's approved schedule peaks at 100% per role per day. Average utilization cannot detect an overloaded day. The 2,720 − 1,236 = 1,484 unassigned hours are calendar capacity. Extra work needs a confirmed estimate, a capacity check and funding.</p>
 </section>
-
-<section>
-<h2>10. Quality (PMBOK basics)</h2>
-<div class="box warn"><span class="tag">Not in the course</span>
-<p>Quality is the other topic missing from the course files, so M3 sections 1 to 4 follow PMBOK basics. The course does give the link to scope: Control Quality (is it correct?) comes before Validate Scope (is it accepted?).</p>
-</div>
-<table>
-<tr><th>Term</th><th>Plain meaning</th><th>In M3</th></tr>
-<tr><td>Quality objective</td><td>The standard the deliverables must meet</td><td>QO1 to QO8, each linked to acceptance criteria or to an objective</td></tr>
-<tr><td>Quality metric</td><td>How an objective is measured, with a target, a method, a time and an owner</td><td>QM1 to QM13</td></tr>
-<tr><td>Quality assurance</td><td>Prevents defects by checking the way the work is done</td><td>QA1 to QA8: reviews, coding standard and code review, change control, audits, lessons learned</td></tr>
-<tr><td>Quality control</td><td>Finds defects in the product by testing it against the requirements</td><td>QC1 to QC8: unit, functional, AI test set, performance, security, usability, regression, acceptance</td></tr>
-</table>
-<p>Think of assurance as the recipe and the kitchen rules, and control as tasting the dish. Both are needed, and they answer different questions: are we working the right way, and does the product work?</p>
-<div class="box here"><span class="tag">In our project: one objective followed down (M3)</span>
-<p>QO3 says the AI proposes most of the tasks a person would list, shows where each came from, and never saves a task without a person's confirmation. Its metrics are QM4 (at least 70% of the tasks on the test set) and QM5 (100% of proposals show a source sentence). The test that checks them is QC3, run at activities A14 and A23. The acceptance criteria behind them are AC4 and AC5 in M1. That is the chain from objective to metric to test to criterion.</p>
-</div>
-<h3>Defects and the rule for accepting the project</h3>
-<table>
-<tr><th>Severity</th><th>Meaning</th><th>Decision</th></tr>
-<tr><td>Critical</td><td>Data loss, a security hole or the system is down</td><td>Must be fixed before acceptance</td></tr>
-<tr><td>High</td><td>A main function fails and there is no workaround</td><td>Must be fixed before acceptance</td></tr>
-<tr><td>Medium</td><td>A function fails but a workaround exists</td><td>Fixed if time allows, otherwise written in the handover notes</td></tr>
-<tr><td>Low</td><td>A cosmetic or minor problem</td><td>Added to the backlog</td></tr>
-</table>
-<p>The project can be accepted when no critical or high defect is open, all test cases for the acceptance criteria pass and the sponsor signs. The signing step, QC8 on activity A29, is the Validate Scope step from the scope tutorial.</p>
+<section class="chapter">
+<h2 id="cost">10. Cost estimates and budgeting</h2>
+<div class="box def"><span class="tag">Course concept · Week 8 Cost Management, parts A and B</span>
+<p>Direct costs are traceable to the project, while indirect costs are shared overhead. Fixed costs stay constant within the assumed period or volume. Variable costs change with a driver such as hours, consumption or participants. These are two independent classifications. Cost management plans the approach, estimates costs, sets the budget and controls spending.</p></div>
+<p>CMTS prices direct labor and non-labor. Hosting ($25 per month for five months) and domain with SSL ($20) are fixed for their assumed terms. Labor varies with assigned hours, AI service with usage if billed per use, and refreshments with participants. The approved estimate assigns no indirect cost. A past sunk cost cannot be recovered and should not drive a decision about future alternatives.</p>
+<table><thead><tr><th>Method</th><th>How it works and when to use it</th></tr></thead><tbody>
+<tr><td>Analogous</td><td>Start with actual cost from comparable work and adjust for differences. The tutorial's roughly $90,000 library-app comparison is a course example for early estimates.</td></tr>
+<tr><td>Parametric</td><td>Multiply a reliable rate (dollars per unit) by quantity (units). Course example: 40 screens × $1,500 per screen = $60,000. Verify that the unit rate applies.</td></tr>
+<tr><td>Bottom-up</td><td>Estimate small pieces and sum their dollar costs. CMTS prices assigned labor and non-labor activity by activity, then groups each cost once by D1 to D8.</td></tr>
+<tr><td>Three-point</td><td>Price a favorable, most likely and unfavorable scenario. The weighted result shows the effect of uncertainty in the inputs.</td></tr>
+</tbody></table>
+<h3>Turn assigned hours into cost</h3>
+<div class="formula">Role labor cost = assigned hours × hourly rate<br>Activity cost = sum of its role labor costs + its non-labor cost</div>
+<p>Hours come from §9 of this guide and M2 §6. The hourly rate is USD per labor-hour. Non-labor and the two cost results are USD. For A13, 11 days × 8 hours/day × 1.00 = 88 hours. Labor costs 88 hours × $28 per hour = $2,464. The AI allowance adds $120, so the approved total is <b>$2,584</b>. Apply only the assigned hours, and add the allowance once.</p>
+<table><thead><tr><th>Role (M2 §6)</th><th class="n">Hours</th><th class="n">Rate per hour</th><th class="n">Labor cost</th></tr></thead><tbody>
+<tr><td>R1 · Project manager and analyst</td><td class="n">252</td><td class="n">$30</td><td class="n">$7,560</td></tr>
+<tr><td>R2 · UX designer and frontend developer</td><td class="n">320</td><td class="n">$24</td><td class="n">$7,680</td></tr>
+<tr><td>R3 · Backend developer</td><td class="n">396</td><td class="n">$28</td><td class="n">$11,088</td></tr>
+<tr><td>R4 · AI and integration developer</td><td class="n">268</td><td class="n">$28</td><td class="n">$7,504</td></tr>
+<tr><td>Total</td><td class="n">1,236</td><td></td><td class="n">$33,832</td></tr>
+</tbody></table>
+<h3>Price uncertainty without replacing the schedule estimate</h3>
+<div class="formula">Expected PERT cost = (O + 4 × M + P) / 6<br>Triangular cost = (O + M + P) / 3</div>
+<p><b>O</b>, <b>M</b> and <b>P</b> here are optimistic, most likely and pessimistic cost estimates in USD. Both outputs are USD. The triangular formula gives every case equal weight. PERT gives four parts of the six to the most likely case. M2 §7 uses PERT to compare these scenarios, with the §3 duration estimates as proxies and the same assignment units and rates.</p>
+<table><thead><tr><th>Scenario</th><th>A13: $224 per day + $120</th><th>A25: $320 per day</th></tr></thead><tbody>
+<tr><td>Optimistic</td><td>8 × $224 + $120 = $1,912</td><td>3 × $320 = $960</td></tr>
+<tr><td>Most likely</td><td>10 × $224 + $120 = $2,360</td><td>4 × $320 = $1,280</td></tr>
+<tr><td>Pessimistic</td><td>16 × $224 + $120 = $3,704</td><td>8 × $320 = $2,560</td></tr>
+<tr><td>Expected PERT cost</td><td>($1,912 + 4 × $2,360 + $3,704) ÷ 6 = $15,056 ÷ 6 ≈ $2,509.33</td><td>($960 + 4 × $1,280 + $2,560) ÷ 6 = $8,640 ÷ 6 = $1,440.00</td></tr>
+<tr><td>Approved activity cost</td><td>11 × $224 + $120 = $2,584</td><td>5 × $320 = $1,600</td></tr>
+</tbody></table>
+<p>A13's daily rate is 8 hours × $28 per hour. A25 has R2, R3 and R4 each at 50%, or four hours per person per day, giving 4 × ($24 + $28 + $28) = $320 per day. A25 supports both defect fixes and regression evidence. Charge its $1,600 once, in D8. The three-point values are sensitivity scenarios and should never be added to the approved activity amounts.</p>
+<p><strong>Exam variant.</strong> The cost tutorial's venue module uses O = $20,000, M = $30,000 and P = $52,000. Triangular cost is $102,000 ÷ 3 = $34,000. PERT cost is ($20,000 + $120,000 + $52,000) ÷ 6 = $32,000. The course's approximate cost standard deviation, (P − O) ÷ 6, is $32,000 ÷ 6 ≈ $5,333.33. It measures dispersion in USD.</p>
+<h3>Build the budget from the bottom up</h3>
+<div class="box here"><span class="tag">In our project · M2 §§7–8 and M3 §6</span>
+<p>Charge shared activities once to their reporting family. D1 to D8 total $4,752 + $5,472 + $3,281 + $4,312 + $3,136 + $2,688 + $3,424 + $7,082 = $34,147. This matches labor plus non-labor. D8 is the largest family and D6 is the smallest.</p></div>
+<table><thead><tr><th>Budget layer</th><th>CMTS calculation (USD)</th></tr></thead><tbody>
+<tr><td>Labor</td><td>$7,560 + $7,680 + $11,088 + $7,504 = $33,832</td></tr>
+<tr><td>Non-labor</td><td>(5 months × $25/month + $20) + $120 + (5 participants × $10/person) = $145 + $120 + $50 = $315</td></tr>
+<tr><td>Base cost</td><td>$33,832 + $315 = $34,147</td></tr>
+<tr><td>Contingency reserve</td><td>Base cost × contingency fraction = $34,147 × 0.10 = $3,414.70, rounded to $3,415</td></tr>
+<tr><td>Cost baseline (BAC)</td><td>Base cost + rounded contingency = $34,147 + $3,415 = $37,562</td></tr>
+<tr><td>Management reserve</td><td>BAC × management reserve fraction = $37,562 × 0.05 = $1,878.10, rounded to $1,878</td></tr>
+<tr><td>Total project budget</td><td>BAC + rounded management reserve = $37,562 + $1,878 = <b>$39,440</b></td></tr>
+</tbody></table>
+<p>All layers in the table are USD. The fractions 0.10 and 0.05 are CMTS planning assumptions. Contingency is part of BAC for identified uncertainty. An authorized draw moves its approved amount into affected activity budgets and dates, keeping BAC unchanged. Management reserve sits outside BAC under sponsor control, for unforeseen work within scope. Moving management reserve into the baseline needs authorization through change control. Apply the 5% to BAC, and avoid treating every reserve dollar as scheduled value.</p>
 </section>
-
-<section>
-<h2>11. The final report and the presentation</h2>
-<div class="box def"><span class="tag">Course definition</span>
-<p>Presentation format: 10 minutes per team, then 5 minutes Q&amp;A. Every member presents a part. Maximum 10 slides. Submit slides before the session.</p>
-<p>Suggested structure: 1. Problem and project objectives. 2. Stakeholders and power/interest grid. 3. Constraints and key trade-offs. 4. Outputs, outcomes, benefits. 5. Success criteria. 6. Plan across the five process groups.</p>
+<section class="chapter">
+<h2 id="evm">11. Earned value management</h2>
+<div class="box def"><span class="tag">Course concept · Week 8 Cost Management, part C</span>
+<p>Earned value management (EVM) brings scheduled work, completed work and spending to the same status date. Planned and completed work are valued at budget rates so that progress and spending can be compared.</p></div>
+<table><thead><tr><th>Term</th><th>Exact meaning</th><th>Where the input comes from</th></tr></thead><tbody>
+<tr><td>PV · Planned Value</td><td>Budget for work scheduled through the date, in USD</td><td>Time-phased plan. For CMTS use the distributed activity budgets in M2 §8.</td></tr>
+<tr><td>EV · Earned Value</td><td>Budget for work completed by the date, in USD</td><td>Evidence of completion applied to the same distributed activity budgets.</td></tr>
+<tr><td>AC · Actual Cost</td><td>Amount actually spent on the work by the date, in USD</td><td>Actual cost records. No CMTS performance actuals are reported here.</td></tr>
+<tr><td>BAC · Budget at Completion</td><td>Total approved cost baseline, in USD</td><td>$37,562 for CMTS, including contingency. Total project funding is $39,440.</td></tr>
+</tbody></table>
+<div class="formula">PV = sum of budget amounts scheduled through the status date<br>EV = sum of (distributed activity budget × verified completed fraction)</div>
+<p>Both sums are in USD. The completed fraction is between 0 and 1 under the measurement rule for the activity. For example, an activity with a $720 distributed budget earns $720 × 1.00 = $720 when all work is verified complete. High spending by itself earns no value.</p>
+<table><thead><tr><th>Gate</th><th>Approved milestone</th><th class="n">Working day</th><th class="n">PV</th><th class="n">Base-cost share</th></tr></thead><tbody>
+<tr><td>SM1</td><td>Charter approved</td><td class="n">3</td><td class="n">$720</td><td class="n">2%</td></tr>
+<tr><td>SM2</td><td>Requirements and scope approved</td><td class="n">15</td><td class="n">$5,328</td><td class="n">16%</td></tr>
+<tr><td>SM3</td><td>Design complete</td><td class="n">23</td><td class="n">$9,745</td><td class="n">29%</td></tr>
+<tr><td>SM4</td><td>Platform ready</td><td class="n">34</td><td class="n">$14,793</td><td class="n">43%</td></tr>
+<tr><td>SM5</td><td>Build complete</td><td class="n">66</td><td class="n">$25,769</td><td class="n">75%</td></tr>
+<tr><td>SM6</td><td>System deployed</td><td class="n">80</td><td class="n">$32,387</td><td class="n">95%</td></tr>
+<tr><td>SM7</td><td>Project closed</td><td class="n">85</td><td class="n">$34,147</td><td class="n">100%</td></tr>
+</tbody></table>
+<div class="box here"><span class="tag">In our project · Rebuild PV at SM2 (M2 §§5–8)</span>
+<p>By day 15 the labor budgets for A01 ($720), A02 ($2,016), A03 ($960), A04 ($576) and A06 ($576) are fully scheduled. A05 starts at day 13 and runs five days with a $1,200 labor budget. Two of its five days fall before the cutoff: $1,200 ÷ 5 = $240/day, and 2 × $240 = $480. SM2 itself uses zero days. PV is $720 + $2,016 + $960 + $576 + $576 + $480 = <b>$5,328</b>. The share column divides each PV by $34,147 and displays a whole percent, so $5,328 ÷ $34,147 × 100 ≈ 15.60% displays as 16%.</p></div>
+<p>M2 uses an academic time-phased plan. The XML has fixed non-labor cost accrual at finish, and contains no saved time-phased cost baseline. At SM7 the distributed PV is $34,147. EV equals $34,147 there only if all distributed planned work is complete and its budget allocation remains unchanged. The $3,415 contingency is undistributed. The $1,878 management reserve is outside BAC. Applying a project completion percentage to the full BAC would include contingency that has not been allocated to work.</p>
+<h3>Read the variances and indices</h3>
+<p><strong>Hypothetical CMTS check at SM2.</strong> Use approved PV of $5,328 and assume EV of $4,600 and AC of $5,000 for practice only.</p>
+<table><thead><tr><th>Measure</th><th>Formula and substitution</th><th>Interpretation</th></tr></thead><tbody>
+<tr><td>SV · Schedule Variance</td><td>EV − PV = $4,600 − $5,328 = −$728</td><td>$728 less work value completed than planned. The unit is dollars of budgeted work, so SV cannot tell you the number of days late.</td></tr>
+<tr><td>CV · Cost Variance</td><td>EV − AC = $4,600 − $5,000 = −$400</td><td>Spending exceeded the budgeted value of the work done by $400.</td></tr>
+<tr><td>SPI · Schedule Performance Index</td><td>EV ÷ PV = $4,600 ÷ $5,328 ≈ 0.8634 = 86.34%</td><td>Earned about 86 cents of scheduled work value per scheduled dollar.</td></tr>
+<tr><td>CPI · Cost Performance Index</td><td>EV ÷ AC = $4,600 ÷ $5,000 = 0.92</td><td>Earned $0.92 of budgeted work per dollar spent.</td></tr>
+</tbody></table>
+<p>A positive, zero or negative SV means ahead, on plan or behind in work value. The same signs on CV mean under, at or over the cost of the work performed. Indices are unitless. Above 1, at 1, and below 1 correspond to favorable, on-plan, and unfavorable performance. A zero denominator makes that index undefined. Keep EV first, and use PV for schedule and AC for cost.</p>
+<div class="box here"><span class="tag">In our project · QM12 schedule control (M3 §2)</span>
+<p>General schedule parity is SPI = 1.00. CMTS has an action threshold of 90%, or 0.90. At 0.95 the team is behind in work value and above the CMTS trigger. The hypothetical 86.34% triggers review of delayed activities and a decision on corrective action by the project manager and sponsor. QM12 tracks schedule performance under project controls.</p></div>
+<h3>Forecasting in the cost tutorial</h3>
+<p><strong>Course exercise, separate from CMTS.</strong> The practice case on the tutorial's final exercise slide gives BAC = $200,000, PV = $80,000, EV = $70,000 and AC = $90,000 on a consistent budget scope. Its current CPI = 70,000 ÷ 90,000 = 7/9 ≈ 0.778, SPI = 70,000 ÷ 80,000 = 0.875, CV = −$20,000 and SV = −$10,000. Use the unrounded CPI for the forecast.</p>
+<table><thead><tr><th>Measure</th><th>Formula and worked result</th><th>Assumption or reading</th></tr></thead><tbody>
+<tr><td>EAC · Estimate at Completion (USD)</td><td>BAC ÷ CPI = $200,000 ÷ (7/9) ≈ $257,142.86</td><td>Forecast total cost if current cost efficiency continues.</td></tr>
+<tr><td>ETC · Estimate to Complete (USD)</td><td>EAC − AC = $257,142.86 − $90,000 = $167,142.86</td><td>Forecast extra spending from the status date.</td></tr>
+<tr><td>VAC · Variance at Completion (USD)</td><td>BAC − EAC = $200,000 − $257,142.86 = −$57,142.86</td><td>Negative means a forecast overrun against the baseline.</td></tr>
+<tr><td>TCPI · To-Complete Performance Index (unitless)</td><td>(BAC − EV) ÷ (BAC − AC) = $130,000 ÷ $110,000 ≈ 1.182</td><td>Remaining budgeted work divided by remaining money to meet BAC. Requires positive remaining budget.</td></tr>
+</tbody></table>
+<p>If past inefficiency is temporary and the rest of the work is expected at its original budget, the tutorial contrasts a different forecast: EAC = AC + (BAC − EV) = $90,000 + $130,000 = $220,000. Choose the assumption in the question and keep all amounts on the same budget scope.</p>
+</section>
+<section class="chapter">
+<h2 id="quality">12. Quality management and acceptance</h2>
+<div class="box def"><span class="tag">PMBOK basics · M3 §§1–4 and the course Scope tutorial</span>
+<p>A quality objective states the result to achieve. A quality metric specifies how to measure that result, with a target, method, timing and owner. Acceptance criteria are the conditions that must pass before a deliverable can be accepted. M1 §2 lists AC1 to AC10.</p></div>
+<table><thead><tr><th>Step</th><th>Question</th><th>CMTS example</th></tr></thead><tbody>
+<tr><td>Quality Assurance (QA)</td><td>Is the team following a process that prevents defects?</td><td>QA4 checks that a second person reviews changes before merge. QA5 checks unit-test practice. QA6 and QA7 link to project controls, and QA8 records lessons.</td></tr>
+<tr><td>Quality Control (QC)</td><td>Does the product meet the requirement when we inspect or test it?</td><td>QC3 checks the AI test set. QC5 runs the permission scripts. QC8 assembles verification and deployment evidence.</td></tr>
+<tr><td>Validate Scope</td><td>Does the sponsor formally accept the verified deliverable?</td><td>At A29, the sponsor reviews technical evidence and signs formal acceptance. WBS 4.2.6 records that decision.</td></tr>
+</tbody></table>
+<div class="box here"><span class="tag">In our project · Follow QO3 to the evidence</span>
+<p>QO3 calls for AI recall, source sentences, processing time and human confirmation. QM4 and QM5 measure the AI targets under AC4. AC5 requires review and confirmation before saving. QC3 includes A14, verifies O3 evidence by SM5 on 5 April 2027, checks integration at A23 and repeats the checks in regression at A25. A24 closes O4 on 9 April 2027. QM12 is a schedule performance measure, explained in §11 of this guide.</p></div>
+<h3>Work the quality measures by hand</h3>
+<p>All counts and timings below are <strong>practice data</strong>. The metric definitions and targets come from M3 §2, with verification rules in M3 §4. For a percentage, divide the count meeting the rule by the eligible count and multiply by 100. Both counts refer to the same measurement set.</p>
+<table><thead><tr><th>Metric and denominator</th><th>Worked example and reading</th></tr></thead><tbody>
+<tr><td><b>QM4 · AI task recall.</b> Distinct correctly matched reference tasks ÷ all reference tasks across ten samples (five English and five Egyptian Arabic).</td><td>Two members prepare the reference lists before testing. If there are 100 reference tasks and 74 are matched, 74 ÷ 100 × 100 = 74%. This meets 70%. Each reference task counts once per transcript. A duplicate or irrelevant proposal adds no match.</td></tr>
+<tr><td><b>QM5 · Source-sentence coverage.</b> Proposals with a source sentence ÷ all proposals inspected. Check processing time separately.</td><td>90 ÷ 90 × 100 = 100%, meeting the coverage target. A 58-second run on the 2,000-word case meets the under-60-seconds rule. Exactly 60 seconds fails.</td></tr>
+<tr><td><b>QM1 · Acceptance pass rate.</b> Distinct criteria passed ÷ all ten criteria.</td><td>9 ÷ 10 × 100 = 90%. This fails the 10-of-10 rule. One criterion may need several tests, so passing extra test scripts cannot compensate for a failed criterion.</td></tr>
+<tr><td><b>QM3 · Role permission pass rate.</b> Passed permission cases ÷ cases executed in the complete five-role script.</td><td>29 ÷ 30 × 100 ≈ 96.67%. This fails 100%. Check allowed and forbidden actions, including department boundaries.</td></tr>
+<tr><td><b>QM6 · Unaided task completion.</b> Unaided successes ÷ observed task attempts.</td><td>Five people × four tasks = 20 attempts. 18 ÷ 20 × 100 = 90%, which meets 18 of 20. An assisted finish is outside the numerator.</td></tr>
+<tr><td><b>QM7 · Average satisfaction.</b> Sum of ratings ÷ number of respondents.</td><td>(5 + 4 + 4 + 3 + 4) ÷ 5 = 4.0 points out of 5. This meets the target. Average the ratings, not the completion rates.</td></tr>
+</tbody></table>
+<table><thead><tr><th>Metric and denominator</th><th>Worked example and reading</th></tr></thead><tbody>
+<tr><td><b>QM11 · Peer-review compliance.</b> Merged changes reviewed by a second member before merge ÷ all merged changes in scope.</td><td>19 ÷ 20 × 100 = 95%. This fails 100%. A review after merge cannot count.</td></tr>
+<tr><td><b>QM13 · Unit-test line coverage.</b> Executable lines run by unit tests ÷ executable lines of the specified status, roll-up and access rules.</td><td>72 ÷ 100 × 100 = 72%, which meets 70%. Use the coverage report. Coverage counts executed lines and a passing test still needs correct assertions.</td></tr>
+<tr><td><b>QM9 · Report and dashboard accuracy.</b> Figures matching source records ÷ checked figures.</td><td>For illustration, if the ten report cases and the dashboard yield 40 figure comparisons and 39 match, 39 ÷ 40 × 100 = 97.5%. This fails 100%. Reconcile status counts, overdue tasks and resource totals at the selected level.</td></tr>
+<tr><td><b>QM10 · Traceability.</b> Passing link and routing cases ÷ planned cases checked.</td><td>12 ÷ 12 × 100 = 100%. Covers confirmation and edit indicators, department and parent links, roll-up inputs, linked resources and approved report routing.</td></tr>
+</tbody></table>
+<h3>Calculate the 95th percentile page-load time</h3>
+<p>QM8 uses staging load tests with 50 concurrent users over five runs. The number of users is a test condition. The number of recorded page loads is the sample size. The 95th percentile estimates the time within which about 95% of the loads finish.</p>
+<div class="formula">Nearest-rank position = round up (0.95 × number of recorded loads)<br>95th percentile = load time at that position, sorted fastest to slowest</div>
+<p><strong>Teaching method.</strong> The milestone sets the target and conditions without specifying a percentile algorithm. In one illustrative sample of 100 observations, 94 loads take 1.5 seconds, one takes 2.8 seconds, and five take 4.0 seconds. The rank is round up (0.95 × 100) = 95. The 95th value is 2.8 seconds, which meets the strictly under-3-seconds threshold in this sample. The average is (94 × 1.5 + 1 × 2.8 + 5 × 4.0) ÷ 100 = 1.638 seconds. An average can hide slow requests. Use the agreed test tool's consistent percentile method and keep the concurrency and run conditions fixed.</p>
+<h3>What blocks sponsor acceptance?</h3>
+<table><thead><tr><th>Severity</th><th>Typical meaning</th><th>Disposition in M3 §4</th></tr></thead><tbody>
+<tr><td>Critical</td><td>Data loss, serious security failure or system unavailable</td><td>Must be closed before acceptance</td></tr>
+<tr><td>High</td><td>Main function fails without a workaround</td><td>Must be closed before acceptance</td></tr>
+<tr><td>Medium</td><td>Function fails with a workaround</td><td>Fix if time allows, otherwise record in handover when criteria still pass</td></tr>
+<tr><td>Low</td><td>Cosmetic or minor problem</td><td>Backlog if acceptance criteria still pass</td></tr>
+</tbody></table>
+<p><b>Any failed mandatory acceptance criterion blocks acceptance, regardless of defect severity.</b> All technical criteria must pass, hosting must be verified, critical and high defects must be closed, and the sponsor must sign. QC8 prepares the evidence and requests the sponsor's decision at A29.</p>
+</section>
+<section class="chapter">
+<h2 id="risk">13. Project risk management</h2>
+<div class="box def"><span class="tag">Course concept · Project Risk Management tutorial, slides 3–5</span>
+<p>Uncertainty means the outcome is unknown. A risk is an uncertain event or condition that could affect an objective. A threat has an adverse effect and an opportunity has a beneficial one. An issue has already occurred. Record an uncertain price increase in the risk register and an announced increase that applies to the project in the issue log. Overall project risk is the combined effect of uncertainty across the project.</p></div>
+<h3>The seven processes</h3>
+<table><thead><tr><th>Process</th><th>What to do</th></tr></thead><tbody>
+<tr><td>1. Plan risk management</td><td>Agree techniques, categories, rating scales, priorities, roles, reporting, review dates, response funding and acceptable variation.</td></tr>
+<tr><td>2. Identify risks</td><td>Use brainstorming, assumptions, interviews, checklists, lessons learned or SWOT (strengths, weaknesses, opportunities and threats). Record statements and categories.</td></tr>
+<tr><td>3. Perform qualitative analysis</td><td>Rank risks by the probability and impact ratings. Consider urgency and severe consequences as well.</td></tr>
+<tr><td>4. Perform quantitative analysis</td><td>Estimate numerical effects when suitable data is available. CMTS uses illustrative expected monetary value.</td></tr>
+<tr><td>5. Plan responses</td><td>Choose a response strategy and specify what to do, who will own it and what triggers it.</td></tr>
+<tr><td>6. Implement responses</td><td>Authorize and allocate time and money, assign the work and record completion evidence.</td></tr>
+<tr><td>7. Monitor risks</td><td>Review triggers and effectiveness, reassess and record changes, check emerging risks and track corrective actions.</td></tr>
+</tbody></table>
+<div class="box here"><span class="tag">In our project · M3 §5 and WBS 2.2.3 / 4.1.2</span>
+<p>R1 leads the plan and register. The team reviews weekly and at SM1 to SM7, with early attention to High risks and impact-5 threats. Identify risks from the charter, schedule, costs, quality checks and assumptions. Use <b>cause → uncertain event → effect</b>. For example, language and site terminology vary → the AI might miss tasks → rework and a missed SM5 recall target could follow.</p>
+<p>The risk breakdown structure (RBS) groups sources of uncertainty. The work breakdown structure (WBS) decomposes deliverable scope. CMTS uses technical (extraction, sensitive access and reuse), management (handoffs and capacity), resource (adoption) and external (AI supplier) risk categories.</p></div>
+<figure class="plate"><img src="../Milestone_3_Risk_Breakdown_Structure.svg" alt="CMTS risk breakdown: technical, management, resource, and external." width="650" height="144"><figcaption>Approved CMTS risk breakdown structure. M3 §5.3 and tutorial slide 8.</figcaption></figure>
+<h3>Rate probability and impact before scoring</h3>
+<div class="formula">Risk Score = P × I</div>
+<p><b>P</b> is an ordinal probability rating from 1 to 5. <b>I</b> is an ordinal impact rating from 1 to 5. The product is a unitless priority score. Use the highest credible impact on an objective. Probability bands guide judgment. They are planning estimates without measured occurrence history. An impact can be adverse for a threat or beneficial for an opportunity.</p>
+<table><thead><tr><th>Rating</th><th>Probability band</th><th>CMTS impact criteria (M3 §5.4)</th></tr></thead><tbody>
+<tr><td>1</td><td>Very unlikely, up to 10%</td><td>Minor adjustment in one task, with no effect on an objective.</td></tr>
+<tr><td>2</td><td>Unlikely, above 10% to 25%</td><td>Up to one working day of team labor, with no milestone or acceptance effect.</td></tr>
+<tr><td>3</td><td>Possible, above 25% to 50%</td><td>Local recoverable rework or cost change, more than one and up to two working days of effort or schedule effect.</td></tr>
+<tr><td>4</td><td>Likely, above 50% to 75%</td><td>More than two and up to five working days of schedule effect, a milestone quality target at risk or material adoption loss.</td></tr>
+<tr><td>5</td><td>Very likely, above 75%</td><td>More than five working days of schedule effect, sensitive disclosure or acceptance failure threatening handover.</td></tr>
+</tbody></table>
+<figure class="plate matrix"><img src="../Milestone_3_Probability_Impact_Matrix.svg" alt="Approved probability and impact matrix. Low scores 1 to 4, Medium 5 to 14, High 15 to 25." width="650" height="236"><figcaption>Approved CMTS matrix. Find the probability row and the impact column. Low is 1 to 4, Medium is 5 to 14 and High is 15 to 25. Tutorial slide 10 and M3 §5.4.</figcaption></figure>
+<table><thead><tr><th>Risk and reason for the ratings</th><th>Calculation</th><th>Priority</th></tr></thead><tbody>
+<tr><td>RISK-01 · Unfamiliar language and site terms may reduce AI recall at SM5.</td><td>4 × 4 = 16</td><td>High</td></tr>
+<tr><td>RISK-02 · Parallel work may delay a critical handoff by about three working days despite the planned load fitting capacity.</td><td>3 × 4 = 12</td><td>Medium</td></tr>
+<tr><td>RISK-03 · Site staff may stick with paper and chat despite testing and training, reducing adoption benefits.</td><td>3 × 4 = 12</td><td>Medium</td></tr>
+<tr><td>RISK-04 · The supplier may change service terms, with a local recovery of up to two days.</td><td>2 × 3 = 6</td><td>Medium</td></tr>
+<tr><td>RISK-05 · Access controls and sample data limit the chance, while unauthorized transcript disclosure would be severe.</td><td>2 × 5 = 10</td><td>Medium</td></tr>
+<tr><td>RISK-06 · Compatible test fixtures may save six hours with no gate or acceptance effect.</td><td>3 × 2 = 6</td><td>Medium</td></tr>
+</tbody></table>
+<p>RISK-01 has top priority because it can put an approved milestone target at risk and scores 16. Review RISK-05 early as well because sensitive access or a failed acceptance criterion can block handover. Severity and urgency can matter even when a product of two ratings is only Medium. Use the rating P in this table. It is neither a percentage nor a dollar estimate.</p>
+<h3>Put a dollar value on a scenario</h3>
+<div class="formula">EMV = estimated probability × monetary impact if the event occurs</div>
+<p><b>EMV</b> is Expected Monetary Value in USD for CMTS. Estimated probability is a likelihood from 0 to 1, so 55% becomes 0.55. Monetary impact is the signed change if the event occurs, measured here in USD. A threat is negative and a saving is positive. For labor, hours × the applicable USD/hour gives USD. The scenarios in M3 §5.5 use approved rates and the A13 AI allowance. The probabilities, extra hours, usage uplift and hours saved are illustrative estimates requiring confirmation.</p>
+<table class="emv"><thead><tr><th>Risk</th><th>Probability and impact if it happens</th><th>EMV and reading (USD)</th></tr></thead><tbody>
+<tr><td>RISK-01</td><td>55% = 0.55. Retest and rework: 16 h × $28/h (R4) = −$448.</td><td>0.55 × (−$448) = <b>−$246.40</b> expected rework cost.</td></tr>
+<tr><td>RISK-02</td><td>35% = 0.35. Handoff recovery: 8 h × $30/h (R1) + 16 h × $28/h (R3) = $240 + $448, giving −$688.</td><td>0.35 × (−$688) = <b>−$240.80</b> expected recovery cost.</td></tr>
+<tr><td>RISK-03</td><td>30% = 0.30. Additional coaching: 12 h × $24/h (R2) + 4 h × $30/h (R1) = $288 + $120, giving −$408.</td><td>0.30 × (−$408) = <b>−$122.40</b> expected project support cost.</td></tr>
+<tr><td>RISK-04</td><td>20% = 0.20. Verify service change: 8 h × $28/h (R4) = $224. Add 0.50 × $120 = $60, giving −$284.</td><td>0.20 × (−$284) = <b>−$56.80</b> expected supplier-related cost.</td></tr>
+<tr><td>RISK-05</td><td>15% = 0.15. Technical response: 8 h × $30/h (R1) + 24 h × $28/h (R3) = $240 + $672, giving −$912.</td><td>0.15 × (−$912) = <b>−$136.80</b> expected technical response cost.</td></tr>
+<tr><td>RISK-06</td><td>40% = 0.40. Six fewer hours after the reuse check: 6 h × $28/h (R3) = +$168.</td><td>0.40 × (+$168) = <b>+$67.20</b> expected saving.</td></tr>
+</tbody></table>
+<div class="box here"><span class="tag">In our project · Net expected monetary effect</span>
+<p>Threat subtotal = −$246.40 − $240.80 − $122.40 − $56.80 − $136.80 = <b>−$803.20</b>. Opportunity subtotal = <b>+$67.20</b>. Net = −$803.20 + $67.20 = <b>−$736.00</b>.</p>
+<p>EMV is an expectation under these inputs. For example, the A13 language rework scenario costs $448 if it occurs, though the weighted result is $246.40. The actual project outcome depends on which events occur. Handoff recovery excludes AI and security rework, and the supplier scenario excludes language tuning. Adoption losses and the impact of disclosure beyond technical response are unpriced. Decide reserve funding through the approved review process. The $3,415 contingency and $39,440 total budget still apply.</p></div>
+<p>Other techniques in tutorial slide 12 include decision trees to compare decisions under uncertainty, Monte Carlo simulation to estimate a distribution of schedule or cost outcomes, and sensitivity analysis to identify inputs with the greatest influence. These are course concepts. M3 §5 documents the CMTS EMV analysis.</p>
+<h3>Plan a response, watch the trigger</h3>
+<table><thead><tr><th>Threat strategies (slide 14)</th><th>Opportunity strategies (slide 15)</th></tr></thead><tbody>
+<tr><td><b>Avoid</b> the source of the threat.</td><td><b>Exploit</b> so the opportunity occurs.</td></tr>
+<tr><td><b>Mitigate</b> by reducing probability or impact.</td><td><b>Enhance</b> by increasing probability or benefit.</td></tr>
+<tr><td><b>Transfer</b> financial liability or responsibility.</td><td><b>Share</b> with a partner who can help realize the benefit.</td></tr>
+<tr><td><b>Accept</b> exposure and prepare a contingency if warranted.</td><td><b>Accept</b> the upside and take it if it occurs.</td></tr>
+<tr><td><b>Escalate</b> when a decision exceeds project authority.</td><td><b>Escalate</b> when an opportunity exceeds project authority.</td></tr>
+</tbody></table>
+<p>The risk register records the risk ID, statement, category, ratings, score, priority, response, owner, trigger and status. RISK identifiers differ from R1 to R4, the team roles. The risk owner watches exposure and proposes action. The action owner executes an assigned response, tracks its due date and records evidence.</p>
+<table><thead><tr><th>Risk owner and strategy</th><th>Trigger and planned response (M3 §5.7)</th></tr></thead><tbody>
+<tr><td>RISK-01 · R4 · Mitigate</td><td>Recall below 70%, missing source sentence or timed case at least 60 seconds. Check the sample set and retain human review, then retest.</td></tr>
+<tr><td>RISK-02 · R1 · Mitigate</td><td>Next week's role load above 100% or a forecast late critical handoff. Review sequencing or submit a change request.</td></tr>
+<tr><td>RISK-03 · R2 · Mitigate</td><td>Fewer than 18 of 20 unaided successes or site users expect to keep using paper or chat. Involve users in design, test at A24 and train at A28.</td></tr>
+<tr><td>RISK-04 · R4 · Mitigate</td><td>Provider restriction or forecast AI usage cost above $120. Review terms and check alternatives against QC3 via the planned interface.</td></tr>
+<tr><td>RISK-05 · R3 · Mitigate</td><td>Real data proposed for testing or unauthorized-access check fails. Use team-authored samples, test permissions and log an issue if exposure occurs.</td></tr>
+<tr><td>RISK-06 · R3 · Enhance</td><td>A23 proves the fixtures cover the A25 regression cases. Reuse them and measure net hours saved.</td></tr>
+</tbody></table>
+<p>All six responses are open and planned. Use team-authored data to avoid real-data exposure during development and testing. A trigger is a sign to act. Residual risk remains after a response, such as ambiguous terms after AI tuning. A secondary risk is created by a response, such as reduced recall after changing providers. Reassess both. Review effectiveness against evidence, update ratings and status, and record decisions, owners and dates in the WBS 4.1.2 corrective-action log. Link realized threats to issue records. Escalate severe, High or out-of-authority decisions, and route baseline changes through WBS 4.1.3 and M3 §6.</p>
+<h3>Exam practice · Campus booking system (tutorial slides 18–19)</h3>
+<p>The class has eight weeks to deliver a campus event booking system. Here <b>P</b> and <b>I</b> are ordinal grades from 1 to 5. Multiply them to get the unitless score and look up the priority. For EMV, convert the given probability percentage to a decimal and multiply by the signed loss in Egyptian pounds (EGP). The supplied grades and percentages are separate inputs to this exercise.</p>
+<table><thead><tr><th>Threat</th><th>Score</th><th>Signed EMV in EGP</th><th>Mitigation and owner</th></tr></thead><tbody>
+<tr><td>Late integration</td><td>4 × 5 = 20, High</td><td>40% → 0.40 × (−10,000) = −4,000</td><td>Integrate early · Tech lead</td></tr>
+<tr><td>Staff absence</td><td>3 × 3 = 9, Medium</td><td>30% → 0.30 × (−6,000) = −1,800</td><td>Cross-train · Team lead</td></tr>
+<tr><td>Hosting outage</td><td>2 × 4 = 8, Medium</td><td>15% → 0.15 × (−8,000) = −1,200</td><td>Prepare failover · DevOps lead</td></tr>
+</tbody></table>
+<p>Net signed EMV is −4,000 − 1,800 − 1,200 = <b>−EGP 7,000</b>, an expected loss of EGP 7,000. Work first on late integration because 20 falls in the High band and the expected loss is the largest. The course opportunity is reusing existing modules. Enhance it by evaluating module fit early. The exercise supplies no savings or probability for the opportunity, so the amount above covers the three threats only.</p>
+</section>
+<section class="chapter">
+<h2 id="discussion">14. Final integration and discussion preparation</h2>
+<div class="box def"><span class="tag">Course concept · Process Groups and Integration tutorial</span>
+<p>Integration keeps the scope, schedule, cost, quality requirements and risk decisions consistent. The course presentation allows 10 minutes per team followed by 5 minutes of questions, with up to 10 slides and a part for every team member.</p></div>
+<div class="box here"><span class="tag">In our project · The three approved milestones</span>
+<p>M1 defines the objectives, WBS, deliverable families and acceptance criteria. M2 gives those outputs activities, dependencies, duration, assigned hours and cost. The final 12-page M3 specifies quality evidence in §§1–4, risk management in §5, the integrated report in §6 and the presentation in §7. Its central table ties each of D1 to D8 to the WBS, activities, finish, cost, criteria and quality objectives. The family costs sum to the $34,147 base cost.</p>
+<p>D1 scheduled work finishes with A30 on working day 83, 28 April 2027. Signed acceptance and closure evidence are due at SM7 on day 85, 30 April 2027. The day-83 finish is a scheduled work boundary. Day 85 includes the acceptance and closure milestone.</p>
+<p><b>Hypothetical A21 deferral.</b> Removing A21 and its link into SM5 leaves SM5 at the latest of A20 day 63 and A22 day 62, so it moves from day 66 to 63. Other schedule inputs held constant, the controlling downstream chain moves three days earlier: 85 − (66 − 63) = <b>82 working days</b>. The scope change to WBS 3.7.2 and the corresponding AC9 revision require approval. The approved plan remains 85 days.</p>
 </div>
-<p>The course has no template for a final report. It does say that Close Project or Phase is the integration process in the closing group, and that its output is the final transition and the final report. The idea of integration is that scope, time, cost and quality must tell one consistent story.</p>
-<div class="box here"><span class="tag">In our project (M3 sections 5 and 6)</span>
-<p>The final integrated report has a project summary table (8 deliverable families, 5 process groups, 17 deliverable groups, 49 work packages, 30 activities, 85 days, $39,440), then a scope, schedule, cost and quality summary, the plan across the five process groups and the change control path. Its central table joins each deliverable D1 to D8 to its activities, finish day, cost, acceptance criteria and quality objectives. The costs in that table add up to the base cost of $34,147, which is the check that nothing was lost.</p>
-<p>The presentation has 10 slides in the course order, and adds slides on schedule, budget, quality and integration, because the last milestone covers them. Slides 1 to 3 go to Mohamud, 4 and 5 to Mohamed Mustafa, 6 to 8 to MohamedElghali and 9 and 10 to Nour El Deen, which satisfies "every member presents". The split is a suggestion the team can change.</p>
-</div>
+<h3>Approved presentation outline (M3 §7)</h3>
+<p>Each slide gets one minute. A30 covers preparation. Live session date and delivery effort still need confirmation.</p>
+<table><thead><tr><th>Slide</th><th>Title and what to cover</th><th>Presenter</th></tr></thead><tbody>
+<tr><td>1</td><td>Problem and objectives. Lost meeting decisions and SMART objectives O1 to O4.</td><td>Mohamud Abdi Hassan</td></tr>
+<tr><td>2</td><td>Product and scope. Eight features, exclusions and D1 to D8.</td><td>Mohamud Abdi Hassan</td></tr>
+<tr><td>3</td><td>Stakeholders. Power and interest grid with sponsor, managers, department heads, site staff, subcontractors and AI provider.</td><td>Mohamud Abdi Hassan</td></tr>
+<tr><td>4</td><td>Constraints and trade-offs. Six linked constraints and the hypothetical A21 deferral with AC9 approval.</td><td>Mohamed Mustafa Fathi</td></tr>
+<tr><td>5</td><td>Outputs, outcomes, benefits and success criteria. CMTS, same-day tasks, shorter reporting and fewer overdue tasks, with measures.</td><td>Mohamed Mustafa Fathi</td></tr>
+<tr><td>6</td><td>Plan across the five process groups. Show the work in each group.</td><td>MohamedElghali Elrasheed</td></tr>
+<tr><td>7</td><td>Schedule. WBS, Gantt, critical path and 30 April 2027 finish.</td><td>MohamedElghali Elrasheed</td></tr>
+<tr><td>8</td><td>Budget. Resources, cost breakdown, reserves and $39,440 total.</td><td>MohamedElghali Elrasheed</td></tr>
+<tr><td>9</td><td>Quality. Eight objectives, thirteen metrics, assurance activities and tests.</td><td>Nour El Deen Mahmoud said</td></tr>
+<tr><td>10</td><td>Integration and close. Deliverable trace table and change control.</td><td>Nour El Deen Mahmoud said</td></tr>
+</tbody></table>
+<h3>Planning assumptions to bring up in the discussion</h3>
+<p>M1 and M2 assume a Monday-to-Friday calendar with no holidays, eight hours per day, available team roles and sponsor review within two working days. At SM1 no separate review wait is modeled. At SM2 the two review windows overlap. Reconcile approved scope and have both baselines and the quality plan ready before A10. Confirm sponsor and user availability, including A29.</p>
+<p>M2 assumes agreed A08 interfaces and usable fixtures for A17 to A19, a stable report format for the A20/A21 overlap, and a way to include same-day fixes in the manual before training. Confirm the hosting term, AI service pricing and volumes, and role-rate and funding assumptions. The project uses team-authored samples. The academic planned-value profile differs from the XML's fixed-cost accrual convention, and native Microsoft Project import remains unverified.</p>
+<p>Unconfirmed effort includes detailed risk planning (A05 candidate), cross-role quality assurance, recurring status reporting, risk review and corrective action, routine change control, and the closure archive and lessons record. A WBS link or zero-duration gate identifies responsibility or timing. It does not estimate labor. Confirm the live presentation timing and effort separately. Risk response effort and funding require confirmation, along with the illustrative EMV inputs and unpriced effects. Benefits are measured in a later pilot.</p>
+<h3>Questions to rehearse together</h3>
+<table><thead><tr><th>Ask</th><th>Answer in your own words</th></tr></thead><tbody>
+<tr><td>Why use PERT?</td><td>Three estimates expose uncertainty. PERT weights the most likely estimate four times. For A13, the exact 64 ÷ 6 days becomes 11 scheduled days.</td></tr>
+<tr><td>How did we find the critical path and float?</td><td>Walk the network forward with the largest start bounds and backward with the tightest latest-start bounds. Subtract ES from LS. The driving chain ends at 85, A07 has zero float and A13 has four days.</td></tr>
+<tr><td>How are hours and costs estimated?</td><td>Use whole scheduled days, eight hours per day and the assigned fraction. Price each role at its hourly rate and add non-labor. A13 is 88 hours at $28 plus $120, or $2,584.</td></tr>
+<tr><td>Why is the budget $39,440?</td><td>Base cost $34,147 plus $3,415 contingency makes BAC $37,562. Adding $1,878 management reserve gives $39,440. That last reserve sits outside BAC.</td></tr>
+<tr><td>Why is final PV $34,147?</td><td>By SM7 all distributed activity budgets are scheduled. Contingency is undistributed. EV reaches that amount only when all that work is complete on the same budget allocation.</td></tr>
+<tr><td>How do SPI and CPI differ?</td><td>Both put EV in the numerator. SPI compares it with PV to assess schedule work value. CPI compares it with actual spending to assess cost efficiency.</td></tr>
+<tr><td>How do QA, QC and Validate Scope differ?</td><td>QA checks the process, QC checks the deliverable, and Validate Scope is the sponsor's formal acceptance of the verified result.</td></tr>
+<tr><td>How do we calculate AI recall?</td><td>Count distinct correctly matched reference tasks across the ten samples, divide by all reference tasks, and convert to a percentage. A repeated proposal adds no new match.</td></tr>
+<tr><td>How do we identify and prioritize risks?</td><td>Start with the charter and assumptions, state cause, possible event and effect, pick a category, then multiply the two ratings. RISK-01 scores 16, High, because it threatens recall at SM5.</td></tr>
+<tr><td>Risk Score versus EMV?</td><td>Scores use two 1-to-5 grades and set priority. EMV multiplies a decimal chance by a signed financial impact to estimate a monetary effect.</td></tr>
+<tr><td>Why is net EMV −$736?</td><td>The five threat scenarios give −$803.20. The reuse opportunity adds +$67.20.</td></tr>
+<tr><td>Why does contingency differ from EMV?</td><td>The $3,415 contingency comes from the approved 10% planning assumption. EMV averages modeled effects, leaves some impacts unpriced and says nothing about how much a response needs if it is authorized.</td></tr>
+<tr><td>Which Medium threat should we see early?</td><td>RISK-05. Its impact grade is 5 because unauthorized access could disclose sensitive content and block handover.</td></tr>
+<tr><td>How will we measure benefits and respond to changes?</td><td>Track same-day task capture, report preparation time and overdue tasks in a post-handover pilot. The sponsor and project manager assess and decide baseline changes together.</td></tr>
+</tbody></table>
 <h3>What the course rubric rewards</h3>
 <table>
 <tr><th>Criterion</th><th class="n">Marks</th><th>What a strong team shows</th></tr>
@@ -440,65 +702,87 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <tr><td>Process-group plan</td><td class="n">3</td><td>Correct, specific activities per group</td></tr>
 <tr><td>Delivery and Q&amp;A</td><td class="n">4</td><td>Clear, on time, everyone presents, good answers</td></tr>
 </table>
-<p>The Q&amp;A is where the course tests whether you understood your own plan. The questions it suggests are: how will you measure that benefit, who decides if scope changes, what happens if the deadline moves forward, and which stakeholder is most likely to resist. M3 has a prepared answer to each, taken from the same numbers as above.</p>
 </section>
-
-<section>
-<h2>12. Cheat sheet</h2>
-<div class="two">
-<div>
-<h3 style="margin-top:0">Formulas</h3>
-<table>
-<tr><td>PERT</td><td class="mono">(O + 4M + P) / 6</td></tr>
-<tr><td>Standard deviation</td><td class="mono">(P - O) / 6</td></tr>
-<tr><td>Forward pass</td><td class="mono">EF = ES + duration</td></tr>
-<tr><td>Backward pass</td><td class="mono">LS = LF - duration</td></tr>
-<tr><td>Float</td><td class="mono">LS - ES = LF - EF</td></tr>
-<tr><td>Schedule performance</td><td class="mono">SPI = EV / PV</td></tr>
-<tr><td>NPV</td><td class="mono">benefit x factor - cost</td></tr>
-<tr><td>Simple ROI</td><td class="mono">(benefits - cost) / cost</td></tr>
-<tr><td>Labor cost</td><td class="mono">hours x rate</td></tr>
-<tr><td>Cost baseline</td><td class="mono">base cost + contingency</td></tr>
-<tr><td>Project budget</td><td class="mono">baseline + management reserve</td></tr>
-</table>
-</div>
-<div>
-<h3 style="margin-top:0">Ways to tell similar terms apart</h3>
-<table>
-<tr><td>Output, outcome, benefit</td><td>Built, changed, worth it</td></tr>
-<tr><td>Work package, activity</td><td>Noun, verb</td></tr>
-<tr><td>Milestone</td><td>Zero duration</td></tr>
-<tr><td>Lead, lag</td><td>Overlap, wait</td></tr>
-<tr><td>Crashing, fast tracking</td><td>Adds cost, adds risk</td></tr>
-<tr><td>Duration, effort</td><td>Calendar time, person time</td></tr>
-<tr><td>Control Quality, Validate Scope</td><td>Is it correct, is it accepted</td></tr>
-<tr><td>Quality assurance, quality control</td><td>Prevent, find</td></tr>
-<tr><td>Contingency, management reserve</td><td>Known risks, unknown problems</td></tr>
-<tr><td>Charter, scope statement</td><td>High-level, detailed</td></tr>
-<tr><td>Process group, phase</td><td>Management activity, product work over time</td></tr>
-</table>
-</div>
-</div>
-
-<h3>Our project in numbers</h3>
-<table>
-<tr><th>Scope (M1)</th><th>Time (M2)</th><th>Cost (M2)</th><th>Quality (M3)</th></tr>
-<tr><td>8 deliverable families<br>5 process groups<br>17 deliverable groups<br>49 work packages<br>10 acceptance criteria<br>4 objectives</td><td>30 activities<br>7 milestones<br>57 links<br>85 working days<br>4 Jan to 30 Apr 2027<br>17 critical activities</td><td>1,236 hours<br>Base cost $34,147<br>Baseline $37,562<br>Budget $39,440</td><td>8 objectives<br>13 metrics<br>8 assurance activities<br>8 tests</td></tr>
-</table>
-
-<h3>Mistakes the course warns about</h3>
-<ul>
-<li>Calling a project "complete" when it is not "successful": completion is necessary, not sufficient.</li>
-<li>Listing the system as a benefit. It is an output.</li>
-<li>Writing a WBS as a list of tasks. It lists deliverables.</li>
-<li>Thinking the critical path is the riskiest work. It is the longest path.</li>
-<li>Compressing a non-critical activity. It saves nothing.</li>
-<li>Letting small changes skip change control. They cause scope creep and gold plating.</li>
-<li>Thinking the PM issues the charter. The sponsor issues it.</li>
-<li>Treating process groups as one-after-another phases. They overlap and repeat.</li>
-</ul>
-<p class="small">Open items for the team: name who holds roles R1 to R4 (and so who is project manager), confirm the hourly rates and reserves, open the XML in Microsoft Project, and decide the presenter split.</p>
+<section class="chapter">
+<h2 id="formulas">15. Formula reference</h2>
+<p>Use this section for quick recall. The worked sections give the inputs, arithmetic and interpretation. Unless a course example uses another currency, costs below are USD.</p>
+<h3>Project selection · §5</h3>
+<table><thead><tr><th>Formula</th><th>Names, meanings and units</th></tr></thead><tbody>
+<tr><td>Discount factor = 1 ÷ (1 + r)<sup>t</sup></td><td>r = annual discount rate as a decimal. t = years after investment. Discount factor is unitless.</td></tr>
+<tr><td>NPV = sum of (net cash flow × its discount factor) − initial cost</td><td>NPV = Net Present Value in dollars today. Net cash flow = each year's cash received minus cash paid, in dollars. Initial cost is year-zero dollars.</td></tr>
+<tr><td>Simple ROI = (total benefits − total cost) ÷ total cost × 100</td><td>ROI = Return on Investment, percent. Undiscounted benefits and costs use the same currency and period.</td></tr>
+<tr><td>Payback = full years + unrecovered cost ÷ next annual inflow</td><td>Payback and full years are years. Unrecovered cost is the dollar balance after the full years. Next inflow is dollars per year, assumed steady within the recovery year.</td></tr>
+<tr><td>Weighted score = sum of (weight × option rating)</td><td>Weights are unitless fractions totaling 1. Ratings and result are points on a common scale.</td></tr>
+</tbody></table>
+<h3>Time estimation · §7 and M2 §3</h3>
+<table><thead><tr><th>Formula</th><th>Names, meanings and units</th></tr></thead><tbody>
+<tr><td>PERT expected duration = (O + 4 × M + P) ÷ 6</td><td>PERT = Program Evaluation and Review Technique. O, M and P are optimistic, most likely and pessimistic durations. Inputs and result are working days.</td></tr>
+<tr><td>SD = (P − O) ÷ 6. Variance = SD².</td><td>SD = Standard Deviation (working days), an estimate of spread. Variance is in working days squared. Square the unrounded SD.</td></tr>
+<tr><td>Scheduled duration = nearest whole working day</td><td>Round the exact estimate for each activity to plan CPM, hours and cost. Milestone duration is zero.</td></tr>
+</tbody></table>
+<h3>CPM · §8 and M2 §5</h3>
+<table><thead><tr><th>Formula</th><th>Names, meanings and units</th></tr></thead><tbody>
+<tr><td>EF = ES + d. LF = LS + d. TF = LS − ES = LF − EF.</td><td>ES and EF = earliest feasible start and finish. LS and LF = latest start and finish preserving project completion. These are working-day boundaries. d = scheduled duration in working days. TF = Total Float, the allowed delay in working days.</td></tr>
+<tr><td>ES of B = largest start bound. FS: EF of A + L. SS: ES of A + L. FF: EF of A + L − duration of B. SF: ES of A + L − duration of B.</td><td>A = predecessor, B = successor, L = signed lead or lag in working days. FS = finish-to-start, SS = start-to-start, FF = finish-to-finish, SF = start-to-finish. Use the bounds from every predecessor.</td></tr>
+<tr><td>LS of A = tightest upper bound. FS: LS of B − L − duration of A. SS: LS of B − L. FF: LF of B − L − duration of A. SF: LF of B − L.</td><td>Use the same units and link names. Start at the project finish and take the smallest of the successor limits.</td></tr>
+<tr><td>Crash cost per day = (crash cost − normal cost) ÷ (normal duration − crash duration)</td><td>Normal and crash costs are activity dollars. Durations are working days. Result is added dollars per working day saved.</td></tr>
+</tbody></table>
+<h3>Resources · §9 and M2 §6</h3>
+<table><thead><tr><th>Formula</th><th>Names, meanings and units</th></tr></thead><tbody>
+<tr><td>Effort = scheduled duration × daily hours × assignment fraction</td><td>Duration is working days, daily hours are hours per working day and assignment fraction is the role's share of a day. Effort is person-hours. Divide by daily hours for person-days.</td></tr>
+<tr><td>Individual capacity = available days × daily hours. Team capacity = sum of individual capacities.</td><td>Available days come from the working calendar. Daily hours come from the role's availability. Capacities are hours.</td></tr>
+<tr><td>Utilization = assigned hours ÷ available hours × 100</td><td>Use the same person or team and period for numerator and denominator. Result is percent. Sum daily assignment fractions to check overallocation against 1.00.</td></tr>
+</tbody></table>
+<h3>Cost estimation · §10 and M2 §§6–7</h3>
+<table><thead><tr><th>Formula</th><th>Names, meanings and units</th></tr></thead><tbody>
+<tr><td>Labor cost = assigned hours × hourly rate. Activity cost = sum of labor + non-labor.</td><td>Hourly rate is dollars per person-hour. Non-labor is purchased inputs in dollars. Results are dollars. For parametric estimating, use applicable dollars per unit × quantity in units.</td></tr>
+<tr><td>PERT cost = (O + 4 × M + P) ÷ 6. Triangular cost = (O + M + P) ÷ 3. Approximate cost SD = (P − O) ÷ 6.</td><td>O, M and P are optimistic, most likely and pessimistic costs in dollars. Estimates and SD (Standard Deviation) are dollars. These use scenario costs instead of duration estimates.</td></tr>
+</tbody></table>
+<h3>Budgeting · §10 and M2 §8</h3>
+<table><thead><tr><th>Formula</th><th>Names, meanings and units</th></tr></thead><tbody>
+<tr><td>Base cost = labor + non-labor. Contingency = base cost × contingency fraction. BAC = base cost + rounded contingency.</td><td>Labor and non-labor are costs summed once by activity. Base cost, contingency and BAC (Budget at Completion) are dollars. CMTS contingency fraction is 0.10.</td></tr>
+<tr><td>Management reserve = BAC × management reserve fraction. Project budget = BAC + rounded management reserve.</td><td>All amounts are dollars. CMTS management reserve fraction is 0.05. The budget includes both reserves.</td></tr>
+</tbody></table>
+<h3>Earned value · §11, M2 §8 and M3 §2</h3>
+<table><thead><tr><th>Formula</th><th>Names, meanings and units</th></tr></thead><tbody>
+<tr><td>PV = sum of scheduled budget. EV = sum of (activity budget × completed fraction).</td><td>PV = Planned Value and EV = Earned Value at the status date, in dollars on the same distributed budget basis. Completion fraction is a verified share from 0 to 1.</td></tr>
+<tr><td>SV = EV − PV. CV = EV − AC. SPI = EV ÷ PV. CPI = EV ÷ AC.</td><td>AC = Actual Cost, dollars spent. SV (Schedule Variance) and CV (Cost Variance) are dollars. SPI (Schedule Performance Index) and CPI (Cost Performance Index) are unitless ratios. Multiply SPI by 100 for QM12 percent.</td></tr>
+<tr><td>EAC = BAC ÷ CPI, or AC + (BAC − EV). ETC = EAC − AC. VAC = BAC − EAC.</td><td>BAC = Budget at Completion. EAC = Estimate at Completion, ETC = Estimate to Complete and VAC = Variance at Completion, all in dollars. Choose current-cost-efficiency or remaining-work-at-plan assumptions for EAC.</td></tr>
+<tr><td>TCPI = (BAC − EV) ÷ (BAC − AC)</td><td>To-Complete Performance Index, the unitless efficiency needed on remaining work to hit BAC. Both differences are in dollars.</td></tr>
+</tbody></table>
+<h3>Quality metrics · §12 and M3 §§2–4</h3>
+<table><thead><tr><th>Formula</th><th>Names, meanings and units</th></tr></thead><tbody>
+<tr><td>Percentage = eligible successes ÷ eligible observations × 100</td><td>Use matching counts. For recall use distinct matched reference tasks / all reference tasks. For source sentences use covered proposals / all proposals. For acceptance and permissions use criteria or cases passed / total criteria or cases. For usability use unaided attempts / all attempts.</td></tr>
+<tr><td>Same percentage rule for reviews, line coverage, accuracy and traceability</td><td>Reviewed before merge / merged changes. Executed executable lines / in-scope executable lines. Figures matched / figures checked. Traceability cases passed / cases checked.</td></tr>
+<tr><td>Average satisfaction = ratings sum ÷ respondent count. Percentile rank = round up (0.95 × recorded load count).</td><td>Average satisfaction is points out of 5. Rank is the position in a sorted list, from 1. The load time at that position is the 95th percentile in seconds (nearest-rank teaching method).</td></tr>
+</tbody></table>
+<h3>Risk management · §13 and M3 §5</h3>
+<table><thead><tr><th>Formula</th><th>Names, meanings and units</th></tr></thead><tbody>
+<tr><td>Risk Score = P × I</td><td>P = Probability rating and I = Impact rating, both ordinal 1 to 5. The result is unitless. Low 1 to 4, Medium 5 to 14, High 15 to 25.</td></tr>
+<tr><td>EMV = probability × monetary impact. Net EMV = sum of signed EMVs.</td><td>EMV = Expected Monetary Value in the stated currency. Probability is a unitless decimal from 0 to 1. Monetary impact is the signed effect if the event occurs, in the same currency as EMV.</td></tr>
+</tbody></table>
 </section>
-
+<section class="chapter">
+<h2 id="practice">16. Practice with worked solutions</h2>
+<p>One person reads the question and the other talks through the inputs, the calculation and what the answer means. Cover the solution before trying it.</p>
+<h3>1. Estimate A25's duration (M2 §3)</h3>
+<p><b>Question.</b> Optimistic, most likely and pessimistic durations are 3, 4 and 8 working days. Find PERT, standard deviation, variance and scheduled duration.</p>
+<p><b>Solution.</b> Expected duration = (3 + 4 × 4 + 8) ÷ 6 = 27 ÷ 6 = 4.50 working days. Standard deviation = (8 − 3) ÷ 6 = 5/6 ≈ 0.83 working days. Variance = (5/6)² = 25/36 ≈ 0.69 working days squared. The approved scheduled duration is 5 working days. Use the exact fraction before squaring.</p>
+<h3>2. Work a CPM branch (M2 §§2 and 5)</h3>
+<p><b>Question.</b> A03 and A04 finish at days 13 and 12, with FS lags of 2 into SM2. SM2 has zero duration and latest start at 15. A04 has duration 3, early start 9 and another FS successor A06 with latest start 20. Find the gate's early day and A04 float.</p>
+<p><b>Solution.</b> Predecessor bounds are 13 + 2 = 15 and 12 + 2 = 14. The gate occurs at the larger bound, day 15. The backward A04 bounds are 15 − 2 − 3 = 10 and 20 − 3 = 17. Its latest start is day 10 and float is 10 − 9 = 1 working day.</p>
+<h3>3. Convert A02 labor to cost (M2 §§6–7)</h3>
+<p><b>Question.</b> Over six working days, R1 is at 100% and R2 at 50% on an eight-hour day. Rates are $30 and $24 per hour. Find hours and total labor cost.</p>
+<p><b>Solution.</b> R1 is 6 × 8 × 1.00 = 48 hours. R2 is 6 × 8 × 0.50 = 24 hours. Effort is 72 person-hours. Labor costs 48 × $30 + 24 × $24 = $1,440 + $576 = $2,016. Two people can supply more than six person-days inside six elapsed days.</p>
+<h3>4. Compare schedule and cost at SM1 (hypothetical, M2 §8 and M3 §2)</h3>
+<p><b>Question.</b> Planned Value is the approved $720. Assume Earned Value is $648 and Actual Cost is $750. Find both variances and indices. Does the 90% review trigger fire?</p>
+<p><b>Solution.</b> Schedule Variance = $648 − $720 = −$72. Cost Variance = $648 − $750 = −$102. Schedule Performance Index = 648 ÷ 720 = 0.90, exactly the threshold, so it does not trigger the below-90% rule. Schedule work value is still behind parity at 1.00. Cost Performance Index = 648 ÷ 750 = 0.864, so the work earned less than it cost.</p>
+<h3>5. Recalculate an EMV when one assumption changes (hypothetical, M3 §5)</h3>
+<p><b>Question.</b> For RISK-06 suppose the probability is 0.25 and the net saving still equals 6 hours at $28/hour. Find the revised EMV and net effect if threat EMV stays −$803.20. What happens to the qualitative rating under the same scales if the impact stays 2?</p>
+<p><b>Solution.</b> Impact = 6 × $28 = +$168. EMV = 0.25 × $168 = +$42.00. Net = −$803.20 + $42.00 = −$761.20. A 25% chance falls at the top of P2. With I2 the score becomes 2 × 2 = 4 (Low). These are practice inputs. Keep the approved RISK-06 figures and reserve in the project baseline.</p>
+<h3>6. Work a percentage without double counting (hypothetical, M3 §2)</h3>
+<p><b>Question.</b> Across the ten transcripts there are 80 reference tasks. The AI matches 58 distinct tasks and repeats five of those proposals. What is recall?</p>
+<p><b>Solution.</b> Recall = 58 matched reference tasks ÷ 80 reference tasks × 100 = 72.5%, meeting the 70% threshold. The five repeats leave the numerator at 58. Check source-sentence coverage and timed processing separately.</p>
+</section>
 </body>
 </html>
