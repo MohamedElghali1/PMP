@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="144" viewBox="0 0 650 144" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif" fill="#000">
+  <title id="title">CMTS risk breakdown structure</title>
+  <path d="M325 45 V64 M82 64 H568 M82 64 V81 M244 64 V81 M406 64 V81 M568 64 V81" fill="none" stroke="#000" stroke-width="1.25"/>
+  <rect x="233" y="9" width="184" height="36" rx="3" fill="#fff" stroke="#000"/>
+  <text x="325" y="32" text-anchor="middle" font-size="16" font-weight="600">CMTS project risks</text>
+  <rect x="7" y="81" width="150" height="30" rx="3" fill="#f4f4f4" stroke="#000"/>
+  <text x="82" y="101" text-anchor="middle" font-size="15" font-weight="600">Technical</text>
+  <text x="82" y="131" text-anchor="middle" font-size="13" font-weight="400">Extraction, access, fixtures</text>
+  <rect x="169" y="81" width="150" height="30" rx="3" fill="#f4f4f4" stroke="#000"/>
+  <text x="244" y="101" text-anchor="middle" font-size="15" font-weight="600">Management</text>
+  <text x="244" y="131" text-anchor="middle" font-size="13" font-weight="400">Capacity and handoffs</text>
+  <rect x="331" y="81" width="150" height="30" rx="3" fill="#f4f4f4" stroke="#000"/>
+  <text x="406" y="101" text-anchor="middle" font-size="15" font-weight="600">Resource</text>
+  <text x="406" y="131" text-anchor="middle" font-size="13" font-weight="400">Site adoption</text>
+  <rect x="493" y="81" width="150" height="30" rx="3" fill="#f4f4f4" stroke="#000"/>
+  <text x="568" y="101" text-anchor="middle" font-size="15" font-weight="600">External</text>
+  <text x="568" y="131" text-anchor="middle" font-size="13" font-weight="400">AI provider</text>
+</svg>

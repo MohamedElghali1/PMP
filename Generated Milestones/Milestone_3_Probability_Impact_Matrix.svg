@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="236" viewBox="0 0 650 236" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif" fill="#000">
+  <title id="title">CMTS five-by-five probability and impact matrix</title>
+  <text x="25" y="97" text-anchor="middle" font-size="15" font-weight="600" transform="rotate(-90 25 97)">Probability</text>
+  <text x="69" y="37" text-anchor="middle" font-size="15" font-weight="400">5</text>
+  <rect x="89" y="17" width="51" height="31" fill="#fff6a1" stroke="#fff"/>
+  <text x="114.5" y="37" text-anchor="middle" font-size="15" font-weight="400">5</text>
+  <rect x="140" y="17" width="51" height="31" fill="#fff6a1" stroke="#fff"/>
+  <text x="165.5" y="37" text-anchor="middle" font-size="15" font-weight="400">10</text>
+  <rect x="191" y="17" width="51" height="31" fill="#ffb1b1" stroke="#fff"/>
+  <text x="216.5" y="37" text-anchor="middle" font-size="15" font-weight="400">15</text>
+  <rect x="242" y="17" width="51" height="31" fill="#ffb1b1" stroke="#fff"/>
+  <text x="267.5" y="37" text-anchor="middle" font-size="15" font-weight="400">20</text>
+  <rect x="293" y="17" width="51" height="31" fill="#ffb1b1" stroke="#fff"/>
+  <text x="318.5" y="37" text-anchor="middle" font-size="15" font-weight="400">25</text>
+  <text x="69" y="68" text-anchor="middle" font-size="15" font-weight="400">4</text>
+  <rect x="89" y="48" width="51" height="31" fill="#bff4bf" stroke="#fff"/>
+  <text x="114.5" y="68" text-anchor="middle" font-size="15" font-weight="400">4</text>
+  <rect x="140" y="48" width="51" height="31" fill="#fff6a1" stroke="#fff"/>
+  <text x="165.5" y="68" text-anchor="middle" font-size="15" font-weight="400">8</text>
+  <rect x="191" y="48" width="51" height="31" fill="#fff6a1" stroke="#fff"/>
+  <text x="216.5" y="68" text-anchor="middle" font-size="15" font-weight="400">12</text>
+  <rect x="242" y="48" width="51" height="31" fill="#ffb1b1" stroke="#fff"/>
+  <text x="267.5" y="68" text-anchor="middle" font-size="15" font-weight="400">16</text>
+  <rect x="293" y="48" width="51" height="31" fill="#ffb1b1" stroke="#fff"/>
+  <text x="318.5" y="68" text-anchor="middle" font-size="15" font-weight="400">20</text>
+  <text x="69" y="99" text-anchor="middle" font-size="15" font-weight="400">3</text>
+  <rect x="89" y="79" width="51" height="31" fill="#bff4bf" stroke="#fff"/>
+  <text x="114.5" y="99" text-anchor="middle" font-size="15" font-weight="400">3</text>
+  <rect x="140" y="79" width="51" height="31" fill="#fff6a1" stroke="#fff"/>
+  <text x="165.5" y="99" text-anchor="middle" font-size="15" font-weight="400">6</text>
+  <rect x="191" y="79" width="51" height="31" fill="#fff6a1" stroke="#fff"/>
+  <text x="216.5" y="99" text-anchor="middle" font-size="15" font-weight="400">9</text>
+  <rect x="242" y="79" width="51" height="31" fill="#fff6a1" stroke="#fff"/>
+  <text x="267.5" y="99" text-anchor="middle" font-size="15" font-weight="400">12</text>
+  <rect x="293" y="79" width="51" height="31" fill="#ffb1b1" stroke="#fff"/>
+  <text x="318.5" y="99" text-anchor="middle" font-size="15" font-weight="400">15</text>
+  <text x="69" y="130" text-anchor="middle" font-size="15" font-weight="400">2</text>
+  <rect x="89" y="110" width="51" height="31" fill="#bff4bf" stroke="#fff"/>
+  <text x="114.5" y="130" text-anchor="middle" font-size="15" font-weight="400">2</text>
+  <rect x="140" y="110" width="51" height="31" fill="#bff4bf" stroke="#fff"/>
+  <text x="165.5" y="130" text-anchor="middle" font-size="15" font-weight="400">4</text>
+  <rect x="191" y="110" width="51" height="31" fill="#fff6a1" stroke="#fff"/>
+  <text x="216.5" y="130" text-anchor="middle" font-size="15" font-weight="400">6</text>
+  <rect x="242" y="110" width="51" height="31" fill="#fff6a1" stroke="#fff"/>
+  <text x="267.5" y="130" text-anchor="middle" font-size="15" font-weight="400">8</text>
+  <rect x="293" y="110" width="51" height="31" fill="#fff6a1" stroke="#fff"/>
+  <text x="318.5" y="130" text-anchor="middle" font-size="15" font-weight="400">10</text>
+  <text x="69" y="161" text-anchor="middle" font-size="15" font-weight="400">1</text>
+  <rect x="89" y="141" width="51" height="31" fill="#bff4bf" stroke="#fff"/>
+  <text x="114.5" y="161" text-anchor="middle" font-size="15" font-weight="400">1</text>
+  <rect x="140" y="141" width="51" height="31" fill="#bff4bf" stroke="#fff"/>
+  <text x="165.5" y="161" text-anchor="middle" font-size="15" font-weight="400">2</text>
+  <rect x="191" y="141" width="51" height="31" fill="#bff4bf" stroke="#fff"/>
+  <text x="216.5" y="161" text-anchor="middle" font-size="15" font-weight="400">3</text>
+  <rect x="242" y="141" width="51" height="31" fill="#bff4bf" stroke="#fff"/>
+  <text x="267.5" y="161" text-anchor="middle" font-size="15" font-weight="400">4</text>
+  <rect x="293" y="141" width="51" height="31" fill="#fff6a1" stroke="#fff"/>
+  <text x="318.5" y="161" text-anchor="middle" font-size="15" font-weight="400">5</text>
+  <text x="114.5" y="192" text-anchor="middle" font-size="15" font-weight="400">1</text>
+  <text x="165.5" y="192" text-anchor="middle" font-size="15" font-weight="400">2</text>
+  <text x="216.5" y="192" text-anchor="middle" font-size="15" font-weight="400">3</text>
+  <text x="267.5" y="192" text-anchor="middle" font-size="15" font-weight="400">4</text>
+  <text x="318.5" y="192" text-anchor="middle" font-size="15" font-weight="400">5</text>
+  <text x="216.5" y="217" text-anchor="middle" font-size="15" font-weight="600">Impact</text>
+  <rect x="378" y="38" width="20" height="20" fill="#ffb1b1" stroke="#000" stroke-width=".6"/>
+  <text x="407" y="53" text-anchor="start" font-size="15" font-weight="400">High (15–25)</text>
+  <rect x="378" y="76" width="20" height="20" fill="#fff6a1" stroke="#000" stroke-width=".6"/>
+  <text x="407" y="91" text-anchor="start" font-size="15" font-weight="400">Medium (5–14)</text>
+  <rect x="378" y="114" width="20" height="20" fill="#bff4bf" stroke="#000" stroke-width=".6"/>
+  <text x="407" y="129" text-anchor="start" font-size="15" font-weight="400">Low (1–4)</text>
+</svg>

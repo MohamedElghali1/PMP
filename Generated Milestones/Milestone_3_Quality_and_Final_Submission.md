@@ -102,7 +102,114 @@ Every defect goes into a defect log with an ID, severity, steps to reproduce, wh
 
 The sponsor can formally accept the system after the mandatory technical tests pass, hosting is verified and all critical and high defects are closed. Medium and low defects may be deferred only when the acceptance criteria still pass.
 
-## 5. Final integrated report
+## 5. Project risk management
+
+This plan follows the [Project Risk Management tutorial](../Course%20Content/Project_Risk_Management_Tutorial.pdf). WBS 2.2.3 covers the initial risk register and response plan. WBS 4.1.2 covers risk reviews and the corrective-action log.
+
+### 5.1 Risk management plan
+
+R1 leads a team review of the charter, schedule, cost assumptions and quality checks. The team uses brainstorming and assumption analysis to identify threats and opportunities. It records each risk in the register, rates it on the probability and impact scales below, and uses expected monetary value (EMV) where there is a defensible cost scenario. R1 reports the highest priorities, severe impacts, changes in exposure and decisions needed at milestone reviews.
+
+The risk categories are technical (quality and data protection), management (schedule and coordination), resource (people and adoption) and external (suppliers). R1 maintains the register and reviews it weekly with R2 to R4 and at SM1 to SM7. High-priority risks and threats with impact 5 receive early review. CMTS has little tolerance for critical path slippage and requires the existing acceptance criteria to pass, including access control and the AI targets. At each milestone R1 also considers the combined effect of risks on the project, such as AI rework and competing team assignments delaying the same gate.
+
+Each risk owner watches the trigger, reassesses exposure and proposes action. R1 assigns each response action an owner and due date and authorizes work within delegated authority and existing approved activity scope and funding. For incremental work, R1 estimates hours and costs before commitment and asks the sponsor to approve any reserve draw. R1 allocates an approved draw from the $3,415 contingency reserve to the affected work and response dates within the $37,562 cost baseline. The sponsor and R1 assess baseline changes through integrated change control (section 6 and WBS 4.1.3). The $1,878 management reserve is outside the cost baseline and requires sponsor authorization through change control before transfer into it.
+
+### 5.2 Risk identification
+
+A risk is an uncertain event or condition that could affect project objectives. A threat has an adverse effect and an opportunity has a beneficial effect. An issue has already occurred and is recorded in the issue log for investigation and resolution. For example, an announced price increase that applies to CMTS is an issue. A possible future increase is a risk.
+
+| Risk&nbsp;identifier | Type | Cause → Uncertain event → Effect |
+|---|---|---|
+| RISK-01 | Threat | Egyptian Arabic and site terminology vary across transcripts → AI extraction may omit reference tasks or misread site terms → proposals may require rework and recall may fall below the 70% target at SM5. |
+| RISK-02 | Threat | Four team members cover parallel activities with handoffs and limited float → competing work or a late handoff may leave a critical activity without the needed staff time → the schedule may slip. |
+| RISK-03 | Threat | Site staff are familiar with paper and chat and have limited time to learn CMTS → they may keep assigning tasks through existing channels after training → same-day task capture and the planned reporting benefits may fall short. |
+| RISK-04 | Threat | Extraction relies on a third-party AI service with unconfirmed usage pricing → the provider may raise prices or restrict access during delivery → AI usage or switching costs may rise, or extraction testing may be delayed. |
+| RISK-05 | Threat | Meeting content can be sensitive and access depends on role and department → an access rule may let an unauthorized user see another department's transcript → meeting content could be exposed and AC1 could fail. |
+| RISK-06 | Opportunity | A08 plans test fixtures and A23 and A25 exercise overlapping task-link flows → the team may be able to reuse sample task-link fixtures for regression → repeated preparation could fall while the same tests and acceptance criteria are retained. |
+
+### 5.3 Risk breakdown structure
+
+![CMTS risk breakdown structure. Technical covers extraction, transcript access and fixture reuse. Management covers capacity and handoffs. Resource covers site adoption. External covers the AI provider.](Milestone_3_Risk_Breakdown_Structure.svg)<br>
+Risk categories and their CMTS examples, following tutorial slide 8.
+
+### 5.4 Qualitative risk analysis
+
+`Risk Score = P × I`. P and I are ordinal ratings from 1 to 5. Use the highest credible impact on a project objective. The percentage bands guide judgments about project-specific conditions. Ratings are planning estimates based on the approved plan, with no measured occurrence history. Use urgency and impact severity to order work within a priority.
+
+| Rating | Probability (P) | Impact (I) |
+|---|---|---|
+| 1 | Very unlikely, up to 10% | Minor adjustment within one task, with no effect on an objective. |
+| 2 | Unlikely, above 10% to 25% | Small change in effort, up to one working day of team labor, with no milestone or acceptance impact. |
+| 3 | Possible, above 25% to 50% | Local rework or cost change with more than one and up to two working days of effort or schedule effect, recoverable before the affected gate. |
+| 4 | Likely, above 50% to 75% | More than two and up to five working days of schedule effect, a milestone quality target at risk or material loss of adoption benefits. |
+| 5 | Very likely, above 75% | More than five working days of schedule effect, unauthorized disclosure of sensitive content or an acceptance failure that threatens handover. |
+
+![Probability–impact matrix. Rows are probability 5 to 1 and columns are impact 1 to 5. Each cell gives P times I. Low is 1–4, medium is 5–14 and high is 15–25.](Milestone_3_Probability_Impact_Matrix.svg)<br>
+Probability and impact matrix and priority thresholds, following tutorial slide 10.
+
+| Risk&nbsp;identifier | Basis for the probability and impact ratings |
+|---|---|
+| RISK-01 | P4 because variation in language and site terms is expected in the mixed-language samples. I4 because a recall miss could put the SM5 quality target at risk. |
+| RISK-02 | P3 because assignments fit the planned capacity and several dependent activities have little or no float. I4 because the recovery scenario allows for about three working days of schedule effect. |
+| RISK-03 | P3 because site users have established workflows and the design review, usability checks and training can help adoption. I4 because repeated use of existing channels would reduce the planned capture and reporting benefits. |
+| RISK-04 | P2 because the plan assumes service availability and the terms and volumes remain unconfirmed. I3 because a service change could take up to two working days to resolve, including provider turnaround and verification. Reassess a longer outage separately. |
+| RISK-05 | P2 because role controls, sample data and planned security checks limit exposure during delivery. I5 because a permission failure could disclose sensitive meeting content in use and block acceptance. Review this threat early even though it scores Medium. |
+| RISK-06 | P3 because the plan calls for fixtures and regression testing, with reuse depending on review of the cases. I2 because the saving is estimated at six preparation hours with no gate or acceptance effect. |
+
+### 5.5 Quantitative risk analysis
+
+`EMV = Probability × Monetary Impact`. The multiplier is an estimated decimal from 0 to 1. The qualitative P rating is a separate ordinal score. The probabilities, extra hours, usage uplift and hours saved below are illustrative planning estimates requiring confirmation. The labor rates and AI allowance come from Milestone 2, sections 6 and 7.
+
+| Risk&nbsp;identifier | Probability | Monetary impact if it occurs (USD) | EMV calculation (USD) |
+|---|---:|---|---:|
+| RISK-01 | 0.55 | Extraction rework and retesting, 16 h × $28 (R4) = -$448. | 0.55 × (-$448) = -$246.40 |
+| RISK-02 | 0.35 | Recovery from a delayed handoff, 8 h × $30 (R1) + 16 h × $28 (R3) = -$688 in additional cost. | 0.35 × (-$688) = -$240.80 |
+| RISK-03 | 0.30 | Follow-up coaching and workflow support, 12 h × $24 (R2) + 4 h × $30 (R1) = -$408 in additional cost. | 0.30 × (-$408) = -$122.40 |
+| RISK-04 | 0.20 | Verify and implement the service change, 8 h × $28 (R4), plus a 50% uplift on the $120 A13 AI allowance = -$284 in additional cost. | 0.20 × (-$284) = -$56.80 |
+| RISK-05 | 0.15 | Containment, correction and security retest, 8 h × $30 (R1) + 24 h × $28 (R3) = -$912 in additional cost. | 0.15 × (-$912) = -$136.80 |
+| RISK-06 | 0.40 | Six fewer hours of regression fixture preparation after the reuse check, 6 h × $28 (R3) = +$168. | 0.40 × (+$168) = +$67.20 |
+
+Threat subtotal = -$246.40 - $240.80 - $122.40 - $56.80 - $136.80 = -$803.20. Opportunity subtotal = +$67.20. Net expected monetary effect = -$803.20 + $67.20 = **-$736.00**.
+
+The scenarios price distinct incremental tasks. RISK-02 excludes AI and security rework, and RISK-04 excludes language-related tuning. RISK-03 prices project follow-up labor only, and RISK-05 prices technical response labor only. Adoption losses and consequences of disclosure have no monetary estimate here. EMV is a probability-weighted financial effect. The actual cost depends on what occurs, and reserve funding requires its own review. The approved reserve and budget figures in Milestone 2 still apply.
+
+### 5.6 Risk response planning
+
+Mitigate is used where testing, coordination, involvement or an alternate supplier interface can reduce the probability or impact of a threat. Avoid applies to real-data exposure during development and testing by using team-authored samples only. Role checks address the exposure that remains when the product is used. Enhance applies to fixture reuse because an early compatibility check increases the chance of saving preparation time. R1 escalates threats or opportunities beyond the team's authority to the sponsor.
+
+### 5.7 Risk register
+
+The first table records the assessment. The action table completes the same register by risk ID. Owners are the Milestone 2 roles R1 (project manager and analyst), R2 (UX designer and frontend developer), R3 (backend developer) and R4 (AI and integration developer).
+
+| Risk ID | Risk description | Category | P | I | Score | Priority |
+|---|---|---|---:|---:|---:|---|
+| RISK-01 | AI misreads Egyptian Arabic or site terms | Technical | 4 | 4 | 16 | High |
+| RISK-02 | Parallel work delays a critical handoff | Management | 3 | 4 | 12 | Medium |
+| RISK-03 | Site staff continue to use paper or chat | Resource | 3 | 4 | 12 | Medium |
+| RISK-04 | AI service price rises or access is restricted | External | 2 | 3 | 6 | Medium |
+| RISK-05 | Unauthorized access exposes meeting content | Technical | 2 | 5 | 10 | Medium |
+| RISK-06 | Reusable test fixtures save preparation time | Technical | 3 | 2 | 6 | Medium |
+
+| Risk&nbsp;identifier | Strategy | Planned response action and timing | Owner | Trigger | Status |
+|---|---|---|---|---|---|
+| RISK-01 | Mitigate | Use the ten sample transcripts at A14 and review the misses. Retain human confirmation and editing. Check QM4 and QM5 by SM5 and retest at A23 and A25. | R4 | Recall below 70%, a missing source sentence or 60 seconds or more on the timed case. | Open, planned |
+| RISK-02 | Mitigate | Check load against 100% and review critical handoffs weekly. Agree sequencing within the approved plan or submit a change request. | R1 | Next week's forecast exceeds 100% for a role or a critical handoff is forecast late. | Open, planned |
+| RISK-03 | Mitigate | Include a site user at SM3, run the planned usability test at A24 and cover the main task workflow in training at A28. | R2 | Fewer than 18 of 20 task attempts succeed unaided or site users report they plan to continue using paper or chat for task assignment. | Open, planned |
+| RISK-04 | Mitigate | Keep the provider behind the planned interface and check terms before A13. If the trigger occurs, assess an alternate service against QC3 and submit any funding or schedule change. | R4 | Provider announces a restriction or forecast A13 usage exceeds $120. | Open, planned |
+| RISK-05 | Mitigate | Keep team-authored sample data in development and testing. Review department access at design and run QC5 at A24. Restrict access and log an issue if exposure occurs. | R3 | Real meeting content is proposed for testing or any unauthorized access check fails. | Open, planned |
+| RISK-06 | Enhance | Check the A08 fixture design early and verify at A23 that fixtures cover the A25 regression cases. Reuse compatible fixtures and record net hours saved. | R3 | A23 evidence shows fixtures can be reused with the required regression coverage. | Open, planned |
+
+### 5.8 Implement responses and monitor risks
+
+Once a response is authorized, R1 records the action owner, due date, approved hours and funding. The risk owner remains accountable for exposure and reports the result. The action owner carries out the work and attaches evidence. For example, R4 records recall and source-sentence results for RISK-01, R3 records permissions retest results for RISK-05, and R3 records test coverage and hours saved for RISK-06. The status entries describe planned work.
+
+At weekly reviews and SM1 to SM7, R1 records updated P, I, score, priority, status and next review date in the register. Review the triggers and evidence of response effectiveness, look for emerging risks, and update the milestone report. Rate residual risk that remains after a response, such as ambiguous site terms after extraction tuning. Give secondary risks caused by a response their own entries, such as reduced recall after a provider switch. Close entries when exposure has passed or the opportunity is resolved, with the reason and evidence recorded.
+
+Report any trigger to R1 when observed. Record corrective actions under WBS 4.1.2 with the trigger, decision, owner, due date and follow-through. When a threat occurs, open an issue and link it to the originating risk. Escalate high-priority, severe or out-of-authority decisions to the sponsor and use the change control path in section 6 for baseline changes.
+
+Milestone 2 identifies A05 as a candidate for detailed risk planning. The hours for that work and the recurring WBS 4.1.2 reviews and corrective actions are unconfirmed. The milestone gates show review timing. Confirm the effort, response costs and available funding before committing work. Any funding or effort gap requires future review through the existing controls.
+
+## 6. Final integrated report
 
 ### Project summary
 
@@ -185,7 +292,7 @@ Milestone 2 records unconfirmed effort for detailed risk planning, cross-role QA
 
 The requester submits the change. The project manager assesses scope, time, cost, quality and risk. The change control board (sponsor and project manager) decides, logs the decision and informs the team. Update affected baselines only after authorized approval. Rejected requests stay in the log and the approved baselines remain in force. Failed tests or missed milestones that require a baseline change follow the same path.
 
-## 6. Presentation
+## 7. Presentation
 
 This ten-slide outline gives the team 10 minutes and allows 5 minutes for questions. A30 covers preparation. Confirm the live session date and delivery effort against the course schedule.
 
