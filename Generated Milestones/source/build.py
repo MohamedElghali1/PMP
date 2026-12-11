@@ -1,8 +1,14 @@
-import re, sys, json, datetime as dt
+import re, sys, datetime as dt
 from pathlib import Path
 from xml.sax.saxutils import escape
 sys.path.insert(0, str(Path(__file__).parent))
-from model import *
+from model import (
+    DELIVERABLE_FAMILIES, DELIVERABLE_GROUPS, HPD,
+    PROCESS_GROUPS, RES, WBS_GROUP_DESCRIPTIONS, WBS_ROOT, WORK_PACKAGES, compute, conflicts,
+    groups_in, package_links, packages_in,
+)
+from collections import defaultdict
+from wbs_tree import build_wbs_figure
 
 OUT = Path(__file__).resolve().parent.parent
 SRC = Path(__file__).resolve().parent / "tpl"
@@ -58,9 +64,10 @@ V["WEEKS"] = f"{T/100/5:.0f}"
 V["FINISH_WEEK"] = str(int((T-1)//500) + 1)
 V["END_DATE"] = dstr(T, True)
 _d = clock(T, True)[0]; V["END_DATE_LONG"] = f"{_d:%A} {_d.day} {_d:%B} {_d.year}"
-V["N_ACT"] = str(len(acts)); V["N_MS"] = str(len(mss)); V["N_WP"] = str(len(WP3)); V["N_SUB"] = str(len(WP))
+V["N_ACT"] = str(len(acts)); V["N_MS"] = str(len(mss)); V["N_WP"] = str(len(WORK_PACKAGES)); V["N_SUB"] = str(len(DELIVERABLE_GROUPS))
 crit_acts = [i for i in acts_sorted if A[i]["crit"]]
 V["N_CRIT"] = str(len(crit_acts))
+V["N_PROCESS"] = str(len(PROCESS_GROUPS))
 
 # ---------- money ----------
 labor = round(sum(A[i]["labor"] for i in acts), 2)
@@ -85,55 +92,54 @@ def ms_rows():
 V["T_MILESTONES"] = table(["ID", "Milestone", "Working day", "Date"], ms_rows(), "llrl")
 
 # ---------- deliverables ----------
-def l1_acts(n): return [i for i in acts if A[i]["wp"].split(".")[0] == n]
-fin_l1 = {n: max(A[i]["EF"] for i in l1_acts(n)) for n in L1}
-fin_wp = {w: max(A[i]["EF"] for i in acts if A[i]["wp"] == w) for w in WP}
-DELIV = {
- "1": ("Charter, scope baseline, schedule and budget baseline, quality plan, final report and presentation.", "The sponsor approves the charter (SM1), the scope baseline (SM2) and the final report.", "Sponsor approval"),
- "2": ("Requirements document, user interface design, architecture and database design.", "The sponsor approves the requirements (SM2) and the designs pass review (SM3).", "Sponsor approval, design review"),
- "3": ("Development environment, login and roles, company, project and department structure.", "Role permission tests pass for every role (AC1) and users can create the company, project and department structure (AC2).", "AC1, AC2"),
- "4": ("Page to paste a meeting transcript, AI service that proposes tasks, screen to review and edit them.", "AC3, AC4 and AC5 pass.", "AC3, AC4, AC5"),
- "5": ("Assignment of tasks to departments with sub-tasks, and deadline and progress tracking with the status rule.", "AC6 and AC7 pass.", "AC6, AC7"),
- "6": ("Registers for materials and workers, and budget tracking linked to tasks.", "AC8 passes.", "AC8"),
- "7": ("Auto-drafted reports, the review and approval chain, and the dashboard.", "AC9 passes.", "AC9"),
- "8": ("Tested and deployed system, user manual and user training.", "No open critical or high defect, system is deployed, users are trained and the sponsor signs the acceptance (AC10).", "AC10"),
-}
+def family_activities(family):
+    return DELIVERABLE_FAMILIES[family][2]
+
+
+def by_start(activities):
+    return sorted(activities, key=lambda id: (A[id]["ES"], id))
+
+
+family_finish = {id: max(A[a]["EF"] for a in family_activities(id))
+                 for id in DELIVERABLE_FAMILIES}
 rows = []
-for n in sorted(L1):
-    d = DELIV[n]
-    rows.append((f"D{n}", f"{n}.0 {L1[n]}", d[0], d[1], d2(fin_l1[n]) + " (" + dstr(fin_l1[n], True) + ")"))
-V["T_DELIVERABLES"] = table(["ID", "WBS element", "What is delivered", "Accepted when", "Finish (working day, date)"], rows)
+for id, (name, codes, _, acceptance, _) in DELIVERABLE_FAMILIES.items():
+    finish = family_finish[id]
+    rows.append((id, name, ", ".join(codes), acceptance, f"{d2(finish)} ({dstr(finish, True)})"))
+V["T_DELIVERABLES"] = table(
+    ["ID", "Deliverable", "WBS coverage", "Accepted when", "Scheduled finish (day, date)"], rows)
 
 # ---------- WBS tree + dictionary ----------
-def ckey(s): return tuple(int(x) for x in s.split("."))
-tree = []
-for n in sorted(L1):
-    tree.append(f"- {n}.0 {L1[n]}")
-    for w in sorted([w for w in WP if w.startswith(n + ".")], key=ckey):
-        tree.append(f"  - {w} {WP[w]}")
-        for c in sorted([c for c in WP3 if c.startswith(w + ".")], key=ckey):
-            tree.append(f"    - {c} {WP3[c][0]}")
+tree = [f"**{WBS_ROOT}**", ""]
+for process, label in PROCESS_GROUPS.items():
+    tree.append(f"- **{process} {label}**. {WBS_GROUP_DESCRIPTIONS[process]}")
+    for group in groups_in(process):
+        tree.append(f"    - **{group} {DELIVERABLE_GROUPS[group]}**. {WBS_GROUP_DESCRIPTIONS[group]}")
+        for code in packages_in(group):
+            tree.append(f"        - {code} {WORK_PACKAGES[code].name}")
 V["WBS_TREE"] = "\n".join(tree)
-
-def owner_role(act):
-    hrs = A[act]["hours"]
-    return max(hrs, key=hrs.get)
-
+V["WBS_FIGURE"] = build_wbs_figure(OUT)
 rows = []
-for c in sorted(WP3, key=ckey):
-    nm, ds, ac, act = WP3[c]
-    rows.append((c, nm, ds, owner_role(act), ac))
-V["T_WBS_DICT"] = table(["Code", "Work package", "Description", "Owner role", "Acceptance criteria"], rows)
+for code, p in WORK_PACKAGES.items():
+    work = f"{p.description}.<br>**Boundary** {p.boundary}"
+    roles = f"**Accountable** {p.owner}"
+    if p.contributors:
+        roles += f"<br>**Contributors** {p.contributors}"
+    trace = f"**Activity/gate IDs** {', '.join(p.activities) or 'Throughout project (QA6)'}"
+    trace += f"<br>**Estimate** {p.estimate_reference}"
+    evidence = f"{p.acceptance}<br>**Evidence** {p.evidence}<br>**Approval/review** {p.gate}"
+    rows.append((f"**{code}**<br>{p.name}", work, roles, evidence, trace))
+V["T_WBS_DICT"] = table(
+    ["Work package", "Description and boundary", "Roles", "Acceptance and evidence", "Schedule and estimate"], rows)
 V["T_ROLES"] = table(["Role", "Title"], [(r, RES[r][0]) for r in RES])
 
 # ---------- activity list ----------
-def wp3_range(i):
-    cs = [r[0] for r in ACT_WP3[i]]
-    return cs[0] if len(cs) == 1 else (f"{cs[0]} and {cs[1]}" if len(cs) == 2 else f"{cs[0]} to {cs[-1]}")
-rows = [(i, A[i]["name"], A[i]["wp"] + " " + WP[A[i]["wp"]], wp3_range(i)) for i in acts_sorted]
-V["T_ACTLIST"] = table(["ID", "Activity", "WBS element (level 2)", "Work packages (level 3)"], rows)
-rows = [(m, A[m]["name"], "Milestone (zero duration)") for m in mss]
-V["T_MSLIST"] = table(["ID", "Milestone", "Defined by"], [(m, A[m]["name"], ", ".join(p[0] for p in A[m]["preds"])) for m in mss])
+rows = [(i, A[i]["name"], ", ".join(package_links(i))) for i in acts_sorted]
+V["T_ACTLIST"] = table(["ID", "Activity", "Linked WBS work packages"], rows)
+rows = [(m, A[m]["name"], ", ".join(p[0] for p in A[m]["preds"]),
+         ", ".join(package_links(m)) or "See activity links")
+        for m in mss]
+V["T_MSLIST"] = table(["ID", "Milestone (zero duration)", "Defined by", "Direct WBS references"], rows)
 
 # ---------- dependencies ----------
 CAT = {"M": "Mandatory", "D": "Discretionary", "E": "External"}
@@ -212,26 +218,27 @@ rows.append(("", "Total non-labor", money(nonlab)))
 V["T_NONLABOR"] = table(["Activity", "Item", "Cost"], rows, "llr")
 rows = []
 tl = tn = 0
-_raw = {n: sum(A[i]["cost"] for i in l1_acts(n)) / base * 100 for n in sorted(L1)}
-_sh = {n: int(v) for n, v in _raw.items()}   # largest remainder, so the shares add to 100
-for n in sorted(_raw, key=lambda k: _raw[k] - int(_raw[k]), reverse=True)[:100 - sum(_sh.values())]: _sh[n] += 1
-for n in sorted(L1):
-    ia = l1_acts(n)
-    l = round(sum(A[i]["labor"] for i in ia), 2); nn = round(sum(A[i]["nonlabor"] for i in ia), 2)
-    tl += l; tn += nn
-    rows.append((f"{n}.0", L1[n], money(l), money(nn), money(l + nn), f"{_sh[n]}%"))
+_raw = {id: sum(A[i]["cost"] for i in family_activities(id)) / base * 100
+        for id in DELIVERABLE_FAMILIES}
+_sh = {id: int(value) for id, value in _raw.items()}
+for id in sorted(_raw, key=lambda key: _raw[key] - _sh[key], reverse=True)[:100 - sum(_sh.values())]:
+    _sh[id] += 1
+for id, (name, _, _, _, _) in DELIVERABLE_FAMILIES.items():
+    ia = family_activities(id)
+    l = round(sum(A[i]["labor"] for i in ia), 2)
+    nn = round(sum(A[i]["nonlabor"] for i in ia), 2)
+    tl += l
+    tn += nn
+    rows.append((id, name, money(l), money(nn), money(l + nn), f"{_sh[id]}%"))
+assert (tl, tn) == (labor, nonlab)
 rows.append(("", "Total", money(tl), money(tn), money(tl + tn), "100%"))
-V["T_COST_DELIV"] = table(["WBS", "Deliverable", "Labor", "Non-labor", "Total", "Share"], rows, "llrrrr")
-rows = []
-for w in sorted(WP, key=lambda s: tuple(int(x) for x in s.split("."))):
-    ia = [i for i in acts if A[i]["wp"] == w]
-    rows.append((w, WP[w], ", ".join(ia), money(sum(A[i]["cost"] for i in ia))))
-V["T_COST_WP"] = table(["WBS", "Sub-deliverable (level 2)", "Activities", "Cost"], rows, "lllr")
+V["T_COST_DELIV"] = table(["ID", "Deliverable family", "Labor", "Non-labor", "Total", "Share"], rows, "llrrrr")
 rows = []
 for i in acts_sorted:
     a = A[i]
-    rows.append((i, a["name"], money(a["labor"]), money(a["nonlabor"]) if a["nonlabor"] else "", money(a["cost"])))
-V["T_COST_ACT"] = table(["ID", "Activity", "Labor", "Non-labor", "Cost"], rows, "llrrr")
+    rows.append((i, ", ".join(package_links(i)), money(a["labor"]),
+                 money(a["nonlabor"]) if a["nonlabor"] else "", money(a["cost"])))
+V["T_COST_ACT"] = table(["ID", "Linked work packages", "Labor", "Non-labor", "Cost"], rows, "llrrr")
 
 rows = [("Labor", money(labor)), ("Non-labor", money(nonlab)), ("Base cost (activity estimates)", money(base)),
         ("Contingency reserve (10% of base cost)", money(cont)), ("Cost baseline", money(baseline)),
@@ -257,32 +264,31 @@ V["PV_CHECK"] = money(tot_phased)
 assert abs(tot_phased - base) < 1.0, (tot_phased, base)
 
 # ---------- M3 integration ----------
-QOMAP = {"1": "QO8", "2": "QO1, QO8", "3": "QO1, QO2", "4": "QO1, QO3, QO4", "5": "QO1, QO7", "6": "QO1, QO7", "7": "QO1, QO5, QO6", "8": "QO1, QO4, QO5"}
-SMOF = {"1": "SM7", "2": "SM3", "3": "SM4", "4": "SM5", "5": "SM5", "6": "SM5", "7": "SM5", "8": "SM7"}
 rows = []
-for n in sorted(L1):
-    ia = l1_acts(n)
-    rows.append((f"D{n}", L1[n], ", ".join(ia), d2(fin_l1[n]), money(sum(A[i]["cost"] for i in ia)), DELIV[n][2], QOMAP[n]))
-V["T_INTEGRATION"] = table(["ID", "Deliverable", "Activities", "Finish day", "Cost", "Acceptance criteria", "Quality objectives"], rows, "lllrrll")
+for id, (name, codes, ia, acceptance, qo) in DELIVERABLE_FAMILIES.items():
+    rows.append((id, name, ", ".join(codes), ", ".join(ia), d2(family_finish[id]),
+                 money(sum(A[i]["cost"] for i in ia)), acceptance, qo))
+V["T_INTEGRATION"] = table(
+    ["ID", "Deliverable", "WBS", "Costed activities", "Finish day", "Cost", "Acceptance", "Quality objectives"],
+    rows, "llllrrll")
 
-# process groups mapping
-PG = {
- "Initiating": ["A01", "SM1"],
- "Planning": ["A02", "A03", "A04", "A05", "A06", "SM2"],
- "Executing": ["A07", "A08", "SM3", "A09", "A10", "A11", "SM4", "A12", "A13", "A14", "A15", "A16", "A17", "A18", "A19", "A20", "A21", "A22", "SM5", "A25", "A26", "SM6", "A27", "A28"],
- "Monitoring and controlling": ["A23", "A24"],
- "Closing": ["A29", "A30", "SM7"],
-}
-assert sorted(sum(PG.values(), [])) == sorted(topo)
-PGOUT = {"Initiating": "Project charter, stakeholder list",
-         "Planning": "Requirements, scope baseline, schedule and budget baselines, quality plan",
-         "Executing": "Designs, the eight features, the deployed system, the user manual, trained users",
-         "Monitoring and controlling": "Test results, defect log, performance reports, approved changes (milestone reviews, change control and the SPI check run through the whole project)",
-         "Closing": "Sponsor acceptance, final report, presentation, lessons learned"}
-V["T_PG"] = table(["Process group", "Activities and milestones", "Key output"], [(g, ", ".join(sorted(ids, key=lambda x: (x[:2] == "SM", int(re.sub(r"\D", "", x))))), PGOUT[g]) for g, ids in PG.items()])
+process_outputs = (
+    "Charter and stakeholder register",
+    "Scope and requirements, schedule, resource and cost baselines, risk and quality planning",
+    "Reviewed designs, implemented CMTS, assurance evidence, corrections, release and user readiness",
+    "Performance reports, risk and change records, product tests and sponsor validation",
+    "Transition, integrated report, presentation, archive and lessons learned",
+)
+gate_ids = (("SM1",), ("SM2",), ("SM3", "SM4", "SM5", "SM6"), (), ("SM7",))
+rows = []
+for (process, name), outputs, gates in zip(PROCESS_GROUPS.items(), process_outputs, gate_ids, strict=True):
+    codes = [code for group in groups_in(process) for code in packages_in(group)]
+    linked = {id for code in codes for id in WORK_PACKAGES[code].activities}
+    links = [i for i in acts_sorted + mss if i in linked or i in gates]
+    rows.append((f"{process} {name}", ", ".join(links), outputs))
+V["T_PG"] = table(["Process group", "Supporting activities and milestones", "Outputs"], rows)
 for i in topo:
     V[i + "_DAY"] = d2(A[i]["EF"]); V[i + "_END"] = dstr(A[i]["EF"], True); V[i + "_START"] = dstr(A[i]["ES"], False)
-V["_PG"] = PG
 
 # per-milestone cumulative planned cost (PV) at milestone date
 def pv_at(off):
@@ -304,12 +310,12 @@ V["T_PV"] = table(["ID", "Milestone", "Working day", "Planned value (PV)", "Shar
 def gantt_rows():
     """Same order as the Microsoft Project file: 8 deliverable summaries with their activities, then the milestone summary."""
     rows = []
-    for n in sorted(L1):
-        ia = sorted([i for i in acts_sorted if A[i]["wp"].split(".")[0] == n], key=lambda x: (A[x]["ES"], x))
-        rows.append(dict(kind="sum", key=f"{n}.0", name=f"{n}.0 {L1[n]}", es=min(A[i]["ES"] for i in ia), ef=max(A[i]["EF"] for i in ia), crit=False))
+    for id, (name, _, ia, _, _) in DELIVERABLE_FAMILIES.items():
+        ia = by_start(ia)
+        rows.append(dict(kind="sum", key=id, name=f"{id} {name}", es=min(A[i]["ES"] for i in ia), ef=max(A[i]["EF"] for i in ia), crit=False))
         for i in ia:
             rows.append(dict(kind="act", key=i, name=f"{i} {A[i]['name']}", es=A[i]["ES"], ef=A[i]["EF"], crit=A[i]["crit"]))
-    rows.append(dict(kind="sum", key="9.0", name="9.0 Schedule milestones", es=A[mss[0]]["EF"], ef=T, crit=False))
+    rows.append(dict(kind="sum", key="milestones", name="Schedule milestones", es=A[mss[0]]["EF"], ef=T, crit=False))
     for m in mss:
         rows.append(dict(kind="ms", key=m, name=f"{m} {A[m]['name']}", es=A[m]["EF"], ef=A[m]["EF"], crit=A[m]["crit"]))
     for k, r in enumerate(rows, 1): r["row"] = k
@@ -564,12 +570,11 @@ V["N_NET"] = str(N_NET)
 def build_xml():
     uid = {}; nxt = 1
     summ = {}
-    for n in sorted(L1):
-        summ[n] = nxt; nxt += 1
+    for id in DELIVERABLE_FAMILIES:
+        summ[id] = nxt; nxt += 1
     msum = nxt; nxt += 1
     for i in topo:
         uid[i] = nxt; nxt += 1
-    wbs_of = {i: ACT_WP3[i][0][0] for i in acts_sorted}
     out = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', '<Project xmlns="http://schemas.microsoft.com/project">',
            "<SaveVersion>14</SaveVersion>", "<Name>CMTS_Schedule.xml</Name>", "<Title>Construction Meeting-to-Task System (CMTS) schedule</Title>",
            f"<CreationDate>{dt.date(2026,12,10).isoformat()}T09:00:00</CreationDate>", "<ScheduleFromStart>1</ScheduleFromStart>",
@@ -591,7 +596,7 @@ def build_xml():
     # tasks
     out.append("<Tasks>")
     tid = 0
-    def task(u, name, wbs, outline, level, start, finish, dur, work, ms, summary, crit, extra="", cost=0.0, fixed=0.0):
+    def task(u, name, wbs, outline, level, start, finish, dur, work, ms, summary, crit, extra="", cost=0.0, fixed=0.0, notes=""):
         nonlocal tid
         tid += 1
         return (f"<Task><UID>{u}</UID><ID>{tid}</ID><Name>{escape(name)}</Name><Type>1</Type><IsNull>0</IsNull><WBS>{wbs}</WBS>"
@@ -599,7 +604,8 @@ def build_xml():
                 f"<Start>{start}</Start><Finish>{finish}</Finish><Duration>{dur}</Duration><DurationFormat>7</DurationFormat><Work>{work}</Work>"
                 f"<EffortDriven>0</EffortDriven><Estimated>0</Estimated><Milestone>{1 if ms else 0}</Milestone><Summary>{1 if summary else 0}</Summary>"
                 f"<Critical>{1 if crit else 0}</Critical><ConstraintType>0</ConstraintType><FixedCost>{fixed:.2f}</FixedCost><FixedCostAccrual>3</FixedCostAccrual>"
-                f"<Cost>{cost:.2f}</Cost>{extra}</Task>")
+                f"<Cost>{cost:.2f}</Cost>"
+                + (f"<Notes>{escape(notes)}</Notes>" if notes else "") + extra + "</Task>")
     def links(i):
         tmap = {"FF": 0, "FS": 1, "SF": 2, "SS": 3}
         s = ""
@@ -607,22 +613,31 @@ def build_xml():
             s += (f"<PredecessorLink><PredecessorUID>{uid[p]}</PredecessorUID><Type>{tmap[t]}</Type><CrossProject>0</CrossProject>"
                   f"<LinkLag>{int(lag*4800)}</LinkLag><LagFormat>7</LagFormat></PredecessorLink>")
         return s
-    for n in sorted(L1):
-        ia = [i for i in acts_sorted if A[i]["wp"].split(".")[0] == n]
-        smin = min(A[i]["ES"] for i in ia); fmax = max(A[i]["EF"] for i in ia)
+    for n, (id, (name, codes, ia, _, _)) in enumerate(DELIVERABLE_FAMILIES.items(), 1):
+        smin = min(A[i]["ES"] for i in ia)
+        fmax = max(A[i]["EF"] for i in ia)
         wk = sum(sum(A[i]["hours"].values()) for i in ia)
-        out.append(task(summ[n], f"{n}.0 {L1[n]}", f"{n}", f"{n}", 1, dtiso(smin, False), dtiso(fmax, True), iso_dur(fmax - smin), iso_work(wk), False, True, False,
-                        cost=sum(A[i]["cost"] for i in ia)))
-        k = 0
-        for i in sorted(ia, key=lambda x: (A[x]["ES"], x)):
-            k += 1
+        out.append(task(summ[id], f"{id} {name}", "", str(n), 1, dtiso(smin, False), dtiso(fmax, True),
+                        iso_dur(fmax - smin), iso_work(wk), False, True, False,
+                        cost=sum(A[i]["cost"] for i in ia), notes="CMTS WBS coverage: " + ", ".join(codes)))
+        for k, i in enumerate(by_start(ia), 1):
             a = A[i]
-            out.append(task(uid[i], f"{i} {a['name']}", wbs_of[i], f"{n}.{k}", 2, dtiso(a["ES"], False), dtiso(a["EF"], True), iso_dur(a["d"]),
-                            iso_work(sum(a["hours"].values())), False, False, a["crit"], extra=links(i), cost=a["cost"], fixed=a["nonlabor"]))
-    out.append(task(msum, "9.0 Schedule milestones", "9", "9", 1, dtiso(A[mss[0]]["EF"], True), dtiso(T, True), iso_dur(T - A[mss[0]]["EF"]), iso_work(0), False, True, False))
+            linked = package_links(i)
+            out.append(task(uid[i], f"{i} {a['name']}", linked[0] if len(linked) == 1 else "", f"{n}.{k}", 2,
+                            dtiso(a["ES"], False), dtiso(a["EF"], True), iso_dur(a["d"]),
+                            iso_work(sum(a["hours"].values())), False, False, a["crit"], extra=links(i),
+                            cost=a["cost"], fixed=a["nonlabor"],
+                            notes="CMTS WBS packages: " + ", ".join(linked)))
+    milestone_outline = len(DELIVERABLE_FAMILIES) + 1
+    out.append(task(msum, "Schedule milestones", "", str(milestone_outline), 1, dtiso(A[mss[0]]["EF"], True),
+                    dtiso(T, True), iso_dur(T - A[mss[0]]["EF"]), iso_work(0), False, True, False))
     for k, m in enumerate(mss, 1):
         a = A[m]
-        out.append(task(uid[m], f"{m} {a['name']}", f"9.{k}", f"9.{k}", 2, dtiso(a["EF"], True), dtiso(a["EF"], True), "PT0H0M0S", "PT0H0M0S", True, False, a["crit"], extra=links(m)))
+        linked = package_links(m)
+        notes = "CMTS WBS references: " + ", ".join(linked) if linked else ""
+        out.append(task(uid[m], f"{m} {a['name']}", "", f"{milestone_outline}.{k}", 2,
+                        dtiso(a["EF"], True), dtiso(a["EF"], True), "PT0H0M0S", "PT0H0M0S", True, False,
+                        a["crit"], extra=links(m), notes=notes))
     out.append("</Tasks><Resources>")
     out.append("<Resource><UID>0</UID><ID>0</ID><Name></Name><Type>1</Type><IsNull>1</IsNull></Resource>")
     ruid = {}
@@ -659,7 +674,7 @@ V["N_FS"], V["N_SS"], V["N_FF"] = str(cnt["FS"]), str(cnt["SS"]), str(cnt["FF"])
 V["N_MAND"], V["N_DISC"], V["N_EXT"] = str(cnt["M"]), str(cnt["D"]), str(cnt["E"])
 main_path = [i for i in topo if A[i]["crit"] and i != "A30"]
 V["CRIT_PATH_TEXT"] = ", ".join(main_path[:-1]) + " and " + main_path[-1]
-V["N_SUMMARY"] = "9"
+V["N_SUMMARY"] = str(len(DELIVERABLE_FAMILIES) + 1)
 
 # ---------- fill templates ----------
 def fill(name, outname):
@@ -673,7 +688,6 @@ def fill(name, outname):
     return res
 
 if __name__ == "__main__":
-    json.dump({k: v for k, v in V.items() if not k.startswith("_")}, open(Path(__file__).resolve().parent / "values.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     for tpl, outn in [("m1.md", "Milestone_1_Project_Initiation_and_Planning.md"), ("m2.md", "Milestone_2_Scheduling_and_Budgeting.md"), ("m3.md", "Milestone_3_Quality_and_Final_Submission.md")]:
         if (SRC / tpl).exists():
             fill(tpl, outn); print("wrote", outn)

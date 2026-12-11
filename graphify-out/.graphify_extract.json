@@ -1036,7 +1036,7 @@
   },
   {
    "id": "gen_wbs",
-   "label": "Generated M1 section 4: WBS (8 deliverables, 25 sub-deliverables, 77 work packages, dictionary)",
+   "label": "Generated M1 section 4: WBS (5 process groups, 17 deliverable groups, 49 Level 3 packages, graphical tree and dictionary)",
    "file_type": "document",
    "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
    "source_location": null,
@@ -1047,7 +1047,7 @@
   },
   {
    "id": "gen_deliverables",
-   "label": "Generated M1 section 5: Project deliverables D1-D8",
+   "label": "Generated M1 section 5: Deliverable families D1-D8 with explicit WBS mappings",
    "file_type": "document",
    "source_file": "Generated Milestones/Milestone_1_Project_Initiation_and_Planning.md",
    "source_location": null,

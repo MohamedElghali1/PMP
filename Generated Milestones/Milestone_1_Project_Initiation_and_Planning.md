@@ -54,7 +54,7 @@ The project budget is $39,440. Milestone 2 shows how it is built up.
 
 ### Key stakeholders
 
-The grid placement follows the course power and interest grid.
+The grid placement follows the course power and interest grid. The full stakeholder register is work package 1.1.2.
 
 | Stakeholder | Group | Power | Interest | Strategy |
 |---|---|---|---|---|
@@ -89,7 +89,7 @@ Constraints:
 - Resources: four people and one AI service.
 - Stakeholder expectations: the sponsor accepts the system at the end, and users must be able to use it after short training.
 
-These constraints are linked. If the sponsor asked for an earlier end date with no extra money, the project manager would present the options and the sponsor would choose. Adding people raises cost, overlapping work raises the risk of rework, and moving the review and approval chain (WBS element 7.2) to a later release would bring the end date forward by about three working days.
+These constraints are linked. If the sponsor asked for an earlier end date with no extra money, the project manager would present the options and the sponsor would choose. Adding people raises cost, overlapping work raises the risk of rework, and moving the review and approval chain (WBS element 3.7.2) to a later release would bring the end date forward by about three working days.
 
 High-level risks:
 
@@ -158,7 +158,7 @@ The assumptions and constraints are those in the charter (section 1).
 
 ### Scope change control
 
-The scope baseline is the approved scope statement, the WBS and the WBS dictionary. Any change to it goes through one path: a written change request, an impact analysis (scope, time, cost, quality and risk), a decision by the change control board, an update of the plans and baselines, and a message to everyone affected. The board is the sponsor and the project manager. Small changes use the same path with a short form.
+The scope baseline is the approved scope statement, the WBS and the WBS dictionary (2.1.1 to 2.1.3). Requirements are traced from 2.1.4. Change decisions are recorded in 4.1.3. Any change to it goes through one path: a written change request, an impact analysis (scope, time, cost, quality and risk), a decision by the change control board, an update of the plans and baselines, and a message to everyone affected. The board is the sponsor and the project manager. Small changes use the same path with a short form.
 
 ## 3. Project objectives
 
@@ -200,128 +200,91 @@ Stakeholder measures:
 - The sponsor accepts the system.
 - Site and office users give an average satisfaction rating of at least 4 out of 5.
 
-## 4. Work breakdown structure (WBS)
+## 4. Work Breakdown Structure (WBS)
 
-The WBS is deliverable-oriented and has three levels. Level 1 holds the eight deliverables. Level 2 splits them into 25 sub-deliverables. Level 3 holds 77 work packages. Every element is a noun. A work package is the lowest level: it is small enough to estimate, schedule and give to one owner. The three levels cover all the project work and nothing else, so each level adds up to the level above (the 100% rule). The activities that produce the work packages are in Milestone 2. An activity produces the work packages of one sub-deliverable, and its duration and cost cover them together.
+![Complete CMTS work breakdown structure](Milestone_1_WBS_Tree.svg)
 
-### WBS
+The CMTS root contains 5 process groups, 17 deliverable groups and 49 terminal work packages. The process groups overlap during delivery. The written hierarchy describes the purpose of each group, and the dictionary defines each terminal package. Milestone 2 links the packages to scheduled activities and records shared estimates once.
 
-Construction Meeting-to-Task System (CMTS)
+### Written WBS hierarchy
 
-- 1.0 Project management documents
-  - 1.1 Project charter
-    - 1.1.1 Charter document
-    - 1.1.2 Stakeholder list
-  - 1.2 Scope baseline
-    - 1.2.1 Scope statement
-    - 1.2.2 Work breakdown structure
-    - 1.2.3 WBS dictionary
-  - 1.3 Schedule and budget baseline
-    - 1.3.1 Activity list and network
-    - 1.3.2 Schedule
-    - 1.3.3 Cost estimate and budget
-  - 1.4 Quality plan
-    - 1.4.1 Quality objectives and metrics
-    - 1.4.2 Quality assurance plan
-    - 1.4.3 Quality control plan
-  - 1.5 Final report and presentation
-    - 1.5.1 Final integrated report
-    - 1.5.2 Presentation slides
-- 2.0 Requirements and design
-  - 2.1 Requirements document
-    - 2.1.1 Stakeholder interview notes
-    - 2.1.2 Requirements list
-    - 2.1.3 Role and permission rules
-    - 2.1.4 Status and validation rules
-  - 2.2 User interface design
-    - 2.2.1 Navigation and user journeys
-    - 2.2.2 Screen layouts
-    - 2.2.3 Forms, tables and right-to-left text display
-  - 2.3 Architecture and database design
-    - 2.3.1 System architecture
-    - 2.3.2 Database model
-    - 2.3.3 Access rules by role and department
-    - 2.3.4 AI service interface
-- 3.0 Platform foundation
-  - 3.1 Development environment
-    - 3.1.1 Code repository
-    - 3.1.2 Hosting
-    - 3.1.3 AI service account
-  - 3.2 Login and roles
-    - 3.2.1 Login and sessions
-    - 3.2.2 Role permissions
-    - 3.2.3 Account administration
-  - 3.3 Company, project and department structure
-    - 3.3.1 Company records
-    - 3.3.2 Project records
-    - 3.3.3 Department records and project links
-- 4.0 Meeting input and AI task extraction
-  - 4.1 Transcript input page
-    - 4.1.1 Text entry and file upload
-    - 4.1.2 Project and department link
-    - 4.1.3 Right-to-left text display
-  - 4.2 AI task extraction service
-    - 4.2.1 Extraction instructions
-    - 4.2.2 Task proposals with source sentences
-    - 4.2.3 Ten-transcript test set
-  - 4.3 Task review and edit screen
-    - 4.3.1 Proposal list
-    - 4.3.2 Edit, delete and add controls
-    - 4.3.3 Confirmation record
-- 5.0 Task assignment and tracking
-  - 5.1 Task assignment and sub-tasks
-    - 5.1.1 Assignment to departments
-    - 5.1.2 Sub-tasks
-    - 5.1.3 Department meeting records
-  - 5.2 Deadline and progress tracking
-    - 5.2.1 Progress entry
-    - 5.2.2 Parent roll-up
-    - 5.2.3 Status rule
-- 6.0 Materials, workers and budget tracking
-  - 6.1 Material register
-    - 6.1.1 Material records
-    - 6.1.2 Deliveries and usage
-    - 6.1.3 Task links for materials
-  - 6.2 Worker register and assignment
-    - 6.2.1 Worker and crew records
-    - 6.2.2 Task assignment by date
-    - 6.2.3 Clash warning
-  - 6.3 Budget tracking
-    - 6.3.1 Budget lines
-    - 6.3.2 Actual cost entries
-    - 6.3.3 Over-budget warning
-- 7.0 Reports and dashboard
-  - 7.1 Report draft generation
-    - 7.1.1 Report layout
-    - 7.1.2 Draft generation
-    - 7.1.3 Period and department selection
-  - 7.2 Review and approval chain
-    - 7.2.1 Report editing
-    - 7.2.2 Approve and return steps
-    - 7.2.3 Delivery to the next level
-  - 7.3 Dashboard
-    - 7.3.1 Task status view
-    - 7.3.2 Overdue list
-    - 7.3.3 Material, worker and budget totals
-- 8.0 Testing, deployment and training
-  - 8.1 Tested system
-    - 8.1.1 Functional and integration test results
-    - 8.1.2 Performance test results
-    - 8.1.3 Usability test results
-    - 8.1.4 Security test results
-    - 8.1.5 Defect log and fixes
-  - 8.2 Deployed system
-    - 8.2.1 Production deployment
-    - 8.2.2 Acceptance test record
-    - 8.2.3 Handover notes
-  - 8.3 User manual and training
-    - 8.3.1 User manual
-    - 8.3.2 Training for site users
-    - 8.3.3 Training for office users
+**Construction Meeting-to-Task System (CMTS)**
+
+- **1.0 Initiating**. Authorize the CMTS project and identify the stakeholders who influence or use it.
+    - **1.1 Authorization and stakeholder documentation**. Record the sponsor’s authorization, project decision authority and stakeholder engagement approach.
+        - 1.1.1 Approved project charter
+        - 1.1.2 Stakeholder register
+- **2.0 Planning**. Establish the approved scope and requirements, delivery baselines, and plans for risk and quality.
+    - **2.1 Scope definition and baseline documentation**. Document the requirements and maintain the scope statement, WBS and dictionary as the scope baseline.
+        - 2.1.1 Scope statement
+        - 2.1.2 Work breakdown structure
+        - 2.1.3 WBS dictionary
+        - 2.1.4 Requirements baseline
+    - **2.2 Schedule, cost and risk planning**. Set the schedule, estimate delivery resources and costs, and document initial risks and responses.
+        - 2.2.1 Schedule baseline and network
+        - 2.2.2 Resource estimates, cost baseline and project budget
+        - 2.2.3 Initial risk register and response plan
+    - **2.3 Quality management plan**. Define quality targets, process assurance checks and product verification methods.
+        - 2.3.1 Quality objectives and measurement specification
+        - 2.3.2 Quality assurance plan
+        - 2.3.3 Quality control plan
+- **3.0 Executing**. Produce the reviewed designs and CMTS components, then prepare the release and its users.
+    - **3.1 Solution design**. Provide reviewed interaction, architecture and data designs that guide implementation.
+        - 3.1.1 User interface and interaction design
+        - 3.1.2 Architecture and data design
+    - **3.2 Development environment**. Provide the team’s code repository, hosting environments, domain and AI service access.
+        - 3.2.1 Code repository and team access
+        - 3.2.2 Hosting environments and domain
+        - 3.2.3 AI service access
+    - **3.3 Identity and organization**. Provide authentication, access controls, account administration and organizational records.
+        - 3.3.1 Authentication and access enforcement
+        - 3.3.2 Account administration controls
+        - 3.3.3 Company, project and department records
+    - **3.4 Transcript intake and task proposals**. Accept bilingual transcripts, propose tasks and support human review before saving.
+        - 3.4.1 Bilingual transcript intake
+        - 3.4.2 AI task extraction service
+        - 3.4.3 Human task review and confirmation
+    - **3.5 Departmental task management**. Support departmental task assignments, meeting follow-ups, deadlines and progress tracking.
+        - 3.5.1 Department assignments, sub-tasks and meeting follow-ups
+        - 3.5.2 Deadline, progress and status tracking
+    - **3.6 Construction resource records**. Maintain construction material, worker and budget records linked to site work.
+        - 3.6.1 Material register and task links
+        - 3.6.2 Worker register, assignments and clash warnings
+        - 3.6.3 Construction budget ledger and alerts
+    - **3.7 Reporting and dashboard**. Provide department report drafts, approval and routing, and management views of project data.
+        - 3.7.1 Department report drafts
+        - 3.7.2 Report review, approval and routing
+        - 3.7.3 Management dashboard
+    - **3.8 Build assurance and stabilization**. Document process assurance and identify the corrected build used for regression verification.
+        - 3.8.1 Quality assurance evidence
+        - 3.8.2 Corrected CMTS build
+    - **3.9 Deployment and user readiness**. Provide the running production release, user manual and delivery records for both training audiences.
+        - 3.9.1 Production release
+        - 3.9.2 Site and office user manual
+        - 3.9.3 Site and office training records
+- **4.0 Monitoring & Controlling**. Track project performance, manage changes, verify the system and obtain sponsor acceptance throughout delivery.
+    - **4.1 Project performance and change control**. Record baseline performance, risk follow-through and decisions on proposed baseline changes.
+        - 4.1.1 Scope, schedule and cost status reports
+        - 4.1.2 Risk reviews and corrective-action log
+        - 4.1.3 Integrated change decision record
+    - **4.2 Product verification and scope validation**. Record product verification and defect dispositions, and obtain the sponsor’s signed validation.
+        - 4.2.1 Functional, integration and AI test evidence
+        - 4.2.2 Performance test results
+        - 4.2.3 Usability test results
+        - 4.2.4 Security test results
+        - 4.2.5 Defect and regression record
+        - 4.2.6 Sponsor scope-validation record
+- **5.0 Closing**. Transfer the accepted system, deliver the academic submission and record project closure.
+    - **5.1 Transition and project closure**. Record delivery to the recipient and archive the closure evidence and lessons learned.
+        - 5.1.1 Handover and transition record
+        - 5.1.2 Closure archive and lessons learned
+    - **5.2 Final academic submission**. Deliver the integrated project report and team presentation for the course.
+        - 5.2.1 Final integrated report
+        - 5.2.2 Team presentation and slides
 
 ### WBS dictionary
 
-Owners are team roles. Each role is held by one team member, and the team names them. A work package belongs to the role that does most of the work in its activity.
+Each package has one accountable team role. Contributors and scheduled resource assignments are recorded separately. Shared activities carry one duration and one estimate. The dictionary identifies provisional or unconfirmed effort references for owner review.
 
 | Role | Title |
 |---|---|
@@ -330,99 +293,71 @@ Owners are team roles. Each role is held by one team member, and the team names 
 | R3 | Backend developer |
 | R4 | AI and integration developer |
 
-| Code | Work package | Description | Owner role | Acceptance criteria |
+| Work package | Description and boundary | Roles | Acceptance and evidence | Schedule and estimate |
 |---|---|---|---|---|
-| 1.1.1 | Charter document | Purpose, objectives, summary milestones and budget. | R1 | Signed by the sponsor. |
-| 1.1.2 | Stakeholder list | Stakeholders with category, power, interest and strategy. | R1 | Reviewed by the sponsor at SM1. |
-| 1.2.1 | Scope statement | Product scope, deliverables, acceptance criteria, exclusions, assumptions and constraints. | R1 | Approved by the sponsor at SM2. |
-| 1.2.2 | Work breakdown structure | Three-level breakdown of the project scope. | R1 | Every element is a noun and the 100% rule holds. |
-| 1.2.3 | WBS dictionary | Description, owner and acceptance criteria for each work package. | R1 | Every work package has an entry. |
-| 1.3.1 | Activity list and network | Activities, milestones and dependencies drawn as a network. | R1 | Every work package is covered by an activity. |
-| 1.3.2 | Schedule | Durations, critical path and Gantt chart. | R1 | Approved by the sponsor. |
-| 1.3.3 | Cost estimate and budget | Resources, cost breakdown, reserves and project budget. | R1 | Activity costs add up to the base cost. |
-| 1.4.1 | Quality objectives and metrics | The standard the deliverables must meet and how it is measured. | R2 | Every objective has at least one metric. |
-| 1.4.2 | Quality assurance plan | Reviews, coding standard, test planning, change control and audits. | R2 | Approved by the sponsor before the build starts. |
-| 1.4.3 | Quality control plan | Tests, pass rules and defect severity levels. | R2 | Approved by the sponsor before the build starts. |
-| 1.5.1 | Final integrated report | Summary of scope, schedule, cost and quality, and how they fit together. | R1 | Accepted by the sponsor. |
-| 1.5.2 | Presentation slides | Ten slides or fewer, with a part for every team member. | R1 | Submitted before the session. |
-| 2.1.1 | Stakeholder interview notes | Notes from interviews with managers, department heads and site staff. | R1 | Each interview is recorded with its date and source. |
-| 2.1.2 | Requirements list | Business, stakeholder, functional, non-functional and transition requirements with source and priority. | R1 | Every requirement has a source and a priority. |
-| 2.1.3 | Role and permission rules | What each of the five roles may see and do. | R2 | Matches AC1. |
-| 2.1.4 | Status and validation rules | The on track, at risk and overdue rule, the roll-up rule and the field checks. | R2 | Every rule is testable. The sponsor approves the requirements at SM2. |
-| 2.2.1 | Navigation and user journeys | Menu structure and the main paths of each role. | R2 | Reviewed at SM3 with a site user and an office user. |
-| 2.2.2 | Screen layouts | Layouts for the transcript, task, material, worker, budget, report and dashboard screens. | R2 | Reviewed at SM3 with a site user and an office user. |
-| 2.2.3 | Forms, tables and right-to-left text display | Input forms, lists, and how Arabic text appears. | R2 | Reviewed at SM3 with a site user and an office user. |
-| 2.3.1 | System architecture | Parts of the system and how they connect. | R3 | Reviewed at SM3 against the requirements. |
-| 2.3.2 | Database model | Records and relations for company, project, department, task, material, worker, budget and report. | R3 | Reviewed at SM3 against the requirements. |
-| 2.3.3 | Access rules by role and department | Which role in which department can open which record. | R3 | Matches AC1. |
-| 2.3.4 | AI service interface | One interface to the AI model so the service can be replaced. | R3 | Reviewed at SM3 against the requirements. |
-| 3.1.1 | Code repository | Source control and a short coding standard. | R4 | All team members can commit and review changes. |
-| 3.1.2 | Hosting | Hosting for development and production, and the domain. | R4 | A team member can deploy a blank page to the hosting from the repository. |
-| 3.1.3 | AI service account | Account and access key for the AI model service. | R4 | A test request returns a result. |
-| 3.2.1 | Login and sessions | Sign-in, sign-out and session handling. | R3 | AC1 passes. |
-| 3.2.2 | Role permissions | Allowed and forbidden actions for each of the five roles. | R3 | AC1 passes. |
-| 3.2.3 | Account administration | Creating users and assigning roles and departments. | R3 | AC2 passes for user assignment. |
-| 3.3.1 | Company records | Company record and its administrator. | R3 | AC2 passes. |
-| 3.3.2 | Project records | Projects under a company. | R3 | AC2 passes. |
-| 3.3.3 | Department records and project links | Departments, and the link between a department and several projects. | R3 | AC2 passes. |
-| 4.1.1 | Text entry and file upload | Page to paste or upload up to 10,000 words of transcript. | R2 | AC3 passes. |
-| 4.1.2 | Project and department link | Choice of project and department for each transcript. | R2 | AC3 passes. |
-| 4.1.3 | Right-to-left text display | Arabic text shown right to left. | R2 | AC3 passes. |
-| 4.2.1 | Extraction instructions | Instructions that tell the AI model how to find tasks in English and Egyptian Arabic text. | R4 | AC4 passes on the ten-transcript test set. |
-| 4.2.2 | Task proposals with source sentences | Proposed tasks with owner or department, deadline, priority and the sentence they came from. | R4 | Every proposal shows its source sentence (AC4). |
-| 4.2.3 | Ten-transcript test set | Five English and five Egyptian Arabic transcripts with task lists written beforehand. | R4 | Task lists agreed by two team members. |
-| 4.3.1 | Proposal list | List of proposed tasks with their source sentences. | R2 | AC5 passes. |
-| 4.3.2 | Edit, delete and add controls | Changes to wording, owner, department, deadline and priority, and manual additions. | R2 | AC5 passes. |
-| 4.3.3 | Confirmation record | A saved task records that a person confirmed it and whether it was edited. | R2 | AC5 passes. |
-| 5.1.1 | Assignment to departments | Saved tasks go to the workspace of their department. | R3 | AC6 passes. |
-| 5.1.2 | Sub-tasks | Department head splits a task into sub-tasks and assigns members. | R3 | AC6 passes. |
-| 5.1.3 | Department meeting records | A department meeting that creates further tasks under the same parent. | R3 | AC6 passes. |
-| 5.2.1 | Progress entry | Percentage complete and deadline for each task. | R3 | AC7 passes. |
-| 5.2.2 | Parent roll-up | Parent progress as the average of its sub-tasks. | R3 | AC7 passes. |
-| 5.2.3 | Status rule | On track, at risk and overdue by a fixed rule. | R3 | AC7 passes. |
-| 6.1.1 | Material records | Materials with needed, ordered, delivered and used quantities. | R4 | AC8 passes for materials. |
-| 6.1.2 | Deliveries and usage | Entries for each delivery and each use. | R4 | AC8 passes for materials. |
-| 6.1.3 | Task links for materials | Link from a material record to a task. | R4 | AC8 passes for materials. |
-| 6.2.1 | Worker and crew records | Workers by trade and crew. | R3 | AC8 passes for workers. |
-| 6.2.2 | Task assignment by date | Assignment of a worker to a task for dates. | R3 | AC8 passes for workers. |
-| 6.2.3 | Clash warning | Warning when a worker has two tasks on the same date. | R3 | AC8 passes for workers. |
-| 6.3.1 | Budget lines | Planned cost by project and department. | R4 | AC8 passes for budget. |
-| 6.3.2 | Actual cost entries | Actual cost linked to a task. | R4 | AC8 passes for budget. |
-| 6.3.3 | Over-budget warning | Warning when actual cost goes above planned cost. | R4 | AC8 passes for budget. |
-| 7.1.1 | Report layout | Daily and weekly site report shape. | R4 | AC9 passes for draft generation. |
-| 7.1.2 | Draft generation | Draft built from task, material, worker and budget data. | R4 | A draft appears in under 30 seconds (AC9). |
-| 7.1.3 | Period and department selection | Choice of department and period for a report. | R4 | AC9 passes for draft generation. |
-| 7.2.1 | Report editing | Department head edits a draft. | R3 | AC9 passes for approval. |
-| 7.2.2 | Approve and return steps | Approve a report, or return it with a comment. | R3 | AC9 passes for approval. |
-| 7.2.3 | Delivery to the next level | An approved report appears for the manager at the next level up. | R3 | AC9 passes for approval. |
-| 7.3.1 | Task status view | Task counts by on track, at risk and overdue. | R2 | AC9 passes for the dashboard. |
-| 7.3.2 | Overdue list | List of overdue tasks. | R2 | AC9 passes for the dashboard. |
-| 7.3.3 | Material, worker and budget totals | Totals for the chosen level. | R2 | AC9 passes for the dashboard. |
-| 8.1.1 | Functional and integration test results | Test cases for AC1 to AC9, and the modules working together. | R3 | All test cases pass. |
-| 8.1.2 | Performance test results | Page load with 50 users online. | R3 | 95th percentile at 3 seconds or less (AC10). |
-| 8.1.3 | Usability test results | Five users, four main tasks each, and a satisfaction rating. | R1 | At least 18 of 20 attempts unaided and a rating of at least 4 out of 5. |
-| 8.1.4 | Security test results | Role permission scripts and attempts to open another department's tasks. | R1 | 100% of permission cases pass. |
-| 8.1.5 | Defect log and fixes | Every defect with severity, owner and status, and the retest. | R2 | No critical or high defect is open. |
-| 8.2.1 | Production deployment | The system running on the hosting. | R3 | System runs on the hosting (AC10). |
-| 8.2.2 | Acceptance test record | Demonstration of AC1 to AC10 with the sponsor. | R1 | Sponsor signs the acceptance (AC10). |
-| 8.2.3 | Handover notes | Known limitations, open medium and low defects and support notes. | R1 | Notes issued with the system. |
-| 8.3.1 | User manual | Manual for site and office users. | R1 | Manual issued. |
-| 8.3.2 | Training for site users | Training session for engineers, foremen and storekeepers. | R1 | Session held. |
-| 8.3.3 | Training for office users | Training session for managers, department heads and viewers. | R1 | Session held. |
+| **1.1.1**<br>Approved project charter | Sponsor authorization, purpose, objectives, project manager designation, summary milestones and funding.<br>**Boundary** Project authority and summary scope. Baseline changes follow 4.1.3 and stakeholder details are held in 1.1.2. | **Accountable** R1 | Sponsor signs the charter.<br>**Evidence** Signed charter and SM1 record<br>**Approval/review** Sponsor at SM1 | **Activity/gate IDs** A01<br>**Estimate** Milestone 2 activity estimate: A01. |
+| **1.1.2**<br>Stakeholder register | Identified stakeholders, power, interest and engagement approach for reviews and notifications.<br>**Boundary** Stakeholder analysis. Requirements evidence is in 2.1.4. | **Accountable** R1 | The register covers the agreed stakeholder groups and is reviewed by SM1.<br>**Evidence** Reviewed register and stakeholder grid<br>**Approval/review** Sponsor review at SM1 | **Activity/gate IDs** A01<br>**Estimate** Milestone 2 activity estimate: A01. |
+| **2.1.1**<br>Scope statement | Product and project scope, exclusions, assumptions, constraints and AC1–AC10.<br>**Boundary** Agreed scope boundaries. The activity schedule is in 2.2.1. | **Accountable** R1 | The sponsor approves the scope statement at SM2.<br>**Evidence** Approved scope statement and SM2 record<br>**Approval/review** Sponsor at SM2 | **Activity/gate IDs** A03<br>**Estimate** Milestone 2 activity estimate: A03. |
+| **2.1.2**<br>Work breakdown structure | CMTS scope hierarchy and graphical tree.<br>**Boundary** Hierarchy and package identification. Work details and estimates are referenced in 2.1.3. | **Accountable** R1 | All agreed work appears once. The text and tree match and every terminal package is Level 3.<br>**Evidence** Approved WBS and reconciled tree<br>**Approval/review** Sponsor at SM2 | **Activity/gate IDs** A03<br>**Estimate** Milestone 2 activity estimate: A03. |
+| **2.1.3**<br>WBS dictionary | Work-package boundaries, owners, acceptance evidence and estimate references.<br>**Boundary** Terminal package definitions. Activity durations and allocations stay in Milestone 2. | **Accountable** R1 | Every terminal code has one complete row with a valid activity or estimate reference.<br>**Evidence** Approved dictionary and cross-check against the model<br>**Approval/review** Sponsor at SM2 | **Activity/gate IDs** A03<br>**Estimate** Milestone 2 activity estimate: A03. |
+| **2.1.4**<br>Requirements baseline | Prioritized requirements and source evidence, including interview notes and business rules.<br>**Boundary** Required behavior, permissions, progress and validation rules. Design is in 3.1. | **Accountable** R1<br>**Contributors** R2 | Requirements have an identifiable source, priority and testable rule. Sponsor approves at SM2.<br>**Evidence** Dated interview findings, approved requirements and the SM2 approval record<br>**Approval/review** Sponsor at SM2 | **Activity/gate IDs** A02, A04<br>**Estimate** Milestone 2 activity estimate: A02, A04. |
+| **2.2.1**<br>Schedule baseline and network | Activity list, dependency network, durations, CPM and Gantt.<br>**Boundary** Activity logic, dates and schedule assumptions. Cost estimation is in 2.2.2. | **Accountable** R1 | All scheduled scope is traced. Network, dates and critical path reconcile to the baseline.<br>**Evidence** Approved schedule, network, Gantt and Microsoft Project file<br>**Approval/review** Sponsor baseline approval | **Activity/gate IDs** A05<br>**Estimate** Milestone 2 activity estimate: A05. |
+| **2.2.2**<br>Resource estimates, cost baseline and project budget | Resource effort, cost breakdown, reserves and total CMTS delivery budget.<br>**Boundary** Project-team cost planning. Construction product budget records are in 3.6.3. | **Accountable** R1 | Effort and costs reconcile from activities through the base cost, reserves and project budget.<br>**Evidence** Milestone 2 resource and approved budget tables<br>**Approval/review** Sponsor baseline approval | **Activity/gate IDs** A05<br>**Estimate** Milestone 2 activity estimate: A05. |
+| **2.2.3**<br>Initial risk register and response plan | Initial project risks, owners, responses and contingency assumptions.<br>**Boundary** Initial risk assessment. Reviews and follow-through are recorded in 4.1.2. | **Accountable** R1 | Each charter risk has an owner and response, with any funding assumption traceable.<br>**Evidence** Reviewed initial risk register and response entries<br>**Approval/review** Project manager review | **Activity/gate IDs** A05<br>**Estimate** Candidate A05 only. Explicit risk-planning hours are unconfirmed. |
+| **2.3.1**<br>Quality objectives and measurement specification | Quality objectives, metrics, thresholds and measurement methods.<br>**Boundary** Measurement requirements. Results are in 3.8.1 and 4.2. | **Accountable** R2 | Every quality objective has a metric, method and owner aligned to the scope baseline.<br>**Evidence** Approved objectives and metric matrix<br>**Approval/review** Sponsor before build | **Activity/gate IDs** A06<br>**Estimate** Milestone 2 activity estimate: A06. |
+| **2.3.2**<br>Quality assurance plan | Process reviews, working standards, assurance responsibilities and record requirements.<br>**Boundary** Procedures for preventing defects. Actual records are in 3.8.1. | **Accountable** R2 | The plan identifies assurance checks, owners, timing and evidence.<br>**Evidence** Approved QA plan in Milestone 3<br>**Approval/review** Sponsor before build | **Activity/gate IDs** A06<br>**Estimate** Milestone 2 activity estimate: A06. |
+| **2.3.3**<br>Quality control plan | Product tests, pass rules, severity definitions and retest procedures.<br>**Boundary** Test planning and criteria. Product test results are in 4.2. | **Accountable** R2 | Planned tests trace to AC1–AC10 and applicable quality metrics.<br>**Evidence** Approved QC plan and test-case list<br>**Approval/review** Sponsor before build | **Activity/gate IDs** A06<br>**Estimate** Milestone 2 activity estimate: A06. |
+| **3.1.1**<br>User interface and interaction design | Navigation, journeys, layouts, forms, tables and Arabic text-display design.<br>**Boundary** Reviewed interaction specifications. Implemented screens are in the respective feature packages. | **Accountable** R2 | A site and an office user review the flows against requirements at SM3.<br>**Evidence** Reviewed designs and SM3 design-review notes<br>**Approval/review** Design review at SM3 | **Activity/gate IDs** A07<br>**Estimate** Milestone 2 activity estimate: A07. |
+| **3.1.2**<br>Architecture and data design | System architecture, database, access design and AI interface.<br>**Boundary** Reviewed technical specifications. Enforcement and AI service behavior are in 3.3.1 and 3.4.2. | **Accountable** R3 | The design review verifies data relationships, access boundaries and replaceable AI interface.<br>**Evidence** Reviewed architecture, data model, access design and interface specification<br>**Approval/review** Design review at SM3 | **Activity/gate IDs** A08<br>**Estimate** Milestone 2 activity estimate: A08. |
+| **3.2.1**<br>Code repository and team access | Version-controlled repository and contributor access.<br>**Boundary** Repository setup. Coding standards and review evidence are in 3.8.1. | **Accountable** R4 | Authorized team members can commit and participate in reviews.<br>**Evidence** Repository access check and a repository record of a reviewed change<br>**Approval/review** Project manager review | **Activity/gate IDs** A09<br>**Estimate** Milestone 2 activity estimate: A09. |
+| **3.2.2**<br>Hosting environments and domain | Development and production hosting configuration and domain.<br>**Boundary** Environment provisioning. Running CMTS production release is in 3.9.1. | **Accountable** R4 | An authorized team member can deploy a test page from the repository.<br>**Evidence** Hosting and domain configuration with a recorded test deployment<br>**Approval/review** Project manager review | **Activity/gate IDs** A09<br>**Estimate** Milestone 2 activity estimate: A09. |
+| **3.2.3**<br>AI service access | Authorized AI service account and usable access.<br>**Boundary** Account setup. Extraction implementation is in 3.4.2. | **Accountable** R4 | An authorized test request succeeds.<br>**Evidence** Recorded test request result<br>**Approval/review** Project manager review | **Activity/gate IDs** A09<br>**Estimate** Milestone 2 activity estimate: A09. |
+| **3.3.1**<br>Authentication and access enforcement | Sign-in, sign-out, sessions and role/department authorization.<br>**Boundary** Implemented access enforcement. Account administration is in 3.3.2 and security evidence is in 4.2.4. | **Accountable** R3 | AC1 role and departmental access scenarios pass.<br>**Evidence** Role scripts, session checks and permission results<br>**Approval/review** Platform check at SM4 | **Activity/gate IDs** A10<br>**Estimate** Milestone 2 activity estimate: A10. |
+| **3.3.2**<br>Account administration controls | User creation and role and department assignment.<br>**Boundary** Administration controls. Organization records are in 3.3.3. | **Accountable** R3 | The administrator can assign users and departments in the AC2 scenario.<br>**Evidence** AC2 account setup and assignment evidence<br>**Approval/review** Platform check at SM4 | **Activity/gate IDs** A10<br>**Estimate** Milestone 2 activity estimate: A10. |
+| **3.3.3**<br>Company, project and department records | Organization records and cross-project department relationships.<br>**Boundary** Company and project structures. Transcript context is in 3.4.1. | **Accountable** R3 | Company administration, four departments and user assignment satisfy AC2 within ten minutes.<br>**Evidence** Timed AC2 setup evidence<br>**Approval/review** Platform check at SM4 | **Activity/gate IDs** A11<br>**Estimate** Milestone 2 activity estimate: A11. |
+| **3.4.1**<br>Bilingual transcript intake | English and Egyptian Arabic text paste/upload, project and department context, and right-to-left display.<br>**Boundary** Transcript entry. AI processing results are in 3.4.2. | **Accountable** R2 | Text up to 10,000 words can be submitted with correct context and Arabic display as in AC3.<br>**Evidence** AC3 input and display results<br>**Approval/review** AC3 verification | **Activity/gate IDs** A12<br>**Estimate** Milestone 2 activity estimate: A12. |
+| **3.4.2**<br>AI task extraction service | Extraction instructions and proposals with title, owner or department, deadline, priority and source sentence.<br>**Boundary** Service behavior. The controlled test fixture and results are in 4.2.1. | **Accountable** R4 | At least 70% of reference tasks are proposed, every proposal has its source sentence, and 2,000 words process in under 60 seconds.<br>**Evidence** AC4 fixture results and timing, with O3 evidence by SM5<br>**Approval/review** AC4 verification and O3 at SM5 | **Activity/gate IDs** A13<br>**Estimate** Milestone 2 activity estimate: A13. |
+| **3.4.3**<br>Human task review and confirmation | Proposal review, field editing, deletion, manual additions and confirmation record.<br>**Boundary** Review and saving of proposals. Automated extraction is in 3.4.2. | **Accountable** R2 | AC5 passes for all editable fields, deletion, addition and the saved confirmation and edit flags.<br>**Evidence** Before/after review cases and saved confirmation records<br>**Approval/review** AC5 verification | **Activity/gate IDs** A14<br>**Estimate** Milestone 2 activity estimate: A14. |
+| **3.5.1**<br>Department assignments, sub-tasks and meeting follow-ups | Department task routing, member assignments, sub-tasks and linked follow-up meetings.<br>**Boundary** Department work allocation. Status and roll-up are in 3.5.2. | **Accountable** R3 | AC6 passes for workspace routing, sub-tasks and department meeting follow-ups under the same parent.<br>**Evidence** AC6 workflow evidence<br>**Approval/review** AC6 verification | **Activity/gate IDs** A15<br>**Estimate** Milestone 2 activity estimate: A15. |
+| **3.5.2**<br>Deadline, progress and status tracking | Deadline, completion percentage, average sub-task progress and status automation.<br>**Boundary** Task status and progress. Project management variance reports are in 4.1.1. | **Accountable** R3 | AC7 passes for parent averages and on track, at risk and overdue cases, including the 20-point rule.<br>**Evidence** AC7 rule and boundary cases<br>**Approval/review** AC7 verification | **Activity/gate IDs** A16<br>**Estimate** Milestone 2 activity estimate: A16. |
+| **3.6.1**<br>Material register and task links | Material records, needed/ordered/delivered/used quantities, transactions and task links.<br>**Boundary** Construction materials. Dashboard displays are in 3.7.3. | **Accountable** R4 | AC8 material recording and task links pass, with transactions reflected in quantities.<br>**Evidence** AC8 material records and transaction checks<br>**Approval/review** AC8 verification | **Activity/gate IDs** A17<br>**Estimate** Milestone 2 activity estimate: A17. |
+| **3.6.2**<br>Worker register, assignments and clash warnings | Worker and crew records by trade, dated task assignments and clash warnings.<br>**Boundary** Construction personnel assignments. Department task routing is in 3.5.1. | **Accountable** R3 | AC8 worker links and same-date double-booking warning pass.<br>**Evidence** AC8 worker assignment and clash cases<br>**Approval/review** AC8 verification | **Activity/gate IDs** A18<br>**Estimate** Milestone 2 activity estimate: A18. |
+| **3.6.3**<br>Construction budget ledger and alerts | Planned construction cost lines, linked actual costs and warning behavior.<br>**Boundary** Budgets used inside CMTS. Project funding and project reporting are in 2.2.2 and 4.1.1. | **Accountable** R4 | AC8 shows task-linked records and warnings when actual construction cost exceeds planned cost.<br>**Evidence** AC8 construction ledger and warning cases<br>**Approval/review** AC8 verification | **Activity/gate IDs** A19<br>**Estimate** Milestone 2 activity estimate: A19. |
+| **3.7.1**<br>Department report drafts | Daily and weekly draft output from task and resource data for a selected department and period.<br>**Boundary** Draft generation. Editing, approval and routing are in 3.7.2. | **Accountable** R4 | AC9 drafts the selected report in under 30 seconds, with figures matching source data.<br>**Evidence** Timed draft and source reconciliation<br>**Approval/review** AC9 verification | **Activity/gate IDs** A20<br>**Estimate** Milestone 2 activity estimate: A20. |
+| **3.7.2**<br>Report review, approval and routing | Department-head editing, approval, return with comments and next-level delivery.<br>**Boundary** Product report workflow. Project sponsor validation is in 4.2.6. | **Accountable** R3 | AC9 passes for editing, return comments and delivery of the approved report.<br>**Evidence** Report state and routing evidence<br>**Approval/review** AC9 verification | **Activity/gate IDs** A21<br>**Estimate** Milestone 2 activity estimate: A21. |
+| **3.7.3**<br>Management dashboard | Task status counts, overdue items and construction material, worker and cost totals.<br>**Boundary** Product management views. Source records stay in 3.5 and 3.6. | **Accountable** R2 | AC9 views reconcile to source data at the chosen level.<br>**Evidence** Dashboard snapshots and source comparison<br>**Approval/review** AC9 verification | **Activity/gate IDs** A22<br>**Estimate** Milestone 2 activity estimate: A22. |
+| **3.8.1**<br>Quality assurance evidence | Process standards, reviews and unit-test/coverage evidence from delivery.<br>**Boundary** QA1–QA5 records. Product verification evidence and change decisions are referenced from 4.2 and 4.1.3. | **Accountable** R1<br>**Contributors** R2, R3, R4 | Required reviews and applicable coverage checks are evidenced against the QA plan.<br>**Evidence** Review notes, coding standard, peer review and coverage report<br>**Approval/review** Milestone assurance reviews | **Activity/gate IDs** A03, A04, A06, A07, A08, SM3, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22<br>**Estimate** QA1–QA5 identify these activities. Cross-role review effort is not separately identified in the estimates. |
+| **3.8.2**<br>Corrected CMTS build | Corrected version and links to addressed defects.<br>**Boundary** Product fixes. Defect status and independent regression evidence are in 4.2.5. | **Accountable** R2<br>**Contributors** R3, R4 | The corrected version identifies the resolved defects and is available for retest.<br>**Evidence** Version/release reference and linked fix records<br>**Approval/review** Release readiness review | **Activity/gate IDs** A25<br>**Estimate** Milestone 2 activity estimate: A25. |
+| **3.9.1**<br>Production release | Running production CMTS release.<br>**Boundary** Deployment outcome. Sponsor acceptance and handover are in 4.2.6 and 5.1.1. | **Accountable** R3 | The intended version runs on the approved hosting under AC10.<br>**Evidence** Deployment record identifying the approved version and confirming it is running at SM6<br>**Approval/review** Deployment checkpoint SM6 | **Activity/gate IDs** A26<br>**Estimate** Milestone 2 activity estimate: A26. |
+| **3.9.2**<br>Site and office user manual | Issued user guidance for both audiences.<br>**Boundary** Manual and covered workflows. Training delivery records are in 3.9.3. | **Accountable** R1 | The issued manual covers the agreed site and office workflows.<br>**Evidence** Versioned manual and review record<br>**Approval/review** Project manager review | **Activity/gate IDs** A27<br>**Estimate** Milestone 2 activity estimate: A27. |
+| **3.9.3**<br>Site and office training records | Materials, delivery and audience evidence for site and office users.<br>**Boundary** Training of the agreed audiences. Product usability acceptance is in 4.2.3. | **Accountable** R1<br>**Contributors** R2 | Both sessions cover the agreed workflows and record participation.<br>**Evidence** Materials, attendance and completion records<br>**Approval/review** Before handover | **Activity/gate IDs** A28<br>**Estimate** Milestone 2 activity estimate: A28. |
+| **4.1.1**<br>Scope, schedule and cost status reports | Scope, schedule and cost variance reporting including milestone SPI.<br>**Boundary** Performance comparisons. Action history and change decisions are in 4.1.2 and 4.1.3. | **Accountable** R1 | Each milestone has status evidence against the baselines. SPI below 90% is escalated per QM12.<br>**Evidence** Milestone status reports with review feedback relevant to variances, and QM12/QA7 evidence<br>**Approval/review** Milestone reviews | **Activity/gate IDs** SM1, SM2, SM3, SM4, SM5, SM6, SM7<br>**Estimate** SM1–SM7 are review gates. Recurring reporting labor has no identified activity-level estimate. |
+| **4.1.2**<br>Risk reviews and corrective-action log | Updated risks, triggers, corrective actions, owners and due dates.<br>**Boundary** Review history and operational actions. Initial risks are in 2.2.3 and baseline change decisions in 4.1.3. | **Accountable** R1 | Review entries record disposition and a responsible owner for each open action.<br>**Evidence** Dated risk updates and corrective actions with owners and follow-through<br>**Approval/review** Milestone reviews | **Activity/gate IDs** SM1, SM2, SM3, SM4, SM5, SM6, SM7<br>**Estimate** Milestone reviews provide trace. Risk-review and corrective-action labor is unconfirmed. |
+| **4.1.3**<br>Integrated change decision record | Change requests, impact assessments, sponsor and project manager decisions, baseline updates and notifications.<br>**Boundary** Integrated baseline changes. Product report approvals are in 3.7.2. | **Accountable** R1 | Decisions are recorded and approved updates are traceable and communicated.<br>**Evidence** Change log, recorded decisions, affected baseline versions and notifications<br>**Approval/review** Sponsor and project manager as CCB | **Activity/gate IDs** Throughout project (QA6)<br>**Estimate** QA6 applies throughout the project. No scheduled activity or approved labor estimate is identified. |
+| **4.2.1**<br>Functional, integration and AI test evidence | Functional/integration results and the controlled ten-transcript fixture with expected tasks.<br>**Boundary** Product evidence for features and AI. Performance, usability and security have separate packages. | **Accountable** R3<br>**Contributors** R4 | AC1–AC9 functional cases pass. The AC4 sample, expected tasks, recall, provenance and timing are recorded.<br>**Evidence** Cases and results; five English and five Egyptian Arabic transcripts with two-member reference lists<br>**Approval/review** QC2/QC3 and O3 checkpoint | **Activity/gate IDs** A13, A14, A23<br>**Estimate** Milestone 2 activity estimate: A13, A14, A23. |
+| **4.2.2**<br>Performance test results | Product performance results against AC10.<br>**Boundary** Page-load performance. AI extraction and report timing are tracked with feature evidence. | **Accountable** R3 | Page-load time is under 3 seconds at the 95th percentile with 50 concurrent users.<br>**Evidence** Staging load-test results and measured percentile<br>**Approval/review** QC4 review | **Activity/gate IDs** A23<br>**Estimate** Milestone 2 activity estimate: A23. |
+| **4.2.3**<br>Usability test results | Observed site and office task attempts and satisfaction ratings.<br>**Boundary** Usability testing evidence. Training delivery is in 3.9.3. | **Accountable** R2<br>**Contributors** R1 | Five users perform four tasks each, with at least 18 of 20 unaided and average rating at least 4 out of 5.<br>**Evidence** Observed attempts and rating summaries<br>**Approval/review** QC6 and O4 review | **Activity/gate IDs** A24<br>**Estimate** Milestone 2 activity estimate: A24. |
+| **4.2.4**<br>Security test results | Permission, department isolation and input-check results.<br>**Boundary** Product security test evidence. Rules and implementation are in 2.1.4 and 3.3.1. | **Accountable** R1<br>**Contributors** R2 | All permission cases pass under AC1, including attempts to access another department’s tasks.<br>**Evidence** Role scripts and results<br>**Approval/review** QC5 review | **Activity/gate IDs** A24<br>**Estimate** Milestone 2 activity estimate: A24. |
+| **4.2.5**<br>Defect and regression record | Defect dispositions, retest results and regression evidence.<br>**Boundary** Verification and defect history. Fixes reside in 3.8.2. | **Accountable** R2<br>**Contributors** R3, R4 | Failed cases and critical flows pass retest, with no open critical or high defects at acceptance.<br>**Evidence** Defect register, retest log and version references<br>**Approval/review** QC7 and release readiness review | **Activity/gate IDs** A25<br>**Estimate** Milestone 2 activity estimate: A25. |
+| **4.2.6**<br>Sponsor scope-validation record | Sponsor demonstration and signed acceptance for AC1–AC10.<br>**Boundary** Formal validation. Handover and closure reference the signature in 5.1. | **Accountable** R1<br>**Contributors** R3 | Sponsor signs after the criteria pass and blocking defects are resolved.<br>**Evidence** Demonstration record and signed acceptance<br>**Approval/review** Sponsor signature under AC10 | **Activity/gate IDs** A29<br>**Estimate** Milestone 2 activity estimate: A29. |
+| **5.1.1**<br>Handover and transition record | Technical release and manual references, known limitations, permitted open items and support information.<br>**Boundary** Transfer to the recipient. Formal acceptance evidence is referenced from 4.2.6. | **Accountable** R1<br>**Contributors** R3 | Recipient acknowledges the handover and receives the required notes and materials.<br>**Evidence** Handover checklist, notes and acknowledgment<br>**Approval/review** Receiving party confirms transition | **Activity/gate IDs** A29<br>**Estimate** Milestone 2 activity estimate: A29. |
+| **5.1.2**<br>Closure archive and lessons learned | Archived baselines, acceptance/transition evidence, final records and lessons.<br>**Boundary** Closure index and lessons. Source documents remain in their owning packages. | **Accountable** R1 | The sponsor and team can verify acceptance, transition, archived records and closure at SM7.<br>**Evidence** Archive index with links to approved baselines, acceptance, handover, lessons and the SM7 closure record<br>**Approval/review** Closure checkpoint SM7 | **Activity/gate IDs** A29, A30, SM7<br>**Estimate** QA8 links lessons to A29/A30. Archive and closure preparation hours are unconfirmed. |
+| **5.2.1**<br>Final integrated report | Integrated scope, schedule, cost and quality report.<br>**Boundary** Final report artifact. Closure filing is in 5.1.2. | **Accountable** R1<br>**Contributors** R2 | The report reconciles scope, schedule, base cost, budget and quality evidence for sponsor review.<br>**Evidence** Final report, trace table and review record<br>**Approval/review** Sponsor review | **Activity/gate IDs** A30<br>**Estimate** Milestone 2 activity estimate: A30. |
+| **5.2.2**<br>Team presentation and slides | Slide deck, presenter assignments and delivery evidence.<br>**Boundary** Academic presentation. A30 explicitly covers preparation. | **Accountable** R1 | The deck is submitted as required and each team member presents within the agreed course format.<br>**Evidence** Submitted deck, presenter allocation and delivery record<br>**Approval/review** Course presentation | **Activity/gate IDs** A30<br>**Estimate** A30 covers preparation. Live delivery time and its position relative to SM7 are unconfirmed. |
 
 The scope statement, the WBS and this dictionary together are the scope baseline.
 
 ## 5. Project deliverables
 
-Each level 1 element of the WBS is one deliverable. A deliverable is accepted when its acceptance criteria pass.
+D1 to D8 are the project deliverable families. WBS references can span several process groups. Scheduled finish dates are based on the activities charged to each family. D1’s scheduled work ends on day 83. Its closure evidence links to SM7 on day 85, and the timing of live presentation delivery is open for owner confirmation.
 
-| ID | WBS element | What is delivered | Accepted when | Finish (working day, date) |
+| ID | Deliverable | WBS coverage | Accepted when | Scheduled finish (day, date) |
 |---|---|---|---|---|
-| D1 | 1.0 Project management documents | Charter, scope baseline, schedule and budget baseline, quality plan, final report and presentation. | The sponsor approves the charter (SM1), the scope baseline (SM2) and the final report. | 83 (28 Apr 2027) |
-| D2 | 2.0 Requirements and design | Requirements document, user interface design, architecture and database design. | The sponsor approves the requirements (SM2) and the designs pass review (SM3). | 23 (3 Feb 2027) |
-| D3 | 3.0 Platform foundation | Development environment, login and roles, company, project and department structure. | Role permission tests pass for every role (AC1) and users can create the company, project and department structure (AC2). | 34 (18 Feb 2027) |
-| D4 | 4.0 Meeting input and AI task extraction | Page to paste a meeting transcript, AI service that proposes tasks, screen to review and edit them. | AC3, AC4 and AC5 pass. | 43 (3 Mar 2027) |
-| D5 | 5.0 Task assignment and tracking | Assignment of tasks to departments with sub-tasks, and deadline and progress tracking with the status rule. | AC6 and AC7 pass. | 57 (23 Mar 2027) |
-| D6 | 6.0 Materials, workers and budget tracking | Registers for materials and workers, and budget tracking linked to tasks. | AC8 passes. | 42 (2 Mar 2027) |
-| D7 | 7.0 Reports and dashboard | Auto-drafted reports, the review and approval chain, and the dashboard. | AC9 passes. | 66 (5 Apr 2027) |
-| D8 | 8.0 Testing, deployment and training | Tested and deployed system, user manual and user training. | No open critical or high defect, system is deployed, users are trained and the sponsor signs the acceptance (AC10). | 85 (30 Apr 2027) |
+| D1 | Project management documents | 1.1, 2.1.1, 2.1.2, 2.1.3, 2.2, 2.3, 3.8.1, 4.1, 5.1.2, 5.2 | Sponsor approves the charter (SM1), the scope baseline (SM2) and the final report. | 83 (28 Apr 2027) |
+| D2 | Requirements and design | 2.1.4, 3.1 | Sponsor approves requirements (SM2) and designs pass review (SM3). | 23 (3 Feb 2027) |
+| D3 | Platform foundation | 3.2, 3.3 | Role permission tests pass and the administrative setup meets AC1 and AC2. | 34 (18 Feb 2027) |
+| D4 | Meeting input and AI task extraction | 3.4, 4.2.1 | AC3, AC4 and AC5 pass. | 43 (3 Mar 2027) |
+| D5 | Task assignment and tracking | 3.5 | AC6 and AC7 pass. | 57 (23 Mar 2027) |
+| D6 | Materials, workers and budget tracking | 3.6 | AC8 passes. | 42 (2 Mar 2027) |
+| D7 | Reports and dashboard | 3.7 | AC9 passes. | 66 (5 Apr 2027) |
+| D8 | Testing, deployment and training | 3.8.2, 3.9, 4.2, 5.1.1 | System is deployed, both user groups are trained, no critical or high defect is open, and the sponsor signs acceptance (AC10). | 85 (30 Apr 2027) |

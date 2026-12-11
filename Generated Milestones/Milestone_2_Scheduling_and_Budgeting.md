@@ -12,52 +12,52 @@ Time is counted in working days. The calendar is Monday to Friday, eight hours a
 
 ## 1. Activity list
 
-An activity is the work needed to produce one or more work packages, so it is a verb. A milestone has zero duration. The project has 30 activities and 7 milestones. Every work package in Milestone 1 is produced by one activity, and the table shows which.
+An activity describes the work that produces or supports a work package. A milestone has zero duration. The project has 30 activities and 7 milestones. Activities can support more than one work package, and a package may draw on several activities. The Milestone 1 dictionary records supporting gates and any unconfirmed effort.
 
-| ID | Activity | WBS element (level 2) | Work packages (level 3) |
-|---|---|---|---|
-| A01 | Develop the project charter | 1.1 Project charter | 1.1.1 and 1.1.2 |
-| A02 | Collect requirements from stakeholders | 2.1 Requirements document | 2.1.1 and 2.1.2 |
-| A03 | Write the scope statement, WBS and WBS dictionary | 1.2 Scope baseline | 1.2.1 to 1.2.3 |
-| A04 | Write the requirements document | 2.1 Requirements document | 2.1.3 and 2.1.4 |
-| A05 | Build the schedule and budget baseline | 1.3 Schedule and budget baseline | 1.3.1 to 1.3.3 |
-| A06 | Write the quality plan | 1.4 Quality plan | 1.4.1 to 1.4.3 |
-| A07 | Design the user interface | 2.2 User interface design | 2.2.1 to 2.2.3 |
-| A08 | Design the architecture, database and access rules | 2.3 Architecture and database design | 2.3.1 to 2.3.4 |
-| A09 | Set up the development environment | 3.1 Development environment | 3.1.1 to 3.1.3 |
-| A10 | Build login and role access | 3.2 Login and roles | 3.2.1 to 3.2.3 |
-| A11 | Build the company, project and department structure | 3.3 Company, project and department structure | 3.3.1 to 3.3.3 |
-| A12 | Build the transcript input page | 4.1 Transcript input page | 4.1.1 to 4.1.3 |
-| A13 | Build the AI task extraction service | 4.2 AI task extraction service | 4.2.1 to 4.2.3 |
-| A14 | Build the task review and edit screen | 4.3 Task review and edit screen | 4.3.1 to 4.3.3 |
-| A15 | Build task assignment and sub-tasks | 5.1 Task assignment and sub-tasks | 5.1.1 to 5.1.3 |
-| A16 | Build deadline and progress tracking | 5.2 Deadline and progress tracking | 5.2.1 to 5.2.3 |
-| A17 | Build the material register | 6.1 Material register | 6.1.1 to 6.1.3 |
-| A18 | Build the worker register and assignment | 6.2 Worker register and assignment | 6.2.1 to 6.2.3 |
-| A19 | Build budget tracking | 6.3 Budget tracking | 6.3.1 to 6.3.3 |
-| A20 | Build report draft generation | 7.1 Report draft generation | 7.1.1 to 7.1.3 |
-| A21 | Build the review and approval chain | 7.2 Review and approval chain | 7.2.1 to 7.2.3 |
-| A22 | Build the dashboard | 7.3 Dashboard | 7.3.1 to 7.3.3 |
-| A23 | Run functional and integration tests | 8.1 Tested system | 8.1.1 and 8.1.2 |
-| A24 | Run usability and security tests | 8.1 Tested system | 8.1.3 and 8.1.4 |
-| A25 | Fix defects and retest | 8.1 Tested system | 8.1.5 |
-| A26 | Deploy the system to hosting | 8.2 Deployed system | 8.2.1 |
-| A27 | Write the user manual | 8.3 User manual and training | 8.3.1 |
-| A28 | Train site and office users | 8.3 User manual and training | 8.3.2 and 8.3.3 |
-| A29 | Hand over the system and obtain sponsor acceptance | 8.2 Deployed system | 8.2.2 and 8.2.3 |
-| A30 | Prepare the final report and presentation | 1.5 Final report and presentation | 1.5.1 and 1.5.2 |
+| ID | Activity | Linked WBS work packages |
+|---|---|---|
+| A01 | Develop the project charter | 1.1.1, 1.1.2 |
+| A02 | Collect requirements from stakeholders | 2.1.4 |
+| A03 | Write the scope statement, WBS and WBS dictionary | 2.1.1, 2.1.2, 2.1.3, 3.8.1 |
+| A04 | Write the requirements document | 2.1.4, 3.8.1 |
+| A05 | Build the schedule and budget baseline | 2.2.1, 2.2.2, 2.2.3 |
+| A06 | Write the quality plan | 2.3.1, 2.3.2, 2.3.3, 3.8.1 |
+| A07 | Design the user interface | 3.1.1, 3.8.1 |
+| A08 | Design the architecture, database and access rules | 3.1.2, 3.8.1 |
+| A09 | Set up the development environment | 3.2.1, 3.2.2, 3.2.3, 3.8.1 |
+| A10 | Build login and role access | 3.3.1, 3.3.2, 3.8.1 |
+| A11 | Build the company, project and department structure | 3.3.3, 3.8.1 |
+| A12 | Build the transcript input page | 3.4.1, 3.8.1 |
+| A13 | Build the AI task extraction service | 3.4.2, 3.8.1, 4.2.1 |
+| A14 | Build the task review and edit screen | 3.4.3, 3.8.1, 4.2.1 |
+| A15 | Build task assignment and sub-tasks | 3.5.1, 3.8.1 |
+| A16 | Build deadline and progress tracking | 3.5.2, 3.8.1 |
+| A17 | Build the material register | 3.6.1, 3.8.1 |
+| A18 | Build the worker register and assignment | 3.6.2, 3.8.1 |
+| A19 | Build budget tracking | 3.6.3, 3.8.1 |
+| A20 | Build report draft generation | 3.7.1, 3.8.1 |
+| A21 | Build the review and approval chain | 3.7.2, 3.8.1 |
+| A22 | Build the dashboard | 3.7.3, 3.8.1 |
+| A23 | Run functional and integration tests | 4.2.1, 4.2.2 |
+| A24 | Run usability and security tests | 4.2.3, 4.2.4 |
+| A25 | Fix defects and retest | 3.8.2, 4.2.5 |
+| A26 | Deploy the system to hosting | 3.9.1 |
+| A27 | Write the user manual | 3.9.2 |
+| A28 | Train site and office users | 3.9.3 |
+| A29 | Hand over the system and obtain sponsor acceptance | 4.2.6, 5.1.1, 5.1.2 |
+| A30 | Prepare the final report and presentation | 5.1.2, 5.2.1, 5.2.2 |
 
 The milestones are points in time with no work of their own. Each one is reached when the activities it depends on are done.
 
-| ID | Milestone | Defined by |
-|---|---|---|
-| SM1 | Charter approved | A01 |
-| SM2 | Requirements and scope approved | A03, A04 |
-| SM3 | Design complete | A07, A08 |
-| SM4 | Platform ready | A11 |
-| SM5 | Build complete | A20, A21, A22 |
-| SM6 | System deployed | A26 |
-| SM7 | Project closed | A29, A30 |
+| ID | Milestone (zero duration) | Defined by | Direct WBS references |
+|---|---|---|---|
+| SM1 | Charter approved | A01 | 4.1.1, 4.1.2 |
+| SM2 | Requirements and scope approved | A03, A04 | 4.1.1, 4.1.2 |
+| SM3 | Design complete | A07, A08 | 3.8.1, 4.1.1, 4.1.2 |
+| SM4 | Platform ready | A11 | 4.1.1, 4.1.2 |
+| SM5 | Build complete | A20, A21, A22 | 4.1.1, 4.1.2 |
+| SM6 | System deployed | A26 | 4.1.1, 4.1.2 |
+| SM7 | Project closed | A29, A30 | 4.1.1, 4.1.2, 5.1.2 |
 
 ## 2. Activity dependencies
 
@@ -187,7 +187,7 @@ The expected durations of the 30 activities add up to 149 days. The project is s
 
 ## 4. Gantt chart
 
-The chart uses the Microsoft Project layout: the task table on the left and a weekly scale on the right. Row numbers and predecessors are the ones in the Microsoft Project file. Black bars are critical activities, white bars are non-critical activities, thin bars with end marks are the deliverable summaries (WBS level 1), and black diamonds are milestones. Arrows are the dependencies, including the 2-day lag into SM2, the 2-day lead on A21 and the SS and FF links on A27. Bars use the early start and early finish from the critical path table.
+The chart uses the Microsoft Project layout with the task table on the left and a weekly scale on the right. Row numbers and predecessors match the Microsoft Project file. Black bars are critical activities, white bars are non-critical activities, thin bars with end marks are D1 to D8 deliverable summaries, and black diamonds are milestones. The XML task notes list all linked WBS packages. Arrows are the dependencies, including the 2-day lag into SM2, the 2-day lead on A21 and the SS and FF links on A27. Bars use the early start and early finish from the critical path table.
 
 ![Gantt chart](Milestone_2_Gantt_Chart.svg)
 
@@ -369,49 +369,54 @@ Non-labor resources:
 
 This section follows PMBOK basics, using bottom-up estimating. The cost of an activity is its labor (hours multiplied by the hourly rate of each assigned role) plus its non-labor cost. The base cost of the project is $34,147: $33,832 labor and $315 non-labor.
 
-By deliverable (WBS level 1):
+Cost by deliverable family. Each activity is charged to one family.
 
-| WBS | Deliverable | Labor | Non-labor | Total | Share |
+| ID | Deliverable family | Labor | Non-labor | Total | Share |
 |---|---|---:|---:|---:|---:|
-| 1.0 | Project management documents | $4,752 | $0 | $4,752 | 14% |
-| 2.0 | Requirements and design | $5,472 | $0 | $5,472 | 16% |
-| 3.0 | Platform foundation | $3,136 | $145 | $3,281 | 9% |
-| 4.0 | Meeting input and AI task extraction | $4,192 | $120 | $4,312 | 13% |
-| 5.0 | Task assignment and tracking | $3,136 | $0 | $3,136 | 9% |
-| 6.0 | Materials, workers and budget tracking | $2,688 | $0 | $2,688 | 8% |
-| 7.0 | Reports and dashboard | $3,424 | $0 | $3,424 | 10% |
-| 8.0 | Testing, deployment and training | $7,032 | $50 | $7,082 | 21% |
+| D1 | Project management documents | $4,752 | $0 | $4,752 | 14% |
+| D2 | Requirements and design | $5,472 | $0 | $5,472 | 16% |
+| D3 | Platform foundation | $3,136 | $145 | $3,281 | 9% |
+| D4 | Meeting input and AI task extraction | $4,192 | $120 | $4,312 | 13% |
+| D5 | Task assignment and tracking | $3,136 | $0 | $3,136 | 9% |
+| D6 | Materials, workers and budget tracking | $2,688 | $0 | $2,688 | 8% |
+| D7 | Reports and dashboard | $3,424 | $0 | $3,424 | 10% |
+| D8 | Testing, deployment and training | $7,032 | $50 | $7,082 | 21% |
 |  | Total | $33,832 | $315 | $34,147 | 100% |
 
-By sub-deliverable (WBS level 2). An activity is estimated for all of its work packages together, so cost is shown down to this level:
+Cost by activity, with all linked work packages shown. Shared amounts for A25 and A29 cover their linked outputs once. The activity estimates do not support separate cost allocations by work package or process group. Unconfirmed effort references are recorded in the Milestone 1 dictionary.
 
-| WBS | Sub-deliverable (level 2) | Activities | Cost |
-|---|---|---|---:|
-| 1.1 | Project charter | A01 | $720 |
-| 1.2 | Scope baseline | A03 | $960 |
-| 1.3 | Schedule and budget baseline | A05 | $1,200 |
-| 1.4 | Quality plan | A06 | $576 |
-| 1.5 | Final report and presentation | A30 | $1,296 |
-| 2.1 | Requirements document | A02, A04 | $2,592 |
-| 2.2 | User interface design | A07 | $1,536 |
-| 2.3 | Architecture and database design | A08 | $1,344 |
-| 3.1 | Development environment | A09 | $817 |
-| 3.2 | Login and roles | A10 | $1,344 |
-| 3.3 | Company, project and department structure | A11 | $1,120 |
-| 4.1 | Transcript input page | A12 | $768 |
-| 4.2 | AI task extraction service | A13 | $2,584 |
-| 4.3 | Task review and edit screen | A14 | $960 |
-| 5.1 | Task assignment and sub-tasks | A15 | $1,344 |
-| 5.2 | Deadline and progress tracking | A16 | $1,792 |
-| 6.1 | Material register | A17 | $896 |
-| 6.2 | Worker register and assignment | A18 | $896 |
-| 6.3 | Budget tracking | A19 | $896 |
-| 7.1 | Report draft generation | A20 | $1,344 |
-| 7.2 | Review and approval chain | A21 | $1,120 |
-| 7.3 | Dashboard | A22 | $960 |
-| 8.1 | Tested system | A23, A24, A25 | $3,858 |
-| 8.2 | Deployed system | A26, A29 | $1,136 |
-| 8.3 | User manual and training | A27, A28 | $2,088 |
+| ID | Linked work packages | Labor | Non-labor | Cost |
+|---|---|---:|---:|---:|
+| A01 | 1.1.1, 1.1.2 | $720 |  | $720 |
+| A02 | 2.1.4 | $2,016 |  | $2,016 |
+| A03 | 2.1.1, 2.1.2, 2.1.3, 3.8.1 | $960 |  | $960 |
+| A04 | 2.1.4, 3.8.1 | $576 |  | $576 |
+| A05 | 2.2.1, 2.2.2, 2.2.3 | $1,200 |  | $1,200 |
+| A06 | 2.3.1, 2.3.2, 2.3.3, 3.8.1 | $576 |  | $576 |
+| A07 | 3.1.1, 3.8.1 | $1,536 |  | $1,536 |
+| A08 | 3.1.2, 3.8.1 | $1,344 |  | $1,344 |
+| A09 | 3.2.1, 3.2.2, 3.2.3, 3.8.1 | $672 | $145 | $817 |
+| A10 | 3.3.1, 3.3.2, 3.8.1 | $1,344 |  | $1,344 |
+| A11 | 3.3.3, 3.8.1 | $1,120 |  | $1,120 |
+| A12 | 3.4.1, 3.8.1 | $768 |  | $768 |
+| A13 | 3.4.2, 3.8.1, 4.2.1 | $2,464 | $120 | $2,584 |
+| A14 | 3.4.3, 3.8.1, 4.2.1 | $960 |  | $960 |
+| A15 | 3.5.1, 3.8.1 | $1,344 |  | $1,344 |
+| A16 | 3.5.2, 3.8.1 | $1,792 |  | $1,792 |
+| A17 | 3.6.1, 3.8.1 | $896 |  | $896 |
+| A18 | 3.6.2, 3.8.1 | $896 |  | $896 |
+| A19 | 3.6.3, 3.8.1 | $896 |  | $896 |
+| A20 | 3.7.1, 3.8.1 | $1,344 |  | $1,344 |
+| A21 | 3.7.2, 3.8.1 | $1,120 |  | $1,120 |
+| A22 | 3.7.3, 3.8.1 | $960 |  | $960 |
+| A23 | 4.2.1, 4.2.2 | $1,344 |  | $1,344 |
+| A24 | 4.2.3, 4.2.4 | $864 | $50 | $914 |
+| A25 | 3.8.2, 4.2.5 | $1,600 |  | $1,600 |
+| A26 | 3.9.1 | $672 |  | $672 |
+| A27 | 3.9.2 | $1,440 |  | $1,440 |
+| A28 | 3.9.3 | $648 |  | $648 |
+| A29 | 4.2.6, 5.1.1, 5.1.2 | $464 |  | $464 |
+| A30 | 5.1.2, 5.2.1, 5.2.2 | $1,296 |  | $1,296 |
 
 ## 8. Project budget
 

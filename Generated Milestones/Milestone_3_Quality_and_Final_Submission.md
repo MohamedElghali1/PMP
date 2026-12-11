@@ -10,7 +10,7 @@ The course files do not cover quality management, so sections 1 to 4 follow PMBO
 
 ## 1. Quality objectives
 
-A quality objective states the standard the deliverables must meet. Each objective below is checked by the metrics in section 2.
+WBS 2.3.1 defines the quality objectives and measurement specification. Each objective is checked by the metrics in section 2.
 
 | ID | Quality objective | Linked to |
 |---|---|---|
@@ -36,7 +36,7 @@ A metric says how an objective is measured. Schedule performance uses the course
 | QM5 | QO3 | Proposed tasks that show a source sentence | 100% | Check of every proposal on the test set | A14 and A23 | R4 |
 | QM6 | QO4 | Usability task attempts completed unaided | At least 18 of 20 | Five participants, four main tasks each, observed | A24 (9 Apr 2027) | R2 |
 | QM7 | QO4 | Average satisfaction rating | At least 4 out of 5 | Rating after the usability test | A24 | R2 |
-| QM8 | QO5 | Page load time, 95th percentile, 50 users online | 3 seconds or less | Load test on the staging copy, five runs | A23 | R3 |
+| QM8 | QO5 | Page load time, 95th percentile, 50 users online | under 3 seconds | Load test on the staging copy, five runs | A23 | R3 |
 | QM9 | QO6 | Report and dashboard figures that match the source data | 100% | Ten report test cases checked line by line | A23 | R4 |
 | QM10 | QO7 | Task, status and report changes that appear in the change log | 100% | Test cases that change each record type | A23 | R3 |
 | QM11 | QO8 | Code changes reviewed by a second member before merging | 100% | Review record in the repository | A10 to A22 | R1 |
@@ -47,7 +47,7 @@ An SPI below 90% triggers a check of the delayed activities and a decision on co
 
 ## 3. Quality assurance plan
 
-Quality assurance prevents defects by checking the way the work is done. These activities fit into the schedule without adding activities of their own.
+The assurance plan is WBS 2.3.2. QA1 to QA5 supply process evidence for 3.8.1. QA6 and QA7 link to the project control records in 4.1. QA8 links to closure in 5.1.2. The dictionary identifies where labor coverage is unconfirmed.
 
 | ID | Assurance activity | When | Owner | Output |
 |---|---|---|---|---|
@@ -62,14 +62,14 @@ Quality assurance prevents defects by checking the way the work is done. These a
 
 ## 4. Quality control plan
 
-Quality control finds defects in the product by testing it against the requirements. The test cases come from the acceptance criteria and the metrics in section 2.
+Quality control finds defects in the product by testing it against the requirements. The test cases come from the acceptance criteria and the metrics in section 2. WBS 2.3.3 defines the plan. Packages 4.2.1 to 4.2.5 hold product test evidence, and 4.2.6 holds signed sponsor validation.
 
 | ID | Test | What it checks | When | Owner | Pass rule |
 |---|---|---|---|---|---|
 | QC1 | Unit tests | The status rule, the roll-up, access rules and report figures | A10 to A22, while each module is built | R3 and R4 | All pass, coverage at least 70% |
 | QC2 | Functional and integration tests | Each acceptance criterion, and the modules working together | A23 (6 Apr 2027 to 13 Apr 2027) | R3 and R4 | All test cases for AC1 to AC9 pass |
 | QC3 | AI test set | Share of tasks proposed and source sentences, on the ten transcripts | A14 and A23 | R4 | At least 70% proposed, 100% with a source sentence |
-| QC4 | Performance test | Page load with 50 users online | A23 | R3 | 95th percentile at 3 seconds or less |
+| QC4 | Performance test | Page load with 50 concurrent users | A23 | R3 | Under 3 seconds at the 95th percentile |
 | QC5 | Security test | Role permission scripts, attempts to open another department's tasks, input checks | A24 | R1 | 100% of permission cases pass |
 | QC6 | Usability test | Five users, four main tasks each, plus a satisfaction rating | A24 (6 Apr 2027 to 9 Apr 2027) | R2 | At least 18 of 20 attempts unaided, rating at least 4 out of 5 |
 | QC7 | Regression test | Every failed case and every critical flow after the fixes | A25 | R2, R3 and R4 | All pass |
@@ -94,9 +94,10 @@ The Construction Meeting-to-Task System (CMTS) is a web application that turns m
 
 | Item | Value |
 |---|---|
-| Deliverables | 8 (D1 to D8) |
-| Sub-deliverables | 25 |
-| Work packages | 77 |
+| Deliverable families | 8 (D1 to D8) |
+| Process groups | 5 |
+| Deliverable groups | 17 |
+| Work packages | 49 |
 | Activities and milestones | 30 activities, 7 milestones |
 | Duration | 85 working days, 4 January 2027 to 30 Apr 2027 |
 | Critical activities | 17 of 30 |
@@ -134,32 +135,32 @@ Eight quality objectives are checked by thirteen metrics. Eight assurance activi
 
 ### Integration of scope, time, cost and quality
 
-Each deliverable is linked to its activities, its finish day, its cost, its acceptance criteria and the quality objectives that check it.
+Each deliverable family links to WBS outputs, costed activities, scheduled finish, acceptance criteria and quality objectives. Shared activities appear in one costed row.
 
-| ID | Deliverable | Activities | Finish day | Cost | Acceptance criteria | Quality objectives |
-|---|---|---|---:|---:|---|---|
-| D1 | Project management documents | A01, A03, A05, A06, A30 | 83 | $4,752 | Sponsor approval | QO8 |
-| D2 | Requirements and design | A02, A04, A07, A08 | 23 | $5,472 | Sponsor approval, design review | QO1, QO8 |
-| D3 | Platform foundation | A09, A10, A11 | 34 | $3,281 | AC1, AC2 | QO1, QO2 |
-| D4 | Meeting input and AI task extraction | A12, A13, A14 | 43 | $4,312 | AC3, AC4, AC5 | QO1, QO3, QO4 |
-| D5 | Task assignment and tracking | A15, A16 | 57 | $3,136 | AC6, AC7 | QO1, QO7 |
-| D6 | Materials, workers and budget tracking | A17, A18, A19 | 42 | $2,688 | AC8 | QO1, QO7 |
-| D7 | Reports and dashboard | A20, A21, A22 | 66 | $3,424 | AC9 | QO1, QO5, QO6 |
-| D8 | Testing, deployment and training | A23, A24, A25, A26, A27, A28, A29 | 85 | $7,082 | AC10 | QO1, QO4, QO5 |
+| ID | Deliverable | WBS | Costed activities | Finish day | Cost | Acceptance | Quality objectives |
+|---|---|---|---|---:|---:|---|---|
+| D1 | Project management documents | 1.1, 2.1.1, 2.1.2, 2.1.3, 2.2, 2.3, 3.8.1, 4.1, 5.1.2, 5.2 | A01, A03, A05, A06, A30 | 83 | $4,752 | Sponsor approves the charter (SM1), the scope baseline (SM2) and the final report. | QO8 |
+| D2 | Requirements and design | 2.1.4, 3.1 | A02, A04, A07, A08 | 23 | $5,472 | Sponsor approves requirements (SM2) and designs pass review (SM3). | QO1, QO8 |
+| D3 | Platform foundation | 3.2, 3.3 | A09, A10, A11 | 34 | $3,281 | Role permission tests pass and the administrative setup meets AC1 and AC2. | QO1, QO2 |
+| D4 | Meeting input and AI task extraction | 3.4, 4.2.1 | A12, A13, A14 | 43 | $4,312 | AC3, AC4 and AC5 pass. | QO1, QO3, QO4 |
+| D5 | Task assignment and tracking | 3.5 | A15, A16 | 57 | $3,136 | AC6 and AC7 pass. | QO1, QO7 |
+| D6 | Materials, workers and budget tracking | 3.6 | A17, A18, A19 | 42 | $2,688 | AC8 passes. | QO1, QO7 |
+| D7 | Reports and dashboard | 3.7 | A20, A21, A22 | 66 | $3,424 | AC9 passes. | QO1, QO5, QO6 |
+| D8 | Testing, deployment and training | 3.8.2, 3.9, 4.2, 5.1.1 | A23, A24, A25, A26, A27, A28, A29 | 85 | $7,082 | System is deployed, both user groups are trained, no critical or high defect is open, and the sponsor signs acceptance (AC10). | QO1, QO4, QO5 |
 
-The finish day is the working day on which the last activity of the deliverable ends, counted from 4 January 2027. The costs add up to the base cost of $34,147.
+The finish day is the latest finish of the activities charged to the family, counted from 4 January 2027. D1’s day 83 is the current scheduled finish for its costed activities. Project closure evidence belongs to SM7 on day 85. Presentation delivery timing remains open for confirmation. The costs add up to the base cost of $34,147.
 
 ### Plan across the five process groups
 
-| Process group | Activities and milestones | Key output |
+| Process group | Supporting activities and milestones | Outputs |
 |---|---|---|
-| Initiating | A01, SM1 | Project charter, stakeholder list |
-| Planning | A02, A03, A04, A05, A06, SM2 | Requirements, scope baseline, schedule and budget baselines, quality plan |
-| Executing | A07, A08, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A25, A26, A27, A28, SM3, SM4, SM5, SM6 | Designs, the eight features, the deployed system, the user manual, trained users |
-| Monitoring and controlling | A23, A24 | Test results, defect log, performance reports, approved changes (milestone reviews, change control and the SPI check run through the whole project) |
-| Closing | A29, A30, SM7 | Sponsor acceptance, final report, presentation, lessons learned |
+| 1.0 Initiating | A01, SM1 | Charter and stakeholder register |
+| 2.0 Planning | A02, A03, A04, A05, A06, SM2 | Scope and requirements, schedule, resource and cost baselines, risk and quality planning |
+| 3.0 Executing | A03, A04, A06, A07, A08, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A25, A26, A27, A28, SM3, SM4, SM5, SM6 | Reviewed designs, implemented CMTS, assurance evidence, corrections, release and user readiness |
+| 4.0 Monitoring & Controlling | A13, A14, A23, A24, A25, A29, SM1, SM2, SM3, SM4, SM5, SM6, SM7 | Performance reports, risk and change records, product tests and sponsor validation |
+| 5.0 Closing | A29, A30, SM7 | Transition, integrated report, presentation, archive and lessons learned |
 
-Monitoring and controlling runs through the whole project, in parallel with the other groups.
+Monitoring and controlling runs throughout delivery. The same activity can support outputs across groups. A25 produces the corrected build and regression evidence. A29 supports sponsor validation and handover, with a link to closure. Each retains a single estimate.
 
 ### Integrated change control
 
@@ -172,12 +173,12 @@ The presentation follows the course format: 10 minutes for the team, then 5 minu
 | Slide | Title | Content | Presenter | Time |
 |---|---|---|---|---|
 | 1 | Problem and objectives | Meetings produce decisions that are lost. The problem today, and the four SMART objectives O1 to O4. | Mohamud Abdi Hassan | 1 min |
-| 2 | Product and scope | The eight features, the exclusions and the eight deliverables. | Mohamud Abdi Hassan | 1 min |
+| 2 | Product and scope | The eight features, the exclusions and the D1–D8 deliverable families. | Mohamud Abdi Hassan | 1 min |
 | 3 | Stakeholders | The power and interest grid, with the sponsor, managers, department heads, site staff, subcontractors and the AI provider placed and justified. | Mohamud Abdi Hassan | 1 min |
-| 4 | Constraints and trade-offs | Scope, schedule, cost, quality, resources and risk. One trade-off: moving the review and approval chain (7.2) to a later release saves about three working days. | Mohamed Mustafa Fathi | 1 min |
+| 4 | Constraints and trade-offs | Scope, schedule, cost, quality, resources and risk. One trade-off: moving the review and approval chain (3.7.2) to a later release saves about three working days. | Mohamed Mustafa Fathi | 1 min |
 | 5 | Outputs, outcomes, benefits and success criteria | The system is the output. The outcome is decisions becoming tasks on the same day. The benefits are less reporting time and fewer overdue tasks. The delivery, outcome, benefit and stakeholder measures. | Mohamed Mustafa Fathi | 1 min |
 | 6 | Plan across the five process groups | Initiating, planning, executing, monitoring and controlling, and closing, with the activities in each. | MohamedElghali Elrasheed | 1 min |
-| 7 | Schedule | The WBS, the Gantt chart, the critical path and the finish date, 30 Apr 2027. | MohamedElghali Elrasheed | 1 min |
+| 7 | Schedule | The five-branch WBS, the Gantt chart, the critical path and the finish date, 30 Apr 2027. | MohamedElghali Elrasheed | 1 min |
 | 8 | Budget | Resources, the cost breakdown, the reserves and the budget of $39,440. | MohamedElghali Elrasheed | 1 min |
 | 9 | Quality | The eight quality objectives, the thirteen metrics, the assurance activities and the tests. | Nour El Deen Mahmoud said | 1 min |
 | 10 | Integration and close | The table that links deliverables, time, cost and quality, and the change control path. | Nour El Deen Mahmoud said | 1 min |
