@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="684" height="449" viewBox="0 0 684 449" role="img" aria-labelledby="wbs-title" font-family="Segoe UI, Arial, sans-serif">
+<title id="wbs-title">CMTS WBS 4.0 Monitoring &amp; Controlling</title>
+<rect width="684" height="449" fill="#fff"/>
+<polyline points="342,56 342,72" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="20,72 350,72" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="20,120.0 34,120.0" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="49,147 49,179.0 67,179.0" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="49,179.0 49,233.0 67,233.0" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="49,233.0 49,287.0 67,287.0" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="20,72 20,120.0" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="350,120.0 364,120.0" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="379,147 379,179.0 397,179.0" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="379,179.0 379,225.0 397,225.0" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="379,225.0 379,263.0 397,263.0" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="379,263.0 379,301.0 397,301.0" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="379,301.0 379,347.0 397,347.0" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="379,347.0 379,401.0 397,401.0" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="350,72 350,120.0" fill="none" stroke="#884916" stroke-width="1.7"/>
+<g data-wbs="4.0" data-parent="0"><rect x="169" y="12" width="346" height="44" rx="6" fill="#884916" stroke="#884916" stroke-width="1.3"/><title>4.0 Monitoring &amp; Controlling</title>
+<text x="181" y="39.0" font-size="13" font-weight="700" fill="#ffffff">CMTS  /  4.0  Monitoring &amp; Controlling</text>
+</g>
+<g data-wbs="4.1" data-parent="4.0"><rect x="34" y="93" width="290" height="54" rx="6" fill="#f9eee2" stroke="#884916" stroke-width="1.3"/><title>4.1 Project performance and change control</title>
+<text x="46" y="117.0" font-size="13" font-weight="700" fill="#152338">4.1  Project performance and change</text>
+<text x="46" y="133.0" font-size="13" font-weight="700" fill="#152338">control</text>
+</g>
+<g data-wbs="4.1.1" data-parent="4.1"><rect x="67" y="155" width="257" height="48" rx="6" fill="#ffffff" stroke="#884916" stroke-width="1.3"/><title>4.1.1 Scope, schedule and cost status reports</title>
+<text x="79" y="176.0" font-size="13" font-weight="500" fill="#152338">4.1.1  Scope, schedule and cost</text>
+<text x="79" y="192.0" font-size="13" font-weight="500" fill="#152338">status reports</text>
+</g>
+<g data-wbs="4.1.2" data-parent="4.1"><rect x="67" y="209" width="257" height="48" rx="6" fill="#ffffff" stroke="#884916" stroke-width="1.3"/><title>4.1.2 Risk reviews and corrective-action log</title>
+<text x="79" y="230.0" font-size="13" font-weight="500" fill="#152338">4.1.2  Risk reviews and</text>
+<text x="79" y="246.0" font-size="13" font-weight="500" fill="#152338">corrective-action log</text>
+</g>
+<g data-wbs="4.1.3" data-parent="4.1"><rect x="67" y="263" width="257" height="48" rx="6" fill="#ffffff" stroke="#884916" stroke-width="1.3"/><title>4.1.3 Integrated change decision record</title>
+<text x="79" y="284.0" font-size="13" font-weight="500" fill="#152338">4.1.3  Integrated change decision</text>
+<text x="79" y="300.0" font-size="13" font-weight="500" fill="#152338">record</text>
+</g>
+<g data-wbs="4.2" data-parent="4.0"><rect x="364" y="93" width="290" height="54" rx="6" fill="#f9eee2" stroke="#884916" stroke-width="1.3"/><title>4.2 Product verification and scope validation</title>
+<text x="376" y="117.0" font-size="13" font-weight="700" fill="#152338">4.2  Product verification and scope</text>
+<text x="376" y="133.0" font-size="13" font-weight="700" fill="#152338">validation</text>
+</g>
+<g data-wbs="4.2.1" data-parent="4.2"><rect x="397" y="155" width="257" height="48" rx="6" fill="#ffffff" stroke="#884916" stroke-width="1.3"/><title>4.2.1 Functional, integration and AI test evidence</title>
+<text x="409" y="176.0" font-size="13" font-weight="500" fill="#152338">4.2.1  Functional, integration</text>
+<text x="409" y="192.0" font-size="13" font-weight="500" fill="#152338">and AI test evidence</text>
+</g>
+<g data-wbs="4.2.2" data-parent="4.2"><rect x="397" y="209" width="257" height="32" rx="6" fill="#ffffff" stroke="#884916" stroke-width="1.3"/><title>4.2.2 Performance test results</title>
+<text x="409" y="230.0" font-size="13" font-weight="500" fill="#152338">4.2.2  Performance test results</text>
+</g>
+<g data-wbs="4.2.3" data-parent="4.2"><rect x="397" y="247" width="257" height="32" rx="6" fill="#ffffff" stroke="#884916" stroke-width="1.3"/><title>4.2.3 Usability test results</title>
+<text x="409" y="268.0" font-size="13" font-weight="500" fill="#152338">4.2.3  Usability test results</text>
+</g>
+<g data-wbs="4.2.4" data-parent="4.2"><rect x="397" y="285" width="257" height="32" rx="6" fill="#ffffff" stroke="#884916" stroke-width="1.3"/><title>4.2.4 Security test results</title>
+<text x="409" y="306.0" font-size="13" font-weight="500" fill="#152338">4.2.4  Security test results</text>
+</g>
+<g data-wbs="4.2.5" data-parent="4.2"><rect x="397" y="323" width="257" height="48" rx="6" fill="#ffffff" stroke="#884916" stroke-width="1.3"/><title>4.2.5 Defect and regression record</title>
+<text x="409" y="344.0" font-size="13" font-weight="500" fill="#152338">4.2.5  Defect and regression</text>
+<text x="409" y="360.0" font-size="13" font-weight="500" fill="#152338">record</text>
+</g>
+<g data-wbs="4.2.6" data-parent="4.2"><rect x="397" y="377" width="257" height="48" rx="6" fill="#ffffff" stroke="#884916" stroke-width="1.3"/><title>4.2.6 Sponsor scope-validation record</title>
+<text x="409" y="398.0" font-size="13" font-weight="500" fill="#152338">4.2.6  Sponsor scope-validation</text>
+<text x="409" y="414.0" font-size="13" font-weight="500" fill="#152338">record</text>
+</g>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1674" height="603" viewBox="0 0 1674 603" role="img" aria-labelledby="wbs-title" font-family="Segoe UI, Arial, sans-serif">
+<title id="wbs-title">CMTS WBS overview</title>
+<rect width="1674" height="603" fill="#fff"/>
+<polyline points="177,75 1497,75" fill="none" stroke="#64748b" stroke-width="1.7"/>
+<polyline points="837.0,58 837.0,75" fill="none" stroke="#64748b" stroke-width="1.7"/>
+<polyline points="177,75 177,96" fill="none" stroke="#64748b" stroke-width="1.7"/>
+<polyline points="19,194.0 34,194.0" fill="none" stroke="#315a89" stroke-width="1.7"/>
+<polyline points="177,144 177,154 19,154 19,208" fill="none" stroke="#315a89" stroke-width="1.7"/>
+<polyline points="507,75 507,96" fill="none" stroke="#64748b" stroke-width="1.7"/>
+<polyline points="349,194.0 364,194.0" fill="none" stroke="#17655b" stroke-width="1.7"/>
+<polyline points="349,254.0 364,254.0" fill="none" stroke="#17655b" stroke-width="1.7"/>
+<polyline points="349,306.0 364,306.0" fill="none" stroke="#17655b" stroke-width="1.7"/>
+<polyline points="507,144 507,154 349,154 349,312" fill="none" stroke="#17655b" stroke-width="1.7"/>
+<polyline points="837,75 837,96" fill="none" stroke="#64748b" stroke-width="1.7"/>
+<polyline points="679,186.0 694,186.0" fill="none" stroke="#634385" stroke-width="1.7"/>
+<polyline points="679,230.0 694,230.0" fill="none" stroke="#634385" stroke-width="1.7"/>
+<polyline points="679,274.0 694,274.0" fill="none" stroke="#634385" stroke-width="1.7"/>
+<polyline points="679,326.0 694,326.0" fill="none" stroke="#634385" stroke-width="1.7"/>
+<polyline points="679,378.0 694,378.0" fill="none" stroke="#634385" stroke-width="1.7"/>
+<polyline points="679,422.0 694,422.0" fill="none" stroke="#634385" stroke-width="1.7"/>
+<polyline points="679,466.0 694,466.0" fill="none" stroke="#634385" stroke-width="1.7"/>
+<polyline points="679,518.0 694,518.0" fill="none" stroke="#634385" stroke-width="1.7"/>
+<polyline points="679,570.0 694,570.0" fill="none" stroke="#634385" stroke-width="1.7"/>
+<polyline points="837,144 837,154 679,154 679,576" fill="none" stroke="#634385" stroke-width="1.7"/>
+<polyline points="1167,75 1167,96" fill="none" stroke="#64748b" stroke-width="1.7"/>
+<polyline points="1009,194.0 1024,194.0" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="1009,254.0 1024,254.0" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="1167,144 1167,154 1009,154 1009,268" fill="none" stroke="#884916" stroke-width="1.7"/>
+<polyline points="1497,75 1497,96" fill="none" stroke="#64748b" stroke-width="1.7"/>
+<polyline points="1339,186.0 1354,186.0" fill="none" stroke="#535b31" stroke-width="1.7"/>
+<polyline points="1339,230.0 1354,230.0" fill="none" stroke="#535b31" stroke-width="1.7"/>
+<polyline points="1497,144 1497,154 1339,154 1339,236" fill="none" stroke="#535b31" stroke-width="1.7"/>
+<g data-wbs="0" data-parent=""><rect x="632" y="12" width="410" height="46" rx="6" fill="#182b44" stroke="#182b44" stroke-width="1.3"/><title>0 Construction Meeting-to-Task System (CMTS)</title>
+<text x="644" y="40.0" font-size="13" font-weight="700" fill="#ffffff">Construction Meeting-to-Task System (CMTS)</text>
+</g>
+<g data-wbs="1.0" data-parent="0"><rect x="32" y="96" width="290" height="48" rx="6" fill="#315a89" stroke="#315a89" stroke-width="1.3"/><title>1.0 Initiating</title>
+<text x="44" y="125.0" font-size="13" font-weight="700" fill="#ffffff">1.0  Initiating</text>
+</g>
+<g data-wbs="1.1" data-parent="1.0"><rect x="34" y="168" width="290" height="52" rx="6" fill="#eaf2fb" stroke="#315a89" stroke-width="1.3"/><title>1.1 Authorization and stakeholder documentation</title>
+<text x="46" y="191.0" font-size="13" font-weight="700" fill="#152338">1.1  Authorization and stakeholder</text>
+<text x="46" y="207.0" font-size="13" font-weight="700" fill="#152338">documentation</text>
+</g>
+<g data-wbs="2.0" data-parent="0"><rect x="362" y="96" width="290" height="48" rx="6" fill="#17655b" stroke="#17655b" stroke-width="1.3"/><title>2.0 Planning</title>
+<text x="374" y="125.0" font-size="13" font-weight="700" fill="#ffffff">2.0  Planning</text>
+</g>
+<g data-wbs="2.1" data-parent="2.0"><rect x="364" y="168" width="290" height="52" rx="6" fill="#e6f5f0" stroke="#17655b" stroke-width="1.3"/><title>2.1 Scope definition and baseline documentation</title>
+<text x="376" y="191.0" font-size="13" font-weight="700" fill="#152338">2.1  Scope definition and baseline</text>
+<text x="376" y="207.0" font-size="13" font-weight="700" fill="#152338">documentation</text>
+</g>
+<g data-wbs="2.2" data-parent="2.0"><rect x="364" y="228" width="290" height="52" rx="6" fill="#e6f5f0" stroke="#17655b" stroke-width="1.3"/><title>2.2 Schedule, cost and risk planning</title>
+<text x="376" y="251.0" font-size="13" font-weight="700" fill="#152338">2.2  Schedule, cost and risk</text>
+<text x="376" y="267.0" font-size="13" font-weight="700" fill="#152338">planning</text>
+</g>
+<g data-wbs="2.3" data-parent="2.0"><rect x="364" y="288" width="290" height="36" rx="6" fill="#e6f5f0" stroke="#17655b" stroke-width="1.3"/><title>2.3 Quality management plan</title>
+<text x="376" y="311.0" font-size="13" font-weight="700" fill="#152338">2.3  Quality management plan</text>
+</g>
+<g data-wbs="3.0" data-parent="0"><rect x="692" y="96" width="290" height="48" rx="6" fill="#634385" stroke="#634385" stroke-width="1.3"/><title>3.0 Executing</title>
+<text x="704" y="125.0" font-size="13" font-weight="700" fill="#ffffff">3.0  Executing</text>
+</g>
+<g data-wbs="3.1" data-parent="3.0"><rect x="694" y="168" width="290" height="36" rx="6" fill="#f1ebfa" stroke="#634385" stroke-width="1.3"/><title>3.1 Solution design</title>
+<text x="706" y="191.0" font-size="13" font-weight="700" fill="#152338">3.1  Solution design</text>
+</g>
+<g data-wbs="3.2" data-parent="3.0"><rect x="694" y="212" width="290" height="36" rx="6" fill="#f1ebfa" stroke="#634385" stroke-width="1.3"/><title>3.2 Development environment</title>
+<text x="706" y="235.0" font-size="13" font-weight="700" fill="#152338">3.2  Development environment</text>
+</g>
+<g data-wbs="3.3" data-parent="3.0"><rect x="694" y="256" width="290" height="36" rx="6" fill="#f1ebfa" stroke="#634385" stroke-width="1.3"/><title>3.3 Identity and organization</title>
+<text x="706" y="279.0" font-size="13" font-weight="700" fill="#152338">3.3  Identity and organization</text>
+</g>
+<g data-wbs="3.4" data-parent="3.0"><rect x="694" y="300" width="290" height="52" rx="6" fill="#f1ebfa" stroke="#634385" stroke-width="1.3"/><title>3.4 Transcript intake and task proposals</title>
+<text x="706" y="323.0" font-size="13" font-weight="700" fill="#152338">3.4  Transcript intake and task</text>
+<text x="706" y="339.0" font-size="13" font-weight="700" fill="#152338">proposals</text>
+</g>
+<g data-wbs="3.5" data-parent="3.0"><rect x="694" y="360" width="290" height="36" rx="6" fill="#f1ebfa" stroke="#634385" stroke-width="1.3"/><title>3.5 Departmental task management</title>
+<text x="706" y="383.0" font-size="13" font-weight="700" fill="#152338">3.5  Departmental task management</text>
+</g>
+<g data-wbs="3.6" data-parent="3.0"><rect x="694" y="404" width="290" height="36" rx="6" fill="#f1ebfa" stroke="#634385" stroke-width="1.3"/><title>3.6 Construction resource records</title>
+<text x="706" y="427.0" font-size="13" font-weight="700" fill="#152338">3.6  Construction resource records</text>
+</g>
+<g data-wbs="3.7" data-parent="3.0"><rect x="694" y="448" width="290" height="36" rx="6" fill="#f1ebfa" stroke="#634385" stroke-width="1.3"/><title>3.7 Reporting and dashboard</title>
+<text x="706" y="471.0" font-size="13" font-weight="700" fill="#152338">3.7  Reporting and dashboard</text>
+</g>
+<g data-wbs="3.8" data-parent="3.0"><rect x="694" y="492" width="290" height="52" rx="6" fill="#f1ebfa" stroke="#634385" stroke-width="1.3"/><title>3.8 Build assurance and stabilization</title>
+<text x="706" y="515.0" font-size="13" font-weight="700" fill="#152338">3.8  Build assurance and</text>
+<text x="706" y="531.0" font-size="13" font-weight="700" fill="#152338">stabilization</text>
+</g>
+<g data-wbs="3.9" data-parent="3.0"><rect x="694" y="552" width="290" height="36" rx="6" fill="#f1ebfa" stroke="#634385" stroke-width="1.3"/><title>3.9 Deployment and user readiness</title>
+<text x="706" y="575.0" font-size="13" font-weight="700" fill="#152338">3.9  Deployment and user readiness</text>
+</g>
+<g data-wbs="4.0" data-parent="0"><rect x="1022" y="96" width="290" height="48" rx="6" fill="#884916" stroke="#884916" stroke-width="1.3"/><title>4.0 Monitoring &amp; Controlling</title>
+<text x="1034" y="125.0" font-size="13" font-weight="700" fill="#ffffff">4.0  Monitoring &amp; Controlling</text>
+</g>
+<g data-wbs="4.1" data-parent="4.0"><rect x="1024" y="168" width="290" height="52" rx="6" fill="#f9eee2" stroke="#884916" stroke-width="1.3"/><title>4.1 Project performance and change control</title>
+<text x="1036" y="191.0" font-size="13" font-weight="700" fill="#152338">4.1  Project performance and change</text>
+<text x="1036" y="207.0" font-size="13" font-weight="700" fill="#152338">control</text>
+</g>
+<g data-wbs="4.2" data-parent="4.0"><rect x="1024" y="228" width="290" height="52" rx="6" fill="#f9eee2" stroke="#884916" stroke-width="1.3"/><title>4.2 Product verification and scope validation</title>
+<text x="1036" y="251.0" font-size="13" font-weight="700" fill="#152338">4.2  Product verification and scope</text>
+<text x="1036" y="267.0" font-size="13" font-weight="700" fill="#152338">validation</text>
+</g>
+<g data-wbs="5.0" data-parent="0"><rect x="1352" y="96" width="290" height="48" rx="6" fill="#535b31" stroke="#535b31" stroke-width="1.3"/><title>5.0 Closing</title>
+<text x="1364" y="125.0" font-size="13" font-weight="700" fill="#ffffff">5.0  Closing</text>
+</g>
+<g data-wbs="5.1" data-parent="5.0"><rect x="1354" y="168" width="290" height="36" rx="6" fill="#eef2e4" stroke="#535b31" stroke-width="1.3"/><title>5.1 Transition and project closure</title>
+<text x="1366" y="191.0" font-size="13" font-weight="700" fill="#152338">5.1  Transition and project closure</text>
+</g>
+<g data-wbs="5.2" data-parent="5.0"><rect x="1354" y="212" width="290" height="36" rx="6" fill="#eef2e4" stroke="#535b31" stroke-width="1.3"/><title>5.2 Final academic submission</title>
+<text x="1366" y="235.0" font-size="13" font-weight="700" fill="#152338">5.2  Final academic submission</text>
+</g>
+</svg>

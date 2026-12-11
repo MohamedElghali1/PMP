@@ -61,7 +61,7 @@ def milestone_body(md):
     if md.name.startswith("Milestone_1_"):
         body, plates = re.subn(
             r'(<h2>4\. Work Breakdown Structure \(WBS\)</h2>)\s*'
-            r'<p>(<img [^>]*src="Milestone_1_WBS_Tree\.svg"[^>]*>)</p>',
+            r'<p>(<img [^>]*src="\.\./WBS%20PNG/Milestone_1_WBS_Tree\.svg"[^>]*>)</p>',
             r'<section class="wbs-plate">\1\2</section>', body,
         )
         if plates != 1:

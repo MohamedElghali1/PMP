@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="684" height="265" viewBox="0 0 684 265" role="img" aria-labelledby="wbs-title" font-family="Segoe UI, Arial, sans-serif">
+<title id="wbs-title">CMTS WBS 5.0 Closing</title>
+<rect width="684" height="265" fill="#fff"/>
+<polyline points="342,56 342,72" fill="none" stroke="#535b31" stroke-width="1.7"/>
+<polyline points="20,72 350,72" fill="none" stroke="#535b31" stroke-width="1.7"/>
+<polyline points="20,112.0 34,112.0" fill="none" stroke="#535b31" stroke-width="1.7"/>
+<polyline points="49,131 49,163.0 67,163.0" fill="none" stroke="#535b31" stroke-width="1.7"/>
+<polyline points="49,163.0 49,217.0 67,217.0" fill="none" stroke="#535b31" stroke-width="1.7"/>
+<polyline points="20,72 20,112.0" fill="none" stroke="#535b31" stroke-width="1.7"/>
+<polyline points="350,112.0 364,112.0" fill="none" stroke="#535b31" stroke-width="1.7"/>
+<polyline points="379,131 379,155.0 397,155.0" fill="none" stroke="#535b31" stroke-width="1.7"/>
+<polyline points="379,155.0 379,201.0 397,201.0" fill="none" stroke="#535b31" stroke-width="1.7"/>
+<polyline points="350,72 350,112.0" fill="none" stroke="#535b31" stroke-width="1.7"/>
+<g data-wbs="5.0" data-parent="0"><rect x="169" y="12" width="346" height="44" rx="6" fill="#535b31" stroke="#535b31" stroke-width="1.3"/><title>5.0 Closing</title>
+<text x="181" y="39.0" font-size="13" font-weight="700" fill="#ffffff">CMTS  /  5.0  Closing</text>
+</g>
+<g data-wbs="5.1" data-parent="5.0"><rect x="34" y="93" width="290" height="38" rx="6" fill="#eef2e4" stroke="#535b31" stroke-width="1.3"/><title>5.1 Transition and project closure</title>
+<text x="46" y="117.0" font-size="13" font-weight="700" fill="#152338">5.1  Transition and project closure</text>
+</g>
+<g data-wbs="5.1.1" data-parent="5.1"><rect x="67" y="139" width="257" height="48" rx="6" fill="#ffffff" stroke="#535b31" stroke-width="1.3"/><title>5.1.1 Handover and transition record</title>
+<text x="79" y="160.0" font-size="13" font-weight="500" fill="#152338">5.1.1  Handover and transition</text>
+<text x="79" y="176.0" font-size="13" font-weight="500" fill="#152338">record</text>
+</g>
+<g data-wbs="5.1.2" data-parent="5.1"><rect x="67" y="193" width="257" height="48" rx="6" fill="#ffffff" stroke="#535b31" stroke-width="1.3"/><title>5.1.2 Closure archive and lessons learned</title>
+<text x="79" y="214.0" font-size="13" font-weight="500" fill="#152338">5.1.2  Closure archive and</text>
+<text x="79" y="230.0" font-size="13" font-weight="500" fill="#152338">lessons learned</text>
+</g>
+<g data-wbs="5.2" data-parent="5.0"><rect x="364" y="93" width="290" height="38" rx="6" fill="#eef2e4" stroke="#535b31" stroke-width="1.3"/><title>5.2 Final academic submission</title>
+<text x="376" y="117.0" font-size="13" font-weight="700" fill="#152338">5.2  Final academic submission</text>
+</g>
+<g data-wbs="5.2.1" data-parent="5.2"><rect x="397" y="139" width="257" height="32" rx="6" fill="#ffffff" stroke="#535b31" stroke-width="1.3"/><title>5.2.1 Final integrated report</title>
+<text x="409" y="160.0" font-size="13" font-weight="500" fill="#152338">5.2.1  Final integrated report</text>
+</g>
+<g data-wbs="5.2.2" data-parent="5.2"><rect x="397" y="177" width="257" height="48" rx="6" fill="#ffffff" stroke="#535b31" stroke-width="1.3"/><title>5.2.2 Team presentation and slides</title>
+<text x="409" y="198.0" font-size="13" font-weight="500" fill="#152338">5.2.2  Team presentation and</text>
+<text x="409" y="214.0" font-size="13" font-weight="500" fill="#152338">slides</text>
+</g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="249" viewBox="0 0 660 249" role="img" aria-labelledby="wbs-title" font-family="Segoe UI, Arial, sans-serif">
+<title id="wbs-title">CMTS WBS 1.0 Initiating</title>
+<rect width="660" height="249" fill="#fff"/>
+<polyline points="330,56 330,72" fill="none" stroke="#315a89" stroke-width="1.7"/>
+<polyline points="173,72 330,72" fill="none" stroke="#315a89" stroke-width="1.7"/>
+<polyline points="173,120.0 187,120.0" fill="none" stroke="#315a89" stroke-width="1.7"/>
+<polyline points="202,147 202,171.0 220,171.0" fill="none" stroke="#315a89" stroke-width="1.7"/>
+<polyline points="202,171.0 202,209.0 220,209.0" fill="none" stroke="#315a89" stroke-width="1.7"/>
+<polyline points="173,72 173,120.0" fill="none" stroke="#315a89" stroke-width="1.7"/>
+<g data-wbs="1.0" data-parent="0"><rect x="157" y="12" width="346" height="44" rx="6" fill="#315a89" stroke="#315a89" stroke-width="1.3"/><title>1.0 Initiating</title>
+<text x="169" y="39.0" font-size="13" font-weight="700" fill="#ffffff">CMTS  /  1.0  Initiating</text>
+</g>
+<g data-wbs="1.1" data-parent="1.0"><rect x="187" y="93" width="290" height="54" rx="6" fill="#eaf2fb" stroke="#315a89" stroke-width="1.3"/><title>1.1 Authorization and stakeholder documentation</title>
+<text x="199" y="117.0" font-size="13" font-weight="700" fill="#152338">1.1  Authorization and stakeholder</text>
+<text x="199" y="133.0" font-size="13" font-weight="700" fill="#152338">documentation</text>
+</g>
+<g data-wbs="1.1.1" data-parent="1.1"><rect x="220" y="155" width="257" height="32" rx="6" fill="#ffffff" stroke="#315a89" stroke-width="1.3"/><title>1.1.1 Approved project charter</title>
+<text x="232" y="176.0" font-size="13" font-weight="500" fill="#152338">1.1.1  Approved project charter</text>
+</g>
+<g data-wbs="1.1.2" data-parent="1.1"><rect x="220" y="193" width="257" height="32" rx="6" fill="#ffffff" stroke="#315a89" stroke-width="1.3"/><title>1.1.2 Stakeholder register</title>
+<text x="232" y="214.0" font-size="13" font-weight="500" fill="#152338">1.1.2  Stakeholder register</text>
+</g>
+</svg>

@@ -202,7 +202,7 @@ Stakeholder measures:
 
 ## 4. Work Breakdown Structure (WBS)
 
-![Complete CMTS work breakdown structure](Milestone_1_WBS_Tree.svg)
+![Complete CMTS work breakdown structure](../WBS%20PNG/Milestone_1_WBS_Tree.svg)
 
 The CMTS root contains 5 process groups, 17 deliverable groups and 49 terminal work packages. The process groups overlap during delivery. The written hierarchy describes the purpose of each group, and the dictionary defines each terminal package. Milestone 2 links the packages to scheduled activities and records shared estimates once.
 

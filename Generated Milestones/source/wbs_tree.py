@@ -1,4 +1,4 @@
-"""Render the approved WBS as one vector composition."""
+"""Generate the approved WBS tree and export the WBS diagram set."""
 import subprocess
 from html import escape
 from pathlib import Path
@@ -189,9 +189,10 @@ def export_png(svg, destination):
 
 
 def build_wbs_figure(directory):
-    stem = "Milestone_1_WBS_Tree"
-    filename = f"{stem}.svg"
-    svg = whole_tree()
-    export_png(svg, directory.parent / "WBS PNG" / f"{stem}.png")
-    (directory / filename).write_text(svg, encoding="utf-8")
-    return f"![Complete CMTS work breakdown structure]({filename})"
+    diagrams = directory.parent / "WBS PNG"
+    diagrams.mkdir(exist_ok=True)
+    tree = diagrams / "Milestone_1_WBS_Tree.svg"
+    tree.write_text(whole_tree(), encoding="utf-8")
+    for svg in sorted(diagrams.glob("Milestone_1_WBS_*.svg")):
+        export_png(svg.read_text(encoding="utf-8"), svg.with_suffix(".png"))
+    return f"![Complete CMTS work breakdown structure](../WBS%20PNG/{tree.name})"
