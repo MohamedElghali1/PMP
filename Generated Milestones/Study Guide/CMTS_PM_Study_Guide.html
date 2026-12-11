@@ -59,7 +59,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 
 <h3 style="margin-top:30pt">How to use this guide</h3>
 <p>Every topic has the same three parts. The blue box is what the course says, word for word. The text under it explains the idea in simple terms. The green box shows where the idea appears in our milestones, with the section number, so you can open the milestone and see it for real.</p>
-<p>The course covers scope, time, integration, stakeholders, value and the process groups. It has nothing on cost, resources, budget or quality. For those four, the milestones follow PMBOK basics, and this guide marks them the same way.</p>
+<p>The course covers scope, time, integration, stakeholders, value and the process groups. Cost has a Week 8 Cost Management tutorial (direct and indirect costs, fixed and variable costs, reserves and earned value) that M2 sections 7 and 8 use. The course files have nothing on resource estimation or quality. For those, the milestones follow PMBOK basics, and this guide marks them the same way.</p>
 <p>The milestones are called M1 (scope), M2 (time and cost) and M3 (quality and final submission).</p>
 </div>
 
@@ -71,7 +71,8 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 <tr><td>Scope: scope statement, WBS, scope baseline</td><td>Scope tutorial</td><td>M1: scope statement, WBS, deliverables</td></tr>
 <tr><td>Process groups, integration, the charter, change control</td><td>Process groups and integration tutorial</td><td>M1 charter and scope change control. M3 final report.</td></tr>
 <tr><td>Time: activities, dependencies, PERT, critical path, Gantt</td><td>Week 8 time tutorial</td><td>M2 sections 1 to 5, and the Microsoft Project XML</td></tr>
-<tr><td>Resources, cost, budget</td><td>Not in the course. PMBOK basics.</td><td>M2 sections 6 to 8</td></tr>
+<tr><td>Resources</td><td>Not in the course. PMBOK basics.</td><td>M2 section 6</td></tr>
+<tr><td>Cost, reserves, budget</td><td>Week 8 Cost Management tutorial</td><td>M2 sections 7 and 8</td></tr>
 <tr><td>Quality</td><td>Not in the course. PMBOK basics.</td><td>M3 sections 1 to 4</td></tr>
 <tr><td>Final report and presentation</td><td>Process groups tutorial, Part B (presentation format)</td><td>M3 sections 5 and 6</td></tr>
 </table>
@@ -330,7 +331,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 </div>
 <p>Why three numbers? Because one number hides the uncertainty. The weighted average gives the expected duration, and the standard deviation shows how wide the doubt is. In the course example, venue booking has O = 4, M = 7, P = 16, so PERT = (4 + 28 + 16) / 6 = 8 days and SD = (16 - 4) / 6 = 2 days. There is about a 68% chance of finishing in 8 plus or minus 2 days.</p>
 <div class="box here"><span class="tag">In our project (M2 section 3)</span>
-<p>A13 has O = 8, M = 10, P = 16. PERT = (8 + 4 x 10 + 16) / 6 = 64 / 6, which rounds to 11 days, and SD = (16 - 8) / 6 = 8 / 6, which rounds to 1 day. The variance is (8 / 6) x (8 / 6) = 64 / 36, which rounds to 2. All durations, SDs and variances in M2 are whole numbers, so 0 means less than half. It has the widest range of all activities, because nobody knows how well the AI performs until it meets real transcripts. The effort and duration difference is visible in A02: it lasts 6 days, but R1 works full time and R2 half time, so the effort is 72 hours. The 30 expected durations add up to 149 days, but the project is 85 days, because activities run in parallel.</p>
+<p>A13 has O = 8, M = 10, P = 16. PERT = (8 + 4 x 10 + 16) / 6 = 64 / 6, which rounds to 11 days, and SD = (16 - 8) / 6 = 8 / 6 = 1.33 days. The variance is (8 / 6) x (8 / 6) = 64 / 36 = 1.78 days squared. M2 shows the expected duration, SD and variance to two decimals (10.67, 1.33 and 1.78 for A13). The scheduled duration is the whole-day value (11) that CPM, hours and cost use. The 30 exact PERT values add up to 152.00 days and the 30 scheduled durations to 149. It has the widest range of all activities, because nobody knows how well the AI performs until it meets real transcripts. The effort and duration difference is visible in A02: it lasts 6 days, but R1 works full time and R2 half time, so the effort is 72 hours. The 30 expected durations add up to 149 days, but the project is 85 days, because activities run in parallel.</p>
 </div>
 </section>
 
@@ -363,30 +364,30 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 </div>
 <p>Compress only the critical activities, because shortening a non-critical one does not change the end date. Crash the cheapest per day first, and check afterwards whether another path became critical. SPI compares the value of work done (EV) with the value of work planned by that date (PV).</p>
 <div class="box here"><span class="tag">In our project</span>
-<p>The schedule is not compressed. The SPI formula is used in M3 as quality metric QM12: at each of the seven milestones the project manager divides EV by PV, using the PV values in M2 section 8 (for example $5,328 at SM2). A value under 90% triggers a check of the delayed activities.</p>
+<p>The schedule is not compressed. The SPI formula is used in M3 as quality metric QM12: at each of the seven milestones the project manager divides EV by PV, using the PV values in M2 section 8 (for example $5,328 at SM2). EV uses the same distributed work budgets, and unallocated contingency earns no value, so at SM7 both EV and PV are $34,147. A value under 90% triggers a check of the delayed activities.</p>
 </div>
 </section>
 
 <section>
-<h2>9. Resources, cost and budget (PMBOK basics)</h2>
-<div class="box warn"><span class="tag">Not in the course</span>
-<p>The course files have no content on resource estimation, cost breakdown or the project budget. The instruction sheet still requires them, so M2 sections 6 to 8 use basic PMBOK ideas and say so. The course does teach bottom-up estimating for durations: "estimate parts, then add". The cost work uses the same idea.</p>
+<h2>9. Resources, cost and budget</h2>
+<div class="box warn"><span class="tag">Source</span>
+<p>Resource estimation (M2 section 6) follows PMBOK basics, because the course files have nothing on it. Cost breakdown and the project budget (M2 sections 7 and 8) use the Week 8 Cost Management tutorial for direct and indirect costs, fixed and variable costs, reserves and earned value. Costs are estimated bottom-up, the same "estimate parts, then add" idea the course uses for durations.</p>
 </div>
 <p>Resource estimation asks who and what the work needs. Cost breakdown asks what each piece costs. The budget asks how much money to ask for, including a cushion. The reasoning is a staircase, and each step is one line of arithmetic.</p>
 <table>
 <tr><th>Step</th><th>Rule</th><th class="n">CMTS amount</th></tr>
 <tr><td>Labor</td><td>Hours of each role x hourly rate (R1 $30, R2 $24, R3 $28, R4 $28), added over 30 activities</td><td class="n">$33,832</td></tr>
 <tr><td>Non-labor</td><td>Hosting and domain ($145), AI service use ($120), refreshments for the usability test ($50)</td><td class="n">$315</td></tr>
-<tr><td>Base cost</td><td>Labor plus non-labor</td><td class="n">$34,147</td></tr>
+<tr><td>Base cost</td><td>Labor plus non-labor (all direct, no indirect costs)</td><td class="n">$34,147</td></tr>
 <tr><td>Contingency reserve</td><td>10% of base cost, for risks the team can already name</td><td class="n">$3,415</td></tr>
-<tr><td>Cost baseline</td><td>Base cost plus contingency</td><td class="n">$37,562</td></tr>
+<tr><td>Cost baseline (BAC)</td><td>Base cost plus contingency</td><td class="n">$37,562</td></tr>
 <tr><td>Management reserve</td><td>5% of the cost baseline, for unknown problems, controlled by the sponsor</td><td class="n">$1,878</td></tr>
 <tr><td>Project budget</td><td>Cost baseline plus management reserve</td><td class="n">$39,440</td></tr>
 </table>
 <div class="box here"><span class="tag">In our project: the cost of A13 worked by hand (M2 sections 6 to 8)</span>
 <p>The expected duration is 11 days. At 8 hours a day that is 88 hours for R4. At $28 an hour the labor is $2,464. Add the $120 of AI service use and the activity costs $2,584, which appears for A13 in Milestone 2. The cost includes the activity’s linked work and is counted once.</p>
-<p>Costs are reported once per activity and rolled up to D1–D8. D8 (testing, deployment and training) has the largest share at 21%, and D6 (materials, workers and budget tracking) has the smallest at 8%. Hours come from the durations, so a change in an estimate in M2 section 3 changes the hours, the costs and the budget together. R3 is the busiest role at an average load of 58%, and no role is assigned more than 100% of its time at any point.</p>
-<p>Reserves are not spread across the schedule, because they are spent only if a risk happens. M2 section 8 spreads the base cost over the working days in four-week periods (26% by week 4, 53% by week 8, 95% by week 16). The planned value at each milestone is the cumulative planned cost of the work scheduled up to that day: $720 at SM1, $5,328 at SM2, $14,793 at SM4 and $34,147 at SM7.</p>
+<p>Costs are reported once per activity and rolled up to D1–D8. D8 (testing, deployment and training) has the largest share at 21%, and D6 (materials, workers and budget tracking) has the smallest at 8%. Hours come from the durations, so a change in an estimate in M2 section 3 changes the hours, the costs and the budget together. The four people have 2,720 available hours, and the 1,236 assigned hours are 45.44% of that. R3 is the busiest role at an average load of 58%, and no role is assigned more than 100% of its time at any point.</p>
+<p>Non-labor costs are labelled fixed (hosting $125 and domain $20) or variable (AI service use $120, refreshments $50). M2 section 7 also gives a three-point cost for A13 (optimistic $1,912, most likely $2,360, pessimistic $3,704, expected $2,509.33 against the approved $2,584) and A25. These are scenarios only, and each approved estimate stays in the budget once. The contingency is not spread across the schedule: it stays undistributed until a risk response is authorized, and then its budget is moved to the affected work. The management reserve sits outside BAC. M2 section 8 spreads the base cost over the working days in four-week periods (26% by week 4, 53% by week 8, 95% by week 16). The planned value at each milestone is the cumulative planned cost of the work scheduled up to that day: $720 at SM1, $5,328 at SM2, $14,793 at SM4 and $34,147 at SM7.</p>
 </div>
 <p class="small">The hourly rates, the 10% and 5% reserves and the assignment of R1 to R4 to named team members are planning assumptions. The sponsor confirms them when approving the baseline.</p>
 </section>
