@@ -108,7 +108,7 @@ figcaption { margin-top: 3pt; font-size: 8.8pt; color: #51606f; }
 <div>M3: metric QM4, at least 70%</div>
 <div>M1: criterion AC4</div>
 </div>
-<p>Work package 3.4.2 is the AI task extraction service. The controlled ten-transcript fixture and test evidence sit in 4.2.1. A13 builds the service and supports fixture preparation. The three duration estimates become 11 days (the PERT value 10.67 rounded to the nearest whole day). Those days become hours for the person who does the work, and hours times the hourly rate become money. M3 then says how we check the result (the AI must propose at least 70% of the tasks on the test set), and that check is the acceptance criterion AC4 written in M1.</p>
+<p>Work package 3.4.2 is the AI task extraction service. The controlled ten-transcript fixture and test evidence sit in 4.2.1. A13 builds the service and supports fixture preparation. The exact PERT estimate displays as 10.67 days and rounds half up to 11 scheduled days. Those days become hours for the person who does the work, and hours times the hourly rate become money. M3 then says how we check the result (the AI must propose at least 70% of the tasks on the test set), and that check is the acceptance criterion AC4 written in M1.</p>
 </div>
 </section>
 
@@ -353,14 +353,15 @@ figcaption { margin-top: 3pt; font-size: 8.8pt; color: #51606f; }
 <h3 id="pert">Duration estimates and PERT</h3>
 <div class="box def"><span class="tag">Course concept · Week 8 Time Management</span>
 <p>Use three estimates when duration is uncertain. <b>O</b> is optimistic, the favorable duration. <b>M</b> is most likely, under expected conditions. <b>P</b> is pessimistic, with unfavorable conditions. All three use working days. The Program Evaluation and Review Technique (PERT) gives the most likely estimate four times the weight of either extreme.</p>
-<div class="formula">PERT expected duration = (O + 4 × M + P) / 6<br>Standard Deviation (SD) = (P − O) / 6<br>Variance = SD²</div>
-<p>Expected duration and SD are in working days. SD estimates spread. Variance is spread expressed in working days squared. Keep full precision until the final display. These estimates describe an activity's timing uncertainty.</p></div>
-<p><strong>Exam example.</strong> The course's venue booking estimates are 4, 7 and 16 days. Expected duration = (4 + 4 × 7 + 16) ÷ 6 = 48 ÷ 6 = 8 working days. SD = (16 − 4) ÷ 6 = 2 working days, and variance = 2² = 4 working days squared. A probability interpretation of a one-SD interval depends on the distribution assumed in the question.</p>
+<div class="formula">PERT expected duration = (O + 4 × M + P) / 6<br>Standard Deviation (SD) = (P − O) / 6<br>Variance = ((P − O) / 6)²</div>
+<p>Expected duration and SD are in working days. SD estimates spread. Variance is expressed in working days squared.</p>
+<p>Calculations retain full precision. PERT expected durations and standard deviations are displayed to two decimal places. Scheduled durations and variance values are rounded to the nearest whole number using the round-half-up method. A displayed variance of zero does not necessarily indicate zero uncertainty.</p></div>
+<p><strong>Exam example.</strong> The course's venue booking estimates are 4, 7 and 16 days. The exact expected duration is (4 + 4 × 7 + 16) ÷ 6 = 48 ÷ 6, displayed as 8.00 working days. The exact SD is (16 − 4) ÷ 6 = 2, displayed as 2.00 working days. Variance = ((16 − 4) ÷ 6)² = 4 working days squared. A probability interpretation of a one-SD interval depends on the distribution assumed in the question.</p>
 <div class="box here"><span class="tag">In our project · A13 (M2 §3)</span>
 <p>A13 builds the AI extraction service. Its optimistic, most likely and pessimistic inputs are 8, 10 and 16 working days. This is the widest estimate range in the plan. It reflects uncertainty in extraction quality on the team-authored samples.</p>
 <p><b>Expected duration.</b> (8 + 4 × 10 + 16) ÷ 6 = (8 + 40 + 16) ÷ 6 = 64 ÷ 6 = 10⅔ working days, displayed as <b>10.67</b>. The approved scheduled duration is <b>11 working days</b>.</p>
 <p><b>Standard deviation.</b> (16 − 8) ÷ 6 = 8 ÷ 6 = 4/3 working days, displayed as <b>1.33</b>.</p>
-<p><b>Variance.</b> (8/6)² = 64/36 = 16/9 working days squared, displayed as <b>1.78</b>. Starting with the displayed 1.33 would give 1.7689 and round to 1.77.</p>
+<p><b>Variance.</b> ((16 − 8) ÷ 6)² = 64/36 = 16/9 working days squared, displayed as <b>2 working days squared</b>. Use the exact fraction before squaring.</p>
 </div>
 <p>The 30 exact PERT estimates add to <b>152.00 working days</b>. Rounding each estimate for scheduling gives <b>149 activity-days</b> in total. The network yields <b>85 working days</b> elapsed because parallel work overlaps and dependencies govern the finish. Duration tells how long something runs. Effort counts the labor supplied by people. M2 §6 bases effort and cost on 11 days for A13, and the resource example in §9 shows how A02's six days become 72 labor-hours.</p>
 </section>
@@ -430,7 +431,7 @@ figcaption { margin-top: 3pt; font-size: 8.8pt; color: #51606f; }
 <div class="formula">Assigned person-hours = scheduled working days × hours per working day × assignment fraction<br>Person-days = assigned person-hours / hours per working day</div>
 <p>For each activity and role, take the scheduled whole-day duration from M2 §3 and the assignment units and calendar from §6. Use 1.00 for 100% and 0.50 for 50%. The answer is labor-hours for one role. Sum the roles to get team effort for that activity.</p>
 <div class="box here"><span class="tag">In our project · A13 and A02</span>
-<p><b>A13.</b> R4 is assigned at 100% for 11 working days: 11 × 8 × 1.00 = 88 hours, or 88 ÷ 8 = 11 person-days. The PERT expectation of 10.67 days explains the schedule input, which is rounded to 11 before estimating effort.</p>
+<p><b>A13.</b> R4 is assigned at 100% for 11 working days: 11 × 8 × 1.00 = 88 hours, or 88 ÷ 8 = 11 person-days. The exact PERT estimate displays as 10.67 days and rounds half up to 11 for effort.</p>
 <p><b>A02.</b> Requirements collection takes six working days. R1 at 100% supplies 6 × 8 × 1.00 = 48 hours. R2 at 50% supplies 6 × 8 × 0.50 = 24 hours. Together that is 48 + 24 = 72 hours, or 9 person-days, within six elapsed working days.</p></div>
 <div class="formula">Individual capacity = available working days × hours per working day<br>Team capacity = sum of individual capacities<br>Utilization (%) = assigned hours / available hours × 100</div>
 <p>A CMTS role has 85 × 8 = 680 hours of available capacity. Four roles give 680 × 4 = 2,720 hours. M2 totals each role's assignment hours across the same 30 activities. Adding 252 + 320 + 396 + 268 gives 1,236 person-hours. Team utilization is 1,236 ÷ 2,720 × 100 = <b>45.44%</b>. For R3, 396 ÷ 680 × 100 ≈ 58.24%, reported as 58% in the role table.</p>
@@ -716,9 +717,9 @@ figcaption { margin-top: 3pt; font-size: 8.8pt; color: #51606f; }
 </tbody></table>
 <h3>Time estimation · §7 and M2 §3</h3>
 <table><thead><tr><th>Formula</th><th>Names, meanings and units</th></tr></thead><tbody>
-<tr><td>PERT expected duration = (O + 4 × M + P) ÷ 6</td><td>PERT = Program Evaluation and Review Technique. O, M and P are optimistic, most likely and pessimistic durations. Inputs and result are working days.</td></tr>
-<tr><td>SD = (P − O) ÷ 6. Variance = SD².</td><td>SD = Standard Deviation (working days), an estimate of spread. Variance is in working days squared. Square the unrounded SD.</td></tr>
-<tr><td>Scheduled duration = nearest whole working day</td><td>Round the exact estimate for each activity to plan CPM, hours and cost. Milestone duration is zero.</td></tr>
+<tr><td>PERT expected duration = (O + 4 × M + P) ÷ 6</td><td>O, M and P are the original optimistic, most likely and pessimistic working-day estimates. Display the expected duration to two decimal places.</td></tr>
+<tr><td>SD = (P − O) ÷ 6. Variance = ((P − O) ÷ 6)².</td><td>Display SD to two decimals in working days. Round the exact variance to whole working days squared using round-half-up.</td></tr>
+<tr><td>Scheduled duration = exact expected duration rounded half up to a whole working day</td><td>Use each rounded duration for CPM, hours and cost. A half-day rounds up, so 4.50 schedules as 5 days. Milestone duration is zero.</td></tr>
 </tbody></table>
 <h3>CPM · §8 and M2 §5</h3>
 <table><thead><tr><th>Formula</th><th>Names, meanings and units</th></tr></thead><tbody>
@@ -767,7 +768,7 @@ figcaption { margin-top: 3pt; font-size: 8.8pt; color: #51606f; }
 <p>One person reads the question and the other talks through the inputs, the calculation and what the answer means. Cover the solution before trying it.</p>
 <h3>1. Estimate A25's duration (M2 §3)</h3>
 <p><b>Question.</b> Optimistic, most likely and pessimistic durations are 3, 4 and 8 working days. Find PERT, standard deviation, variance and scheduled duration.</p>
-<p><b>Solution.</b> Expected duration = (3 + 4 × 4 + 8) ÷ 6 = 27 ÷ 6 = 4.50 working days. Standard deviation = (8 − 3) ÷ 6 = 5/6 ≈ 0.83 working days. Variance = (5/6)² = 25/36 ≈ 0.69 working days squared. The approved scheduled duration is 5 working days. Use the exact fraction before squaring.</p>
+<p><b>Solution.</b> Expected duration = (3 + 4 × 4 + 8) ÷ 6 = 27 ÷ 6 = 4.50 working days. Standard deviation = (8 − 3) ÷ 6 = 5/6, displayed as 0.83 working days. Exact variance = ((8 − 3) ÷ 6)² = 25/36, displayed as 1 working day squared. The exact expected duration of 4.50 rounds half up to the approved scheduled duration of 5 working days.</p>
 <h3>2. Work a CPM branch (M2 §§2 and 5)</h3>
 <p><b>Question.</b> A03 and A04 finish at days 13 and 12, with FS lags of 2 into SM2. SM2 has zero duration and latest start at 15. A04 has duration 3, early start 9 and another FS successor A06 with latest start 20. Find the gate's early day and A04 float.</p>
 <p><b>Solution.</b> Predecessor bounds are 13 + 2 = 15 and 12 + 2 = 14. The gate occurs at the larger bound, day 15. The backward A04 bounds are 15 − 2 − 3 = 10 and 20 − 3 = 17. Its latest start is day 10 and float is 10 − 9 = 1 working day.</p>

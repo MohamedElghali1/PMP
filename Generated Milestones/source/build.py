@@ -5,7 +5,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from model import (
     DELIVERABLE_FAMILIES, DELIVERABLE_GROUPS, HPD,
     PROCESS_GROUPS, RES, WBS_GROUP_DESCRIPTIONS, WBS_ROOT, WORK_PACKAGES, compute, conflicts,
-    groups_in, package_links, packages_in,
+    groups_in, package_links, packages_in, pert_statistics, round_half_up,
 )
 from collections import defaultdict
 from wbs_tree import build_wbs_figure
@@ -156,18 +156,20 @@ V["N_LINKS"] = str(sum(len(A[i]["preds"]) for i in topo))
 
 # ---------- durations ----------
 rows = []
-pert_numerators = []
+pert_expected = []
 for i in acts_sorted:
     o, m, p = A[i]["est"]
-    numerator = o + 4*m + p
-    pert_numerators.append(numerator)
-    sd = (p - o) / 6
-    rows.append((i, o, m, p, f"{numerator / 6:.2f}", d2(A[i]["d"]), f"{sd:.2f}", f"{sd*sd:.2f}"))
+    expected, sd, variance = pert_statistics(o, m, p)
+    pert_expected.append(expected)
+    rows.append((i, o, m, p, str(round_half_up(expected, 2)), d2(A[i]["d"]),
+                 str(round_half_up(sd, 2)), str(round_half_up(variance))))
 V["T_DURATIONS"] = table(["ID", "Optimistic (O)", "Most likely (M)", "Pessimistic (P)",
                           "Expected (PERT)", "Scheduled", "SD (days)", "Variance (days²)"], rows, "lrrrrrrr")
-o, m, p = A["A13"]["est"]
-V["EX_A13"] = f"{(o + 4*m + p) / 6:.2f} expected and {d2(A['A13']['d'])} scheduled"
-V["SUM_PERT"] = f"{sum(pert_numerators) / 6:.2f}"
+expected, sd, variance = pert_statistics(*A["A13"]["est"])
+V["EX_A13"] = f"{round_half_up(expected, 2)} expected and {d2(A['A13']['d'])} scheduled"
+V["SD_A13"] = str(round_half_up(sd, 2))
+V["VAR_A13"] = str(round_half_up(variance))
+V["SUM_PERT"] = str(round_half_up(sum(pert_expected), 2))
 V["SUM_DUR"] = d2(sum(A[i]["d"] for i in acts))
 
 # ---------- CPM ----------

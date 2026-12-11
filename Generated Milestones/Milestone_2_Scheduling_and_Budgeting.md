@@ -8,7 +8,7 @@ Team: Mohamud Abdi Hassan (241007967), Mohamed Mustafa Fathi (241014370), Mohame
 
 The scheduled work traces to the approved Milestone 1 WBS. This milestone uses the [Week 8 Time Management tutorial](../Course%20Content/week8_time_tutorial.pdf) for the schedule and the [Week 8 Cost Management tutorial](../Course%20Content/week8_cost_tutorial.pdf) for estimating, reserves and earned value.
 
-Time is counted in working days. The calendar is Monday to Friday, eight hours a day, with no holidays, and Day 0 is 4 January 2027. Durations are the expected PERT values rounded to the nearest whole working day, and the schedule, the critical path and the costs all use these same numbers. The schedule is also saved as a Microsoft Project file, `Milestone_2_Schedule_MSProject.xml`, with 30 activities, 7 milestones, 4 resources, 38 assignments and 57 links. Native Microsoft Project import remains unverified.
+Time is counted in working days. The calendar is Monday to Friday, eight hours a day, with no holidays, and Day 0 is 4 January 2027. Scheduled durations use the exact PERT values rounded to whole working days using round-half-up. The schedule, critical path and costs all use these same durations. The schedule is also saved as a Microsoft Project file, `Milestone_2_Schedule_MSProject.xml`, with 30 activities, 7 milestones, 4 resources, 38 assignments and 57 links. Native Microsoft Project import remains unverified.
 
 ## 1. Activity list
 
@@ -157,44 +157,46 @@ Each activity has three estimates in working days: optimistic (O), most likely (
 
 `SD = (P - O) / 6`
 
-`Variance = SD x SD`
+`Variance = ((P - O) / 6)^2`
 
-A13 has the widest range because extraction quality depends on tests with the sample transcripts. Its 8/10/16 estimates give 10.67 expected and 11 scheduled working days. Its SD is 1.33 days and variance is 1.78 days², calculated from the exact SD of 8/6. Expected duration, SD and variance are displayed to two decimals. The scheduled duration is the approved whole-day value used for CPM, resources and cost.
+A13 has the widest range because extraction quality depends on tests with the sample transcripts. Its 8/10/16 estimates give 10.67 expected and 11 scheduled working days and an SD of 1.33 days. Its exact variance is (8/6)² = 16/9 days², displayed as 2 days².
+
+Calculations retain full precision. PERT expected durations and standard deviations are displayed to two decimal places. Scheduled durations and variance values are rounded to the nearest whole number using the round-half-up method. A displayed variance of zero does not necessarily indicate zero uncertainty.
 
 Duration is elapsed working time. Effort is measured in person-hours. A02 lasts 6 days, but R1 works on it full time and R2 half time, so its effort is 72 hours.
 
 | ID | Optimistic (O) | Most likely (M) | Pessimistic (P) | Expected (PERT) | Scheduled | SD (days) | Variance (days²) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A01 | 2 | 3 | 4 | 3.00 | 3 | 0.33 | 0.11 |
-| A02 | 4 | 5 | 9 | 5.50 | 6 | 0.83 | 0.69 |
-| A03 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0.25 |
-| A04 | 2 | 3 | 5 | 3.17 | 3 | 0.50 | 0.25 |
-| A05 | 4 | 5 | 7 | 5.17 | 5 | 0.50 | 0.25 |
-| A06 | 2 | 3 | 4 | 3.00 | 3 | 0.33 | 0.11 |
-| A07 | 6 | 8 | 12 | 8.33 | 8 | 1.00 | 1.00 |
-| A08 | 5 | 6 | 8 | 6.17 | 6 | 0.50 | 0.25 |
-| A09 | 2 | 3 | 5 | 3.17 | 3 | 0.50 | 0.25 |
-| A10 | 5 | 6 | 9 | 6.33 | 6 | 0.67 | 0.44 |
-| A11 | 4 | 5 | 7 | 5.17 | 5 | 0.50 | 0.25 |
-| A12 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0.25 |
-| A13 | 8 | 10 | 16 | 10.67 | 11 | 1.33 | 1.78 |
-| A14 | 4 | 5 | 7 | 5.17 | 5 | 0.50 | 0.25 |
-| A15 | 5 | 6 | 8 | 6.17 | 6 | 0.50 | 0.25 |
-| A16 | 6 | 8 | 12 | 8.33 | 8 | 1.00 | 1.00 |
-| A17 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0.25 |
-| A18 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0.25 |
-| A19 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0.25 |
-| A20 | 5 | 6 | 9 | 6.33 | 6 | 0.67 | 0.44 |
-| A21 | 4 | 5 | 7 | 5.17 | 5 | 0.50 | 0.25 |
-| A22 | 4 | 5 | 7 | 5.17 | 5 | 0.50 | 0.25 |
-| A23 | 5 | 6 | 9 | 6.33 | 6 | 0.67 | 0.44 |
-| A24 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0.25 |
-| A25 | 3 | 4 | 8 | 4.50 | 5 | 0.83 | 0.69 |
-| A26 | 2 | 3 | 4 | 3.00 | 3 | 0.33 | 0.11 |
-| A27 | 4 | 6 | 8 | 6.00 | 6 | 0.67 | 0.44 |
-| A28 | 2 | 3 | 4 | 3.00 | 3 | 0.33 | 0.11 |
-| A29 | 1 | 2 | 3 | 2.00 | 2 | 0.33 | 0.11 |
-| A30 | 5 | 6 | 8 | 6.17 | 6 | 0.50 | 0.25 |
+| A01 | 2 | 3 | 4 | 3.00 | 3 | 0.33 | 0 |
+| A02 | 4 | 5 | 9 | 5.50 | 6 | 0.83 | 1 |
+| A03 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0 |
+| A04 | 2 | 3 | 5 | 3.17 | 3 | 0.50 | 0 |
+| A05 | 4 | 5 | 7 | 5.17 | 5 | 0.50 | 0 |
+| A06 | 2 | 3 | 4 | 3.00 | 3 | 0.33 | 0 |
+| A07 | 6 | 8 | 12 | 8.33 | 8 | 1.00 | 1 |
+| A08 | 5 | 6 | 8 | 6.17 | 6 | 0.50 | 0 |
+| A09 | 2 | 3 | 5 | 3.17 | 3 | 0.50 | 0 |
+| A10 | 5 | 6 | 9 | 6.33 | 6 | 0.67 | 0 |
+| A11 | 4 | 5 | 7 | 5.17 | 5 | 0.50 | 0 |
+| A12 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0 |
+| A13 | 8 | 10 | 16 | 10.67 | 11 | 1.33 | 2 |
+| A14 | 4 | 5 | 7 | 5.17 | 5 | 0.50 | 0 |
+| A15 | 5 | 6 | 8 | 6.17 | 6 | 0.50 | 0 |
+| A16 | 6 | 8 | 12 | 8.33 | 8 | 1.00 | 1 |
+| A17 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0 |
+| A18 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0 |
+| A19 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0 |
+| A20 | 5 | 6 | 9 | 6.33 | 6 | 0.67 | 0 |
+| A21 | 4 | 5 | 7 | 5.17 | 5 | 0.50 | 0 |
+| A22 | 4 | 5 | 7 | 5.17 | 5 | 0.50 | 0 |
+| A23 | 5 | 6 | 9 | 6.33 | 6 | 0.67 | 0 |
+| A24 | 3 | 4 | 6 | 4.17 | 4 | 0.50 | 0 |
+| A25 | 3 | 4 | 8 | 4.50 | 5 | 0.83 | 1 |
+| A26 | 2 | 3 | 4 | 3.00 | 3 | 0.33 | 0 |
+| A27 | 4 | 6 | 8 | 6.00 | 6 | 0.67 | 0 |
+| A28 | 2 | 3 | 4 | 3.00 | 3 | 0.33 | 0 |
+| A29 | 1 | 2 | 3 | 2.00 | 2 | 0.33 | 0 |
+| A30 | 5 | 6 | 8 | 6.17 | 6 | 0.50 | 0 |
 
 The exact PERT estimates total 152.00 working days. The scheduled durations total 149 working days. Parallel work and the approved dependencies give a project duration of 85 working days.
 

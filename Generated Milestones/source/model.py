@@ -2,6 +2,8 @@
 Time unit inside: hundredths of a working day (int). Cost in cents avoided: costs rounded to 2 decimals."""
 from collections import defaultdict
 from dataclasses import dataclass
+from decimal import Decimal
+from fractions import Fraction
 
 RES = {
     "R1": ("Project manager and analyst", 30.0),
@@ -702,15 +704,27 @@ def validate_wbs():
 validate_wbs()
 
 
+def pert_statistics(optimistic, most_likely, pessimistic):
+    spread = pessimistic - optimistic
+    expected = Fraction(optimistic + 4 * most_likely + pessimistic, 6)
+    return expected, Fraction(spread, 6), Fraction(spread ** 2, 36)
+
+
+def round_half_up(value, places=0):
+    scaled = abs(value) * 10 ** places
+    units, remainder = divmod(scaled.numerator, scaled.denominator)
+    rounded = units + (2 * remainder >= scaled.denominator)
+    return Decimal(-rounded if value < 0 else rounded).scaleb(-places)
+
+
 def compute():
     A = {}
     order = []
     for (i, name, est, preds, res, nl) in ACTS:
         d = 0
-        o = m = p = None
         if est:
-            o, m, p = est
-            d = int((o + 4*m + p) / 6 + 0.5) * 100  # whole working days (PERT rounded to the nearest day), stored as hundredths
+            expected, _, _ = pert_statistics(*est)
+            d = int(round_half_up(expected)) * 100  # whole working days, stored as hundredths
         A[i] = dict(id=i, name=name, est=est, preds=preds, res=res, nonlabor=nl, d=d,
                     ms=(est is None))
         order.append(i)
