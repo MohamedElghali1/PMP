@@ -69,7 +69,7 @@ The same activity may produce several outputs. A02 gathers interview evidence fo
 | 4.1.2 | Risk reviews and corrective actions | Milestone reviews identify when risks are checked. | Recurring review and follow-through labor is unconfirmed. Estimate any risk-triggered response when authorized. |
 | 4.1.3 | Change decision record | QA6 and the change process define the responsibility. | Routine impact assessments and change decisions have no identified effort estimate. |
 | 5.1.2 | Closure archive and lessons | A29 covers acceptance and handover records. A30 covers the final report, and QA8 links lessons to A29 and A30. | Effort for the full archive, lessons record and closure confirmation is unconfirmed. |
-| 5.2.2 | Team presentation and slides | A30 covers slide preparation. | Live delivery timing follows the course schedule. Confirm the session date and team delivery effort separately. |
+| 5.2.2 | Team presentation and slides | A30 covers slide preparation. | Live delivery timing follows the sponsor's schedule. Confirm the session date and team delivery effort separately. |
 
 Shared activity estimates are charged once. A WBS link or review gate alone provides no labor allowance.
 
@@ -469,7 +469,7 @@ The cost baseline is the base cost plus the contingency reserve. The project bud
 | Management reserve (5% of cost baseline) | $1,878 |
 | Project budget | $39,440 |
 
-The current time-phased profile distributes the $34,147 activity budget over scheduled working days. Adding the $3,415 undistributed contingency yields the approved $37,562 cost baseline, or budget at completion (BAC). The $1,878 management reserve sits outside BAC and brings total funding to $39,440. The profile below covers distributed work and leaves contingency unphased. When a risk response is authorized, transfer its approved budget from contingency to the affected work and schedule that amount against the response dates, keeping BAC unchanged. This activity profile is an academic planning model. The XML applies end accrual to fixed non-labor costs and contains no saved time-phased cost baseline.
+The current time-phased profile distributes the $34,147 activity budget over scheduled working days. Adding the $3,415 undistributed contingency yields the approved $37,562 cost baseline, or budget at completion (BAC). The $1,878 management reserve sits outside BAC and brings total funding to $39,440. The profile below covers distributed work and leaves contingency unphased. When a risk response is authorized, transfer its approved budget from contingency to the affected work and schedule that amount against the response dates, keeping BAC unchanged. This activity profile is a planning model. The XML applies end accrual to fixed non-labor costs and contains no saved time-phased cost baseline.
 
 | Period | Planned cost | Cumulative | Cumulative share |
 |---|---:|---:|---:|

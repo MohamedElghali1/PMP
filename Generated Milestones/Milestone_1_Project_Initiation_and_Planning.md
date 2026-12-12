@@ -11,8 +11,8 @@ Team: Mohamud Abdi Hassan (241007967), Mohamed Mustafa Fathi (241014370), Mohame
 | Field | Entry |
 |---|---|
 | Project title | Construction Meeting-to-Task System (CMTS) |
-| Sponsor | Course instructor, acting as the sponsor of this academic project |
-| Project manager | The team member who holds role R1 (the team names this person) |
+| Sponsor | Managing director of the client construction company, who funds the project and signs acceptance |
+| Project manager | MohamedElghali Elrasheed (role R1) |
 | Planned start | 4 January 2027 |
 | Planned finish | 30 Apr 2027 (working day 85, week 17) |
 | Budget | $39,440 (cost baseline $37,562 plus management reserve $1,878) |
@@ -58,7 +58,7 @@ The grid placement follows the course power and interest grid. The full stakehol
 
 | Stakeholder | Group | Power | Interest | Strategy |
 |---|---|---|---|---|
-| Sponsor (course instructor) | Internal, primary | High | High | Manage closely |
+| Sponsor (client's managing director) | Internal, primary | High | High | Manage closely |
 | Project team (four members) | Internal, primary | High | High | Manage closely |
 | Company managers who run meetings and approve reports | Internal, primary | High | High | Manage closely |
 | Department heads | Internal, primary | High | High | Manage closely |
@@ -105,8 +105,8 @@ High-level risks:
 
 | Role | Name | Signature | Date |
 |---|---|---|---|
-| Sponsor | Course instructor | | |
-| Project manager | Team member holding role R1 | | |
+| Sponsor | Client's managing director | | |
+| Project manager | MohamedElghali Elrasheed | | |
 
 ## 2. Scope statement
 
@@ -274,11 +274,11 @@ The CMTS root contains 5 process groups, 17 deliverable groups and 49 terminal w
         - 4.2.4 Security test results
         - 4.2.5 Defect and regression record
         - 4.2.6 Sponsor scope-validation record
-- **5.0 Closing**. Transfer the accepted system, deliver the academic submission and record project closure.
+- **5.0 Closing**. Transfer the accepted system, deliver the final report and presentation, and record project closure.
     - **5.1 Transition and project closure**. Record delivery to the recipient and archive the closure evidence and lessons learned.
         - 5.1.1 Handover and transition record
         - 5.1.2 Closure archive and lessons learned
-    - **5.2 Final academic submission**. Deliver the integrated project report and team presentation for the course.
+    - **5.2 Final project submission**. Deliver the integrated project report and team presentation to the sponsor.
         - 5.2.1 Final integrated report
         - 5.2.2 Team presentation and slides
 
@@ -343,7 +343,7 @@ Each package has one accountable team role. Contributors and scheduled resource 
 | **5.1.1**<br>Handover and transition record | Technical release and manual references, known limitations, permitted open items and support information.<br>**Boundary** Transfer to the recipient. Formal acceptance evidence is referenced from 4.2.6. | **Accountable** R1<br>**Contributors** R3 | Recipient acknowledges the handover and receives the required notes and materials.<br>**Evidence** Handover checklist, notes and acknowledgment<br>**Approval/review** Receiving party confirms transition | **Activity/gate IDs** A29<br>**Estimate** Milestone 2 activity estimate: A29. |
 | **5.1.2**<br>Closure archive and lessons learned | Archived baselines, acceptance/transition evidence, final records and lessons.<br>**Boundary** Closure index and lessons. Source documents remain in their owning packages. | **Accountable** R1 | The sponsor and team can verify acceptance, transition, archived records and closure at SM7.<br>**Evidence** Archive index with links to approved baselines, acceptance, handover, lessons and the SM7 closure record<br>**Approval/review** Closure checkpoint SM7 | **Activity/gate IDs** A29, A30, SM7<br>**Estimate** QA8 links lessons to A29/A30. Archive and closure preparation hours are unconfirmed. |
 | **5.2.1**<br>Final integrated report | Integrated scope, schedule, cost and quality report.<br>**Boundary** Final report artifact. Closure filing is in 5.1.2. | **Accountable** R1<br>**Contributors** R2 | The report reconciles scope, schedule, base cost, budget and quality evidence for sponsor review.<br>**Evidence** Final report, trace table and review record<br>**Approval/review** Sponsor review | **Activity/gate IDs** A30<br>**Estimate** Milestone 2 activity estimate: A30. |
-| **5.2.2**<br>Team presentation and slides | Slide deck, presenter assignments and delivery evidence.<br>**Boundary** Academic presentation. A30 explicitly covers preparation. | **Accountable** R1 | The deck is submitted as required and each team member presents within the agreed course format.<br>**Evidence** Submitted deck, presenter allocation and delivery record<br>**Approval/review** Course presentation | **Activity/gate IDs** A30<br>**Estimate** A30 covers preparation. Live delivery time and its position relative to SM7 are unconfirmed. |
+| **5.2.2**<br>Team presentation and slides | Slide deck, presenter assignments and delivery evidence.<br>**Boundary** Final project presentation. A30 explicitly covers preparation. | **Accountable** R1 | The deck is submitted as required and each team member presents within the agreed presentation format.<br>**Evidence** Submitted deck, presenter allocation and delivery record<br>**Approval/review** Presentation review | **Activity/gate IDs** A30<br>**Estimate** A30 covers preparation. Live delivery time and its position relative to SM7 are unconfirmed. |
 
 The scope statement, the WBS and this dictionary together are the scope baseline.
 

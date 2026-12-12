@@ -31,9 +31,13 @@ Construction-specific points to keep in the text: departments cross projects, ta
 
 The drafts in `Current Milestones/` describe the earlier dashboard idea (AI delay risk, deliverables D1 to D10). They are source material for structure and method only. Where they conflict with this concept, the concept wins.
 
+Write the plan as a real project (user decision, 12 December 2026). The sponsor is the managing director of the client construction company, not the course instructor.
+
 ## The most important rule
 
 `MilestoneInstructions/project milestones.md` is the most important document. Every milestone must match it exactly. Do not add anything that is not in its "Required Deliverables" column. If something seems useful but is not listed, leave it out and mention it to the user instead.
+
+One exception (team decision, 12 December 2026): Milestone 3 keeps section 5, project risk management, which follows `Course Content/Project_Risk_Management_Tutorial.pdf`. It is not in the table below. Do not remove it. The rule above still applies to everything else.
 
 Milestone 2 includes the project budget in section 8. Its totals match the Milestone 1 charter and the Milestone 3 final report.
 

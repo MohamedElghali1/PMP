@@ -286,7 +286,7 @@ The finish day is the scheduled completion of the activities charged to each fam
 
 Monitoring and controlling runs throughout delivery. The same activity can support outputs across groups. A25 produces the corrected build and regression evidence. A29 supports sponsor validation and handover, with a link to closure. Each retains a single estimate.
 
-Milestone 2 records unconfirmed effort for detailed risk planning, cross-role QA, recurring reporting, risk reviews and change control, and the closure archive and lessons record. Live presentation delivery follows the course schedule and its effort requires separate confirmation.
+Milestone 2 records unconfirmed effort for detailed risk planning, cross-role QA, recurring reporting, risk reviews and change control, and the closure archive and lessons record. Live presentation delivery follows the sponsor's schedule and its effort requires separate confirmation.
 
 ### Integrated change control
 
@@ -294,7 +294,7 @@ The requester submits the change. The project manager assesses scope, time, cost
 
 ## 7. Presentation
 
-This ten-slide outline gives the team 10 minutes and allows 5 minutes for questions. A30 covers preparation. Confirm the live session date and delivery effort against the course schedule.
+This ten-slide outline gives the team 10 minutes and allows 5 minutes for questions. A30 covers preparation. Confirm the live session date and delivery effort against the sponsor's schedule.
 
 | Slide | Title | Content | Presenter | Time |
 |---|---|---|---|---|

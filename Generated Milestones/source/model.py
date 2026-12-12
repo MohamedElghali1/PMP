@@ -84,7 +84,7 @@ DELIVERABLE_GROUPS = {
     "4.1": "Project performance and change control",
     "4.2": "Product verification and scope validation",
     "5.1": "Transition and project closure",
-    "5.2": "Final academic submission",
+    "5.2": "Final project submission",
 }
 
 
@@ -93,7 +93,7 @@ WBS_GROUP_DESCRIPTIONS = {
     "2.0": "Establish the approved scope and requirements, delivery baselines, and plans for risk and quality.",
     "3.0": "Produce the reviewed designs and CMTS components, then prepare the release and its users.",
     "4.0": "Track project performance, manage changes, verify the system and obtain sponsor acceptance throughout delivery.",
-    "5.0": "Transfer the accepted system, deliver the academic submission and record project closure.",
+    "5.0": "Transfer the accepted system, deliver the final report and presentation, and record project closure.",
     "1.1": "Record the sponsor’s authorization, project decision authority and stakeholder engagement approach.",
     "2.1": "Document the requirements and maintain the scope statement, WBS and dictionary as the scope baseline.",
     "2.2": "Set the schedule, estimate delivery resources and costs, and document initial risks and responses.",
@@ -110,7 +110,7 @@ WBS_GROUP_DESCRIPTIONS = {
     "4.1": "Record baseline performance, risk follow-through and decisions on proposed baseline changes.",
     "4.2": "Record product verification and defect dispositions, and obtain the sponsor’s signed validation.",
     "5.1": "Record delivery to the recipient and archive the closure evidence and lessons learned.",
-    "5.2": "Deliver the integrated project report and team presentation for the course.",
+    "5.2": "Deliver the integrated project report and team presentation to the sponsor.",
 }
 
 
@@ -577,11 +577,11 @@ WORK_PACKAGES = {
     "5.2.2": WorkPackage(
         "Team presentation and slides",
         "Slide deck, presenter assignments and delivery evidence",
-        "Academic presentation. A30 explicitly covers preparation.",
+        "Final project presentation. A30 explicitly covers preparation.",
         "R1", "",
-        "The deck is submitted as required and each team member presents within the agreed course format.",
+        "The deck is submitted as required and each team member presents within the agreed presentation format.",
         "Submitted deck, presenter allocation and delivery record",
-        ('A30',), "Course presentation",
+        ('A30',), "Presentation review",
         "A30 covers preparation. Live delivery time and its position relative to SM7 are unconfirmed.",
     ),
 }
