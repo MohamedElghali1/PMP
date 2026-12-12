@@ -1,0 +1,60 @@
+{
+  "name": "cmts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server/dev.mjs",
+    "build": "npm run typecheck && vite build --mode localapp --outDir dist-local && npm run build:server",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "npm run build:demo && node tests/run-browser.mjs demo",
+    "dev:demo": "vite --mode demo --host 127.0.0.1",
+    "db:migrate": "node --env-file-if-exists=.env --import tsx server/main.ts --migrate",
+    "db:seed": "node --env-file-if-exists=.env --import tsx server/main.ts --seed",
+    "build:server": "esbuild server/main.ts --bundle --platform=node --format=esm --packages=external --target=node24 --outfile=dist-server/main.mjs && node -e \"require('node:fs').cpSync('server/migrations','dist-server/migrations',{recursive:true})\"",
+    "build:demo": "npm run typecheck && vite build --mode demo",
+    "start": "node --env-file-if-exists=.env dist-server/main.mjs --production",
+    "test:e2e:local": "npm run build && node tests/run-browser.mjs local"
+  },
+  "dependencies": {
+    "@fontsource-variable/public-sans": "^5.2.0",
+    "@fontsource-variable/space-grotesk": "^5.2.0",
+    "@hookform/resolvers": "^5.2.0",
+    "express": "^5.3.0",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-hook-form": "^7.62.0",
+    "react-router-dom": "^7.12.0",
+    "recharts": "^3.7.0",
+    "zod": "^4.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.58.0",
+    "@tailwindcss/vite": "4.2.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.11.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "@vitest/coverage-v8": "^4.1.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "fake-indexeddb": "^6.2.9",
+    "globals": "^16.5.0",
+    "tailwindcss": "4.2.1",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.0",
+    "typescript-eslint": "^8.56.0",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.0"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
